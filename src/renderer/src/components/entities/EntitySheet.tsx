@@ -1,3 +1,4 @@
+import { TagChips } from '../tags/TagChips'
 import { stateUsage } from '@shared/expr/usage'
 import { describeNode } from '../flow/FlowEditor'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -74,6 +75,7 @@ export function EntitySheet({ entity }: { entity: Entity }) {
             </Button>
           }
         />
+        <TagChips project={project} entity={entity} />
         <IssueList issues={generalIssues} />
 
         <div className="mt-8">

@@ -139,6 +139,8 @@ export function validateProject(project: Project): IssueMap {
     if (!a.name.trim()) add('state:time', { level: 'warning', message: 'An activity has no name.' })
   }
   checkTechnicalNames(phases.map((p) => ({ ownerId: p.id, name: p.label, technicalName: p.technicalName })), add)
+  // Tags: games look them up by technical name, so each must be valid and unique.
+  checkTechnicalNames(Object.values(project.tags ?? {}).map((t) => ({ ownerId: t.id, name: t.name, technicalName: t.technicalName })), add)
 
   // --- Expressions ----------------------------------------------------------
   // Numbers that actions push both up and down ("meters") should have a range.

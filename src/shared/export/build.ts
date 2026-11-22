@@ -1,6 +1,7 @@
 import { compile, nodeTag, type Bound, type BoundStatement, type CompileContext, type StateRef } from '../expr/check'
 import { CONDITION_NODE_CTX, VALUE_CTX } from '../expr/sites'
 import { placeholderSources } from '../expr/template'
+import { entityTags } from '../tags'
 import { choiceCanDisappear, choiceEdges, choiceRequiresOf, choiceTextOf, isOnceChoice } from '../choices'
 import { choiceLineIdOf, menuLineId } from '../lineIds'
 import { clockOf, nodeTakes, wholeSeconds } from '../time'
@@ -214,7 +215,8 @@ export function buildExport(project: Project, options: ExportOptions = {}): Expo
     }
     const values: Record<string, ExportValue> = {}
     for (const p of Object.values(t.properties)) values[p.technicalName] = value(p, effectiveValue(p, e.values).value)
-    entities[e.technicalName] = { id: e.id, name: e.name, template: t.technicalName, values }
+    const tags = entityTags(project, e).map((tag) => tag.technicalName)
+    entities[e.technicalName] = { id: e.id, name: e.name, template: t.technicalName, values, ...(tags.length ? { tags } : {}) }
   }
 
   // --- State -------------------------------------------------------------------

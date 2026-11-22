@@ -503,6 +503,24 @@ export function repairIntegrity(project: Project): string[] {
     if (flow.comments && Object.keys(flow.comments).length === 0) delete flow.comments
   }
 
+  // 11. Tags (v8): keys match ids, and entities only point at tags that exist (each once).
+  const tags = project.tags ?? {}
+  for (const [key, tag] of Object.entries(tags)) {
+    if (tag.id !== key) {
+      repairs.push(`tags: entry "${key}" had a mismatched id ("${tag.id}"); reset to its key.`)
+      tag.id = key
+    }
+  }
+  for (const entity of Object.values(project.entities)) {
+    if (!entity.tagIds) continue
+    const kept = [...new Set(entity.tagIds.filter((id) => id in tags))]
+    if (kept.length !== entity.tagIds.length) {
+      if (kept.length < new Set(entity.tagIds).size) repairs.push(`Entity "${entity.name}": removed tags that no longer exist.`)
+      if (kept.length) entity.tagIds = kept
+      else delete entity.tagIds
+    }
+  }
+
   // 10. Scenarios and story tests (v6). Tests that point at a flow, node or
   //     scenario that's gone are left alone: the test runner reports them, so
   //     nobody loses a test without being told.

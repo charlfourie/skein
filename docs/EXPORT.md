@@ -109,7 +109,8 @@ Values are:
 },
 "entities": {
   "Keeper": { "id": "…", "name": "Keeper", "template": "Character",
-              "values": { "Mood": "Calm", "Age": 61, "MemberOf": "LighthouseWatch" } }
+              "values": { "Mood": "Calm", "Age": 61, "MemberOf": "LighthouseWatch" },
+              "tags": ["Lighthouse", "QuestGiver"] }
 }
 ```
 
@@ -117,6 +118,10 @@ Values are:
 - Properties without it are fixed design data: read them, never write them.
 - Entity `values` list **every** property, with defaults already applied. They are the
   starting state.
+- `tags` (optional) lists the entity's tags by technical name, in the project's tag order.
+  It's absent when the entity has none. Like line IDs it's an extra that doesn't raise the
+  file's version: a runtime that doesn't know it ignores it. The C# runtime exposes it as
+  `SkeinEntity.Tags` and `HasTag("Treasure")`.
 
 ## State
 

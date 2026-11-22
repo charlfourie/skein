@@ -1,168 +1,595 @@
-S0 day=1 phase=Dawn s=1635 true,false,0,false,true,true,true,-1,true,true,"Dawn",true,"Calm",true,true,true,0,"abc",false,true,true,false,1,"Sir"
-S1 day=1 phase=Day s=0 true,false,0,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,"Sir"
-S2 day=1 phase=Day s=0 true,false,0,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,"Sir"
-S3 day=1 phase=Day s=0 true,false,0,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,"Sir"
-S4 day=1 phase=Day s=0 true,false,0,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,true,true,false,1,"Sir"
-S5 day=1 phase=Day s=0 true,false,0,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,true,true,false,1,"Sir"
-S6 day=2 phase=Dawn s=0 true,false,0,false,true,true,true,-1,true,true,"Dawn",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,true
-S7 day=2 phase=Dawn s=0 true,false,0,false,true,true,true,-1,true,true,"Dawn",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,true
-S8 day=2 phase=Dawn s=0 true,false,0,false,true,true,true,-1,true,true,"Dawn",true,"Calm",true,true,true,0,"abc",false,true,true,false,1,true
-S9 day=2 phase=Dawn s=0 true,false,0,false,true,true,true,-1,true,true,"Dawn",true,"Calm",true,true,true,0,"abc",false,true,true,false,1,true
-S10 day=2 phase=Dawn s=0 true,false,0,false,true,true,true,-1,true,true,"Dawn",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,true
-S11 day=2 phase=Dawn s=0 true,false,0,false,true,true,true,-1,true,true,"Dawn",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,true
-S12 day=2 phase=Dawn s=0 true,false,0,false,true,true,true,-1,true,true,"Dawn",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,true
-S13 day=2 phase=Dawn s=0 true,false,0,false,true,true,true,-1,true,true,"Dawn",true,"Calm",true,true,true,0,"abc",false,true,true,false,1,true
-S14 day=2 phase=Dusk s=0 true,false,0,false,true,true,true,-1,true,true,"Dusk",true,"Calm",true,true,true,0,"abc",false,true,true,false,1,true
-S15 day=2 phase=Dusk s=0 true,false,0,false,true,true,true,-1,true,true,"Dusk",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,true
-S16 day=2 phase=Dusk s=0 true,false,0,false,true,true,true,-1,true,true,"Dusk",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,true
-S17 day=2 phase=Dusk s=0 true,false,0,false,true,true,true,-1,true,true,"Dusk",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,true
-S18 day=2 phase=Night s=0 false,true,0,false,true,true,true,-1,true,true,"Night",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,true
-S19 day=2 phase=Night s=30 false,true,0,false,true,true,true,-1,true,true,"Night",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,true
-S20 day=3 phase=Dusk s=0 true,false,0,false,true,true,true,-1,true,true,"Dusk",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,true
-S21 day=4 phase=Day s=7410 true,false,0,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,true,true,false,1,true
-S22 day=4 phase=Day s=7410 true,false,0,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,true,true,false,1,true
-S23 day=4 phase=Day s=7410 true,false,0,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,true
-S24 day=4 phase=Day s=7410 true,false,0,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,true
-S25 day=4 phase=Day s=7410 true,false,0,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,true,true,false,1,true
-S26 day=4 phase=Day s=7410 true,false,0,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,true,true,false,1,true
-S27 day=4 phase=Day s=7410 true,false,1,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,false,false,true,1,true
-S28 day=4 phase=Day s=7410 true,false,1,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,true,false,true,1,true
-S29 day=4 phase=Day s=7410 true,false,1,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,true,false,true,1,true
-S30 day=4 phase=Day s=7410 true,false,1,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,false,false,true,1,true
-S31 day=4 phase=Day s=7410 true,false,1,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,true,false,true,1,true
-S32 day=4 phase=Day s=7410 true,false,1,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,true,false,true,1,true
-S33 day=4 phase=Day s=7410 true,false,1,false,true,true,true,-1,true,true,"Day",true,"Calm",true,true,true,0,"abc",false,true,false,true,1,true
-SAVE {"changes":{"prop:Child.Brave":3,"prop:Child.Title":true,"prop:Fisher.Brave":" 4 ","prop:Fisher.Title":true,"prop:Guild.Power":-3,"prop:Keeper.Title":true,"prop:Stranger.Energy":5,"prop:Stranger.Title":true,"rel:Character->Character.Trust:Child:Keeper":4,"rel:Character->Character.Trust:Fisher:Watch":0,"rel:Character->Character.Trust:Keeper:Child":2,"rel:Character->Character.Trust:Stranger:Fisher":0,"rel:Character->Character.Trust:Stranger:Keeper":0,"rel:Character->Faction.Loyal:Child:Guild":true,"rel:Character->Faction.Loyal:Fisher:Watch":-2,"var:World.Count":0,"var:World.Label":0.03225806451612903,"var:World.Missing":1,"var:World.Storm":0.5},"day":4,"phase":"Day","seconds":7410,"rng":880048459}
+TAGS Child Quest
+TAGS Stranger Brave,Shopkeeper,Quest
+S0 day=1 phase=Dawn s=0 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,0.5,false,0,-1,false,2,true,true,true,-2,1
+S1 day=1 phase=Dawn s=0 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,0.5,false,0,-1,false,2,true,true,true,-2,1
+S2 day=1 phase=Dawn s=0 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,0.5,false,0,-1,false,2,true,true,true,-2,1
+S3 day=1 phase=Dawn s=0 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,-0.5,false,0,-1,false,2,true,true,true,-2,1
+S4 day=1 phase=Dawn s=0 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,-0.5,false,0,-1,false,2,true,true,true,-2,1
+S5 day=1 phase=Dawn s=0 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,2,true,true,true,-2,1
+S6 day=1 phase=Dawn s=0 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,2,true,true,true,-2,1
+S7 day=1 phase=Dawn s=0 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,2,true,true,true,-2,1
+S8 day=1 phase=Dawn s=0 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,2,true,true,true,-2,1
+S9 day=1 phase=Dawn s=0 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,2,true,true,true,-2,1
+S10 day=1 phase=Day s=0 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,2,true,true,true,-2,1
+S11 day=1 phase=Day s=30 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,2,true,true,true,-2,1
+S12 day=2 phase=Dawn s=0 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,true,true,true,-1,1
+S13 day=2 phase=Day s=14880 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,1
+S14 day=2 phase=Day s=14880 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,1
+S15 day=2 phase=Day s=14880 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,true
+S16 day=2 phase=Day s=14880 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,true
+S17 day=2 phase=Day s=14880 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,true
+S18 day=2 phase=Day s=14880 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,true
+S19 day=2 phase=Day s=14880 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,true
+S20 day=2 phase=Day s=14880 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,true
+S21 day=2 phase=Day s=14880 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,true
+S22 day=2 phase=Day s=14880 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,true
+S23 day=2 phase=Day s=14880 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,true
+S24 day=2 phase=Day s=14880 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,1
+S25 day=2 phase=Day s=14880 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,1
+S26 day=2 phase=Day s=14880 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,1
+S27 day=2 phase=Day s=14880 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,1
+S28 day=2 phase=Day s=14880 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,1
+SAVE {"changes":{"prop:$self.Brave":false,"prop:Child.Brave":true,"prop:Fisher.Brave":true,"prop:Fisher.Mood":0,"prop:Fisher.Title":false,"prop:Guild.Power":4,"prop:Stranger.Mood":false,"prop:Watch.Power":2,"rel:Character->Character.Trust:Child:$self":0,"rel:Character->Character.Trust:Child:Keeper":4,"rel:Character->Character.Trust:Fisher:Stranger":0,"rel:Character->Character.Trust:Stranger:Watch":0,"rel:Character->Faction.Loyal:Child:Guild":false,"rel:Character->Faction.Loyal:Stranger:Watch":9,"var:World.Count":1,"var:World.Missing":2,"var:World.Ratio":1.5,"var:World.Storm":0},"day":2,"phase":"Day","seconds":14880,"rng":3663155927}
 LOG Time → Day 1, Day
-LOG Rule “Rule 2”
+LOG Rule “Rule 1” for Keeper
+LOG Rule “Rule 1” for Child
+LOG Rule “Rule 1” for Stranger
+LOG Rule “Rule 1” for Fisher
 LOG Time → Day 1, Dusk
 LOG Time → Day 1, Night
 LOG Time → Day 2, Dawn
-LOG Rule “Rule 0” for Child
-LOG Rule “Rule 0” for Keeper
-LOG Rule “Rule 0” for Stranger
-LOG Rule “Rule 0” for Fisher
-LOG Rule “Rule 3” for Child
+LOG Rule “Rule 0”
 LOG Rule “Rule 3” for Keeper
+LOG Rule “Rule 3” for Child
 LOG Rule “Rule 3” for Stranger
 LOG Rule “Rule 3” for Fisher
 LOG Time → Day 2, Day
-LOG Rule “Rule 2”
-LOG Time → Day 2, Dusk
-LOG Time → Day 2, Night
-LOG Time → Day 3, Dawn
-LOG Rule “Rule 0” for Child
-LOG Rule “Rule 0” for Keeper
-LOG Rule “Rule 0” for Stranger
-LOG Rule “Rule 0” for Fisher
-LOG Rule “Rule 3” for Child
-LOG Rule “Rule 3” for Keeper
-LOG Rule “Rule 3” for Stranger
-LOG Rule “Rule 3” for Fisher
-LOG Time → Day 3, Day
-LOG Rule “Rule 2”
-LOG Time → Day 3, Dusk
-LOG Time → Day 3, Night
-LOG Time → Day 4, Dawn
-LOG Rule “Rule 0” for Child
-LOG Rule “Rule 0” for Keeper
-LOG Rule “Rule 0” for Stranger
-LOG Rule “Rule 0” for Fisher
-LOG Rule “Rule 3” for Child
-LOG Rule “Rule 3” for Keeper
-LOG Rule “Rule 3” for Stranger
-LOG Rule “Rule 3” for Fisher
-LOG Time → Day 4, Day
-LOG Rule “Rule 2”
-FLOW flow-0-bfd194ee seed=0
-LINE f0n0-e0af0e0e - "Line f0n0-e0af0e0e" #L_f0n0-e0af0e0e [] playing=flow-0-bfd194ee flow=flow-0-bfd194ee depth=0 t=1/Dawn/1635/7:40
-END f0n0-e0af0e0e playing=- flow=flow-0-bfd194ee depth=0 t=1/Day/0/8:21
-SAVE {"changes":{"prop:Guild.Power":0},"day":1,"phase":"Day","seconds":0,"rng":24301}
-FLOW flow-0-bfd194ee seed=1
-LINE f0n0-e0af0e0e - "Line f0n0-e0af0e0e" #L_f0n0-e0af0e0e [] playing=flow-0-bfd194ee flow=flow-0-bfd194ee depth=0 t=1/Dawn/1635/7:40
-END f0n0-e0af0e0e playing=- flow=flow-0-bfd194ee depth=0 t=1/Dawn/1635/7:40
-SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":1635,"rng":2654435761}
-FLOW flow-0-bfd194ee seed=2
-LINE f0n0-e0af0e0e - "Line f0n0-e0af0e0e" #L_f0n0-e0af0e0e [] playing=flow-0-bfd194ee flow=flow-0-bfd194ee depth=0 t=1/Dawn/1635/7:40
-END f0n0-e0af0e0e playing=- flow=flow-0-bfd194ee depth=0 t=1/Dawn/1635/7:40
-SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":1635,"rng":1013904226}
-FLOW flow-0-bfd194ee seed=3
-LINE f0n0-e0af0e0e - "Line f0n0-e0af0e0e" #L_f0n0-e0af0e0e [] playing=flow-0-bfd194ee flow=flow-0-bfd194ee depth=0 t=1/Dawn/1635/7:40
-END f0n0-e0af0e0e playing=- flow=flow-0-bfd194ee depth=0 t=1/Dusk/0/16:48
-SAVE {"changes":{"prop:Guild.Power":0},"day":1,"phase":"Dusk","seconds":0,"rng":3668339987}
-FLOW flow-0-bfd194ee seed=4
-LINE f0n0-e0af0e0e - "Line f0n0-e0af0e0e" #L_f0n0-e0af0e0e [] playing=flow-0-bfd194ee flow=flow-0-bfd194ee depth=0 t=1/Dawn/1635/7:40
-END f0n0-e0af0e0e playing=- flow=flow-0-bfd194ee depth=0 t=1/Dawn/1635/7:40
-SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":1635,"rng":2027808452}
-FLOW flow-0-bfd194ee seed=5
-LINE f0n0-e0af0e0e - "Line f0n0-e0af0e0e" #L_f0n0-e0af0e0e [] playing=flow-0-bfd194ee flow=flow-0-bfd194ee depth=0 t=1/Dawn/1635/7:40
-END f0n0-e0af0e0e playing=- flow=flow-0-bfd194ee depth=0 t=1/Dawn/1635/7:40
-SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":1635,"rng":387276917}
-FLOW flow-1-bcc92e94 seed=0
-END f1n0-ccba7d04 playing=- flow=flow-1-bcc92e94 depth=0 t=2/Dawn/0/7:13
-SAVE {"changes":{"prop:Child.Title":true,"prop:Fisher.Brave":" 4 ","prop:Fisher.Title":true,"prop:Guild.Power":0,"prop:Keeper.Title":true,"prop:Stranger.Title":true,"rel:Character->Faction.Loyal:Child:Guild":true,"var:World.Count":false,"var:World.Missing":"Day"},"day":2,"phase":"Dawn","seconds":0,"rng":1831590114}
-FLOW flow-1-bcc92e94 seed=1
-END f1n0-ccba7d04 playing=- flow=flow-1-bcc92e94 depth=0 t=2/Dawn/0/7:13
-SAVE {"changes":{"prop:Child.Title":true,"prop:Fisher.Brave":" 4 ","prop:Fisher.Title":true,"prop:Guild.Power":0,"prop:Keeper.Title":true,"prop:Stranger.Title":true,"rel:Character->Faction.Loyal:Child:Guild":true,"var:World.Count":false,"var:World.Missing":"Day"},"day":2,"phase":"Dawn","seconds":0,"rng":191034278}
-FLOW flow-1-bcc92e94 seed=2
-END f1n0-ccba7d04 playing=- flow=flow-1-bcc92e94 depth=0 t=2/Dawn/0/7:13
-SAVE {"changes":{"prop:Child.Title":true,"prop:Fisher.Brave":" 4 ","prop:Fisher.Title":true,"prop:Guild.Power":0,"prop:Keeper.Title":true,"prop:Stranger.Title":true,"rel:Character->Faction.Loyal:Child:Guild":true,"var:World.Count":true,"var:World.Missing":"Day"},"day":2,"phase":"Dawn","seconds":0,"rng":2845470039}
-FLOW flow-1-bcc92e94 seed=3
-END f1n0-ccba7d04 playing=- flow=flow-1-bcc92e94 depth=0 t=2/Dawn/0/7:13
-SAVE {"changes":{"prop:Child.Title":true,"prop:Fisher.Brave":" 4 ","prop:Fisher.Title":true,"prop:Guild.Power":0,"prop:Keeper.Title":true,"prop:Stranger.Title":true,"rel:Character->Faction.Loyal:Child:Guild":true,"var:World.Count":true,"var:World.Missing":"Day"},"day":2,"phase":"Dawn","seconds":0,"rng":1204938504}
-FLOW flow-1-bcc92e94 seed=4
-END f1n0-ccba7d04 playing=- flow=flow-1-bcc92e94 depth=0 t=2/Dawn/0/7:13
-SAVE {"changes":{"prop:Child.Title":true,"prop:Fisher.Brave":" 4 ","prop:Fisher.Title":true,"prop:Guild.Power":0,"prop:Keeper.Title":true,"prop:Stranger.Title":true,"rel:Character->Faction.Loyal:Child:Guild":true,"var:World.Count":true,"var:World.Missing":"Day"},"day":2,"phase":"Dawn","seconds":0,"rng":3859374265}
-FLOW flow-1-bcc92e94 seed=5
-END f1n0-ccba7d04 playing=- flow=flow-1-bcc92e94 depth=0 t=2/Dawn/0/7:13
-SAVE {"changes":{"prop:Child.Title":true,"prop:Fisher.Brave":" 4 ","prop:Fisher.Title":true,"prop:Guild.Power":0,"prop:Keeper.Title":true,"prop:Stranger.Title":true,"rel:Character->Faction.Loyal:Child:Guild":true,"var:World.Count":true,"var:World.Missing":"Day"},"day":2,"phase":"Dawn","seconds":0,"rng":2218842730}
-FLOW flow-2-eca3abd8 seed=0
-LINE f2n0-38a54622 Fisher "Line f2n0-38a54622 true0. Dawn time } and {" #L_f2n0-38a54622 [0:f2n4-5f6e6179:#-] playing=flow-2-eca3abd8 flow=flow-2-eca3abd8 depth=0 t=1/Dawn/1635/7:40
-END f2n4-5f6e6179 playing=- flow=flow-2-eca3abd8 depth=0 t=1/Dusk/10980/19:51
-SAVE {"changes":{"prop:Guild.Power":0,"var:World.Storm":0,"visit:f2n4-5f6e6179":1},"day":1,"phase":"Dusk","seconds":10980,"rng":24301}
-FLOW flow-2-eca3abd8 seed=1
-LINE f2n0-38a54622 Fisher "Line f2n0-38a54622 true0. Dawn time } and {" #L_f2n0-38a54622 [0:f2n4-5f6e6179:#-] playing=flow-2-eca3abd8 flow=flow-2-eca3abd8 depth=0 t=1/Dawn/1635/7:40
-END f2n4-5f6e6179 playing=- flow=flow-2-eca3abd8 depth=0 t=1/Dusk/8535/19:10
-SAVE {"changes":{"prop:Guild.Power":0,"var:World.Storm":0,"visit:f2n4-5f6e6179":1},"day":1,"phase":"Dusk","seconds":8535,"rng":2654435761}
-FLOW flow-2-eca3abd8 seed=2
-LINE f2n0-38a54622 Fisher "Line f2n0-38a54622 true0. Dawn time } and {" #L_f2n0-38a54622 [0:f2n4-5f6e6179:#-] playing=flow-2-eca3abd8 flow=flow-2-eca3abd8 depth=0 t=1/Dawn/1635/7:40
-END f2n4-5f6e6179 playing=- flow=flow-2-eca3abd8 depth=0 t=1/Dusk/8535/19:10
-SAVE {"changes":{"prop:Guild.Power":0,"var:World.Storm":0,"visit:f2n4-5f6e6179":1},"day":1,"phase":"Dusk","seconds":8535,"rng":1013904226}
-FLOW flow-2-eca3abd8 seed=3
-LINE f2n0-38a54622 Fisher "Line f2n0-38a54622 true0. Dawn time } and {" #L_f2n0-38a54622 [0:f2n4-5f6e6179:#-] playing=flow-2-eca3abd8 flow=flow-2-eca3abd8 depth=0 t=1/Dawn/1635/7:40
-END f2n4-5f6e6179 playing=- flow=flow-2-eca3abd8 depth=0 t=2/Day/12810/11:54
-SAVE {"changes":{"prop:Child.Title":true,"prop:Fisher.Title":true,"prop:Guild.Power":-1,"prop:Keeper.Title":true,"prop:Stranger.Title":true,"var:World.Count":0,"var:World.Storm":0,"visit:f2n4-5f6e6179":1},"day":2,"phase":"Day","seconds":12810,"rng":3668339987}
-FLOW flow-2-eca3abd8 seed=4
-LINE f2n0-38a54622 Fisher "Line f2n0-38a54622 true0. Dawn time } and {" #L_f2n0-38a54622 [0:f2n4-5f6e6179:#-] playing=flow-2-eca3abd8 flow=flow-2-eca3abd8 depth=0 t=1/Dawn/1635/7:40
-END f2n4-5f6e6179 playing=- flow=flow-2-eca3abd8 depth=0 t=1/Dusk/8535/19:10
-SAVE {"changes":{"prop:Guild.Power":0,"var:World.Storm":0,"visit:f2n4-5f6e6179":1},"day":1,"phase":"Dusk","seconds":8535,"rng":2027808452}
-FLOW flow-2-eca3abd8 seed=5
-LINE f2n0-38a54622 Fisher "Line f2n0-38a54622 true0. Dawn time } and {" #L_f2n0-38a54622 [0:f2n4-5f6e6179:#-] playing=flow-2-eca3abd8 flow=flow-2-eca3abd8 depth=0 t=1/Dawn/1635/7:40
-END f2n4-5f6e6179 playing=- flow=flow-2-eca3abd8 depth=0 t=1/Dusk/8535/19:10
-SAVE {"changes":{"prop:Guild.Power":0,"var:World.Storm":0,"visit:f2n4-5f6e6179":1},"day":1,"phase":"Dusk","seconds":8535,"rng":387276917}
-FLOW flow-3-c72059a2 seed=0
-LINE f3n2-d84ba168 Stranger "Line f3n2-d84ba168 Warm stray } here" #- [] playing=flow-3-c72059a2 flow=flow-3-c72059a2 depth=0 t=1/Day/11985/11:40
-END f3n2-d84ba168 playing=- flow=flow-3-c72059a2 depth=0 t=1/Dusk/0/16:48
-SAVE {"changes":{"prop:Guild.Power":0,"var:World.Storm":-2.5,"visit:f3n1-1fb92a0e":1},"day":1,"phase":"Dusk","seconds":0,"rng":3663155927}
-FLOW flow-3-c72059a2 seed=1
-LINE f3n2-d84ba168 Stranger "Line f3n2-d84ba168 Warm stray } here" #- [] playing=flow-3-c72059a2 flow=flow-3-c72059a2 depth=0 t=1/Day/11985/11:40
-END f3n2-d84ba168 playing=- flow=flow-3-c72059a2 depth=0 t=1/Day/11985/11:40
-SAVE {"changes":{"prop:Guild.Power":0,"var:World.Storm":0.5,"visit:f3n1-1fb92a0e":1},"day":1,"phase":"Day","seconds":11985,"rng":2022600091}
-FLOW flow-3-c72059a2 seed=2
-END f3n1-1fb92a0e playing=- flow=flow-3-c72059a2 depth=0 t=1/Day/11985/11:40
-SAVE {"changes":{"prop:Guild.Power":0,"var:World.Storm":-4.5,"visit:f3n1-1fb92a0e":1},"day":1,"phase":"Day","seconds":11985,"rng":382068556}
-FLOW flow-3-c72059a2 seed=3
-END f3n1-1fb92a0e playing=- flow=flow-3-c72059a2 depth=0 t=1/Day/11985/11:40
-SAVE {"changes":{"prop:Guild.Power":0,"var:World.Storm":-1.5,"visit:f3n1-1fb92a0e":1},"day":1,"phase":"Day","seconds":11985,"rng":3036504317}
-FLOW flow-3-c72059a2 seed=4
-END f3n1-1fb92a0e playing=- flow=flow-3-c72059a2 depth=0 t=1/Day/11985/11:40
-SAVE {"changes":{"prop:Guild.Power":0,"var:World.Storm":1.5,"visit:f3n1-1fb92a0e":1},"day":1,"phase":"Day","seconds":11985,"rng":1395972782}
-FLOW flow-3-c72059a2 seed=5
-LINE f3n2-d84ba168 Stranger "Line f3n2-d84ba168 Warm stray } here" #- [] playing=flow-3-c72059a2 flow=flow-3-c72059a2 depth=0 t=1/Day/11985/11:40
-END f3n2-d84ba168 playing=- flow=flow-3-c72059a2 depth=0 t=1/Day/11985/11:40
-SAVE {"changes":{"prop:Guild.Power":0,"var:World.Storm":1.5,"visit:f3n1-1fb92a0e":1},"day":1,"phase":"Day","seconds":11985,"rng":4050408543}
-RESTORE true false,true,0,false,true,true,true,-1,true,true,"Night",true,"Calm",true,true,true,0,"abc",false,false,true,false,1,true
-EDGE0 1 Day 0 8:21
-DAYS0 5 Day 24210 15:4
-EDGE1 1 Dawn 4020 8:20
-DAYS1 5 Day 24150 15:3
+LOG Rule “Rule 1” for Keeper
+LOG Rule “Rule 1” for Child
+LOG Rule “Rule 1” for Stranger
+LOG Rule “Rule 1” for Fisher
+FLOW flow-0-5e893dee seed=0
+ERROR The flow ran 10,000 automatic steps without reaching a line: check for a loop of conditions, jumps or hubs.
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":14684,"prop:Fisher.Title":false,"prop:Stranger.Mood":false,"rel:Character->Character.Trust:Child:$self":0,"rel:Character->Faction.Loyal:Stranger:Watch":14688,"var:World.Count":1},"day":3672,"phase":"Dusk","seconds":27900,"rng":24301}
+FLOW flow-0-5e893dee seed=1
+ERROR The flow ran 10,000 automatic steps without reaching a line: check for a loop of conditions, jumps or hubs.
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":14684,"prop:Fisher.Title":false,"prop:Stranger.Mood":false,"rel:Character->Character.Trust:Child:$self":0,"rel:Character->Faction.Loyal:Stranger:Watch":14688,"var:World.Count":1},"day":3672,"phase":"Dusk","seconds":27900,"rng":2654435761}
+FLOW flow-0-5e893dee seed=2
+ERROR The flow ran 10,000 automatic steps without reaching a line: check for a loop of conditions, jumps or hubs.
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":14684,"prop:Fisher.Title":false,"prop:Stranger.Mood":false,"rel:Character->Character.Trust:Child:$self":0,"rel:Character->Faction.Loyal:Stranger:Watch":14688,"var:World.Count":1},"day":3672,"phase":"Dusk","seconds":27900,"rng":1013904226}
+FLOW flow-0-5e893dee seed=3
+ERROR The flow ran 10,000 automatic steps without reaching a line: check for a loop of conditions, jumps or hubs.
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":14684,"prop:Fisher.Title":false,"prop:Stranger.Mood":false,"rel:Character->Character.Trust:Child:$self":0,"rel:Character->Faction.Loyal:Stranger:Watch":14688,"var:World.Count":1},"day":3672,"phase":"Dusk","seconds":27900,"rng":3668339987}
+FLOW flow-0-5e893dee seed=4
+ERROR The flow ran 10,000 automatic steps without reaching a line: check for a loop of conditions, jumps or hubs.
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":14684,"prop:Fisher.Title":false,"prop:Stranger.Mood":false,"rel:Character->Character.Trust:Child:$self":0,"rel:Character->Faction.Loyal:Stranger:Watch":14688,"var:World.Count":1},"day":3672,"phase":"Dusk","seconds":27900,"rng":2027808452}
+FLOW flow-0-5e893dee seed=5
+ERROR The flow ran 10,000 automatic steps without reaching a line: check for a loop of conditions, jumps or hubs.
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":14684,"prop:Fisher.Title":false,"prop:Stranger.Mood":false,"rel:Character->Character.Trust:Child:$self":0,"rel:Character->Faction.Loyal:Stranger:Watch":14688,"var:World.Count":1},"day":3672,"phase":"Dusk","seconds":27900,"rng":387276917}
+FLOW flow-1-acbb7d55 seed=0
+ERROR Call nodes nested 100 deep: check for flows that call each other in a loop.
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":0,"rng":24301}
+FLOW flow-1-acbb7d55 seed=1
+ERROR Call nodes nested 100 deep: check for flows that call each other in a loop.
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":0,"rng":2654435761}
+FLOW flow-1-acbb7d55 seed=2
+ERROR Call nodes nested 100 deep: check for flows that call each other in a loop.
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":0,"rng":1013904226}
+FLOW flow-1-acbb7d55 seed=3
+ERROR Call nodes nested 100 deep: check for flows that call each other in a loop.
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":0,"rng":3668339987}
+FLOW flow-1-acbb7d55 seed=4
+ERROR Call nodes nested 100 deep: check for flows that call each other in a loop.
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":0,"rng":2027808452}
+FLOW flow-1-acbb7d55 seed=5
+ERROR Call nodes nested 100 deep: check for flows that call each other in a loop.
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":0,"rng":387276917}
+FLOW flow-2-4b9a430b seed=0
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Day/5400/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Day/5406/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Day/10806/23:12
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Night/5400/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Night/5406/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Night/10806/15:44
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Day/5400/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Day/5406/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Day/10806/23:12
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Night/5400/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Night/5406/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Night/10806/15:44
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Day/5400/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Day/5406/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Day/10806/23:12
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Night/5400/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Night/5406/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Night/10806/15:44
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Day/5400/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Day/5406/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Day/10806/23:12
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":12,"prop:Guild.Power":9,"prop:Stranger.Mood":false,"rel:Character->Character.Trust:Fisher:$self":4,"rel:Character->Faction.Loyal:Stranger:Watch":16,"var:World.Count":1,"visit:f2n5-ba168b0c":21},"day":4,"phase":"Dusk","seconds":6,"rng":4167109203}
+FLOW flow-2-4b9a430b seed=1
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=7/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=7/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=7/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=7/Dusk/5400/4:43
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":24,"prop:Guild.Power":9,"prop:Stranger.Mood":false,"rel:Character->Character.Trust:Fisher:$self":5,"rel:Character->Faction.Loyal:Stranger:Watch":28,"var:World.Count":1,"visit:f2n5-ba168b0c":21},"day":7,"phase":"Dusk","seconds":5406,"rng":3030506643}
+FLOW flow-2-4b9a430b seed=2
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Day/6/20:12
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Day/5406/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Day/5412/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Night/6/12:44
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Night/5406/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Night/5412/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Day/6/20:12
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Day/5406/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Day/5412/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Night/6/12:44
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Night/5406/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Night/5412/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Day/6/20:12
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Day/5406/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Day/5412/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Night/6/12:44
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Night/5406/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Night/5412/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Day/6/20:12
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Day/5406/21:42
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":12,"prop:Guild.Power":9,"prop:Stranger.Mood":false,"rel:Character->Character.Trust:Fisher:$self":4,"rel:Character->Faction.Loyal:Stranger:Watch":16,"var:World.Count":1,"visit:f2n5-ba168b0c":21},"day":4,"phase":"Day","seconds":5412,"rng":3349423315}
+FLOW flow-2-4b9a430b seed=3
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=7/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=7/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=7/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=7/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=7/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=7/Dusk/10806/6:13
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":28,"prop:Guild.Power":9,"prop:Stranger.Mood":false,"rel:Character->Character.Trust:Fisher:$self":4,"rel:Character->Faction.Loyal:Stranger:Watch":28,"var:World.Count":1,"visit:f2n5-ba168b0c":21},"day":8,"phase":"Dawn","seconds":6,"rng":3412575199}
+FLOW flow-2-4b9a430b seed=4
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Day/5400/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Day/5406/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Day/10806/23:12
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Night/5400/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Night/5406/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Night/10806/15:44
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Day/5400/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Day/5406/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Day/10806/23:12
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Night/5400/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Night/5406/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Night/10806/15:44
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Day/5400/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Day/5406/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Day/10806/23:12
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Night/5400/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Night/5406/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Night/10806/15:44
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Day/5400/21:42
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":12,"prop:Guild.Power":9,"prop:Stranger.Mood":false,"rel:Character->Character.Trust:Fisher:$self":5,"rel:Character->Faction.Loyal:Stranger:Watch":16,"var:World.Count":1,"visit:f2n5-ba168b0c":21},"day":4,"phase":"Day","seconds":5406,"rng":68360245}
+FLOW flow-2-4b9a430b seed=5
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=1/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=2/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=3/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=4/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=5/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=6/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=7/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=7/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=7/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=7/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=0 t=7/Dusk/5406/4:43
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":24,"prop:Guild.Power":9,"prop:Stranger.Mood":false,"rel:Character->Character.Trust:Fisher:$self":5,"rel:Character->Faction.Loyal:Stranger:Watch":28,"var:World.Count":1,"visit:f2n5-ba168b0c":21},"day":7,"phase":"Dusk","seconds":5412,"rng":763347799}
+FLOW flow-3-491b21cc seed=0
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Day/5400/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Day/5406/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Day/10806/23:12
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Night/5400/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Night/5406/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Night/10806/15:44
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Day/5400/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Day/5406/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Day/10806/23:12
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Night/5400/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Night/5406/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Night/10806/15:44
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Day/5400/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Day/5406/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Day/10806/23:12
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Night/5400/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Night/5406/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Night/10806/15:44
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Day/5400/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Day/5406/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Day/10806/23:12
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":12,"prop:Guild.Power":9,"prop:Stranger.Mood":false,"prop:Watch.Power":2,"rel:Character->Character.Trust:Fisher:$self":4,"rel:Character->Faction.Loyal:Stranger:Watch":16,"var:World.Count":1,"visit:f2n5-ba168b0c":21},"day":4,"phase":"Dusk","seconds":6,"rng":4167109203}
+FLOW flow-3-491b21cc seed=1
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=7/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=7/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=7/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=7/Dusk/5400/4:43
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":24,"prop:Guild.Power":9,"prop:Stranger.Mood":false,"prop:Watch.Power":2,"rel:Character->Character.Trust:Fisher:$self":5,"rel:Character->Faction.Loyal:Stranger:Watch":28,"var:World.Count":1,"visit:f2n5-ba168b0c":21},"day":7,"phase":"Dusk","seconds":5406,"rng":3030506643}
+FLOW flow-3-491b21cc seed=2
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Day/6/20:12
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Day/5406/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Day/5412/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Night/6/12:44
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Night/5406/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Night/5412/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Day/6/20:12
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Day/5406/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Day/5412/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Night/6/12:44
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Night/5406/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Night/5412/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Day/6/20:12
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Day/5406/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Day/5412/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Night/6/12:44
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Night/5406/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Night/5412/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Day/6/20:12
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Day/5406/21:42
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":12,"prop:Guild.Power":9,"prop:Stranger.Mood":false,"prop:Watch.Power":2,"rel:Character->Character.Trust:Fisher:$self":4,"rel:Character->Faction.Loyal:Stranger:Watch":16,"var:World.Count":1,"visit:f2n5-ba168b0c":21},"day":4,"phase":"Day","seconds":5412,"rng":3349423315}
+FLOW flow-3-491b21cc seed=3
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dusk/10806/6:13
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=7/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=7/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=7/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=7/Dusk/5400/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=7/Dusk/5406/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=7/Dusk/10806/6:13
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":28,"prop:Guild.Power":9,"prop:Stranger.Mood":false,"prop:Watch.Power":2,"rel:Character->Character.Trust:Fisher:$self":4,"rel:Character->Faction.Loyal:Stranger:Watch":28,"var:World.Count":1,"visit:f2n5-ba168b0c":21},"day":8,"phase":"Dawn","seconds":6,"rng":3412575199}
+FLOW flow-3-491b21cc seed=4
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Day/5400/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Day/5406/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Day/10806/23:12
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Night/5400/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Night/5406/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Night/10806/15:44
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Day/5400/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Day/5406/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Day/10806/23:12
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Night/5400/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Night/5406/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Night/10806/15:44
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Day/5400/21:42
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Day/5406/21:42
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Day/10806/23:12
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Night/5400/14:14
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Night/5406/14:14
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Night/10806/15:44
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/5412/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Day/5400/21:42
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":12,"prop:Guild.Power":9,"prop:Stranger.Mood":false,"prop:Watch.Power":2,"rel:Character->Character.Trust:Fisher:$self":5,"rel:Character->Faction.Loyal:Stranger:Watch":16,"var:World.Count":1,"visit:f2n5-ba168b0c":21},"day":4,"phase":"Day","seconds":5406,"rng":68360245}
+FLOW flow-3-491b21cc seed=5
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dawn/6/14:20
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dawn/5406/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=1/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=2/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=3/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=4/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=5/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dusk/5406/4:43
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=6/Dusk/5412/4:43
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=7/Dawn/5400/15:50
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=7/Dawn/5406/15:50
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=7/Dawn/10806/17:20
+LINE f2n5-ba168b0c - "Line f2n5-ba168b0c 00." #L_f2n5-ba168b0c [0:f2n2-703115e2:Line f2n2-703115e2The Watch.#L_f2n2-703115e2] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=7/Dusk/6/3:13
+LINE f2n2-703115e2 Fisher "Line f2n2-703115e2The Watch." #L_f2n2-703115e2 [0:f2n5-ba168b0c:Line f2n5-ba168b0c 00.#L_f2n5-ba168b0c] playing=flow-2-4b9a430b flow=flow-2-4b9a430b depth=1 t=7/Dusk/5406/4:43
+SAVE {"changes":{"prop:$self.Brave":true,"prop:Fisher.Mood":24,"prop:Guild.Power":9,"prop:Stranger.Mood":false,"prop:Watch.Power":2,"rel:Character->Character.Trust:Fisher:$self":5,"rel:Character->Faction.Loyal:Stranger:Watch":28,"var:World.Count":1,"visit:f2n5-ba168b0c":21},"day":7,"phase":"Dusk","seconds":5412,"rng":763347799}
+RESTORE true 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,1.5,false,0,-1,false,3,false,true,true,-1,true
+EDGE0 1 Day 0 20:12
+DAYS0 3 Dusk 6180 4:56
+EDGE1 1 Dawn 21060 20:11
+DAYS1 3 Dusk 6120 4:55

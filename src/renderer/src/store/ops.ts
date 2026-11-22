@@ -38,9 +38,11 @@ import type {
   SectionId,
   StateVariable,
   StoryTest,
+  Tag,
   Template
 } from '@shared/schema'
 import { coerceValue } from '@shared/values'
+import { TAG_COLORS } from '@shared/tags'
 import { isDerivedTechnicalName, toTechnicalName, uniqueTechnicalName } from '@shared/technicalName'
 import { compareOrder, nextOrder } from '../lib/tree'
 import { docExists, selectionExists, useProjectStore, type TreeKind } from './projectStore'
@@ -133,7 +135,8 @@ export function duplicateEntity(sourceId: string): string | null {
     for (const e of all) if (e.folderId === source.folderId && e.order > source.order) e.order += 1
     p.entities[id] = {
       ...makeEntity(id, name, technicalName, source.templateId, source.folderId, source.order + 1),
-      values: { ...source.values }
+      values: { ...source.values },
+      ...(source.tagIds?.length ? { tagIds: [...source.tagIds] } : {})
     }
   })
   if (!ok) return null
@@ -808,4 +811,84 @@ function clean<T extends object>(o: T): T {
 
 export function sortedProperties(template: Template): PropertyDef[] {
   return Object.values(template.properties).sort(compareOrder)
+}
+
+// ---------------------------------------------------------------------------
+// Tags (format 8)
+
+/** Add a tag (a name is made unique), optionally putting it on an entity straight away. Returns its id. */
+export function addTag(name = 'New tag', onEntityId?: string): string | null {
+  const id = newId()
+  const ok = edit('Add tag', (p) => {
+    const all = Object.values(p.tags ?? {})
+    const base = name.trim() || 'New tag'
+    let label = base
+    for (let i = 2; all.some((t) => t.name.toLowerCase() === label.toLowerCase()); i++) label = `${base} ${i}`
+    p.tags ??= {}
+    p.tags[id] = {
+      id,
+      name: label,
+      technicalName: uniqueTechnicalName(toTechnicalName(label), all.map((t) => t.technicalName)),
+      color: TAG_COLORS[all.length % TAG_COLORS.length],
+      description: '',
+      order: nextOrder(all)
+    }
+    const entity = onEntityId ? p.entities[onEntityId] : undefined
+    if (entity) entity.tagIds = [...(entity.tagIds ?? []), id]
+  })
+  return ok ? id : null
+}
+
+export function updateTag(id: string, patch: Partial<Pick<Tag, 'name' | 'technicalName' | 'color' | 'description'>>): void {
+  edit('Edit tag', (p) => {
+    const tag = p.tags?.[id]
+    if (!tag) return
+    const name = patch.name?.trim()
+    // The technical name follows the name until it's edited by hand, like everywhere else.
+    if (name && name !== tag.name && patch.technicalName === undefined && isDerivedTechnicalName(tag.technicalName, tag.name)) {
+      const others = Object.values(p.tags ?? {}).filter((t) => t.id !== id).map((t) => t.technicalName)
+      tag.technicalName = uniqueTechnicalName(toTechnicalName(name), others)
+    }
+    if (name) tag.name = name
+    if (patch.technicalName !== undefined) tag.technicalName = patch.technicalName.trim()
+    if (patch.color !== undefined) tag.color = patch.color
+    if (patch.description !== undefined) tag.description = patch.description
+  })
+}
+
+/** Delete a tag and take it off every entity. */
+export function deleteTag(id: string): void {
+  edit('Delete tag', (p) => {
+    if (!p.tags?.[id]) return
+    delete p.tags[id]
+    if (Object.keys(p.tags).length === 0) delete p.tags
+    for (const e of Object.values(p.entities)) {
+      if (!e.tagIds?.includes(id)) continue
+      e.tagIds = e.tagIds.filter((t) => t !== id)
+      if (e.tagIds.length === 0) delete e.tagIds
+    }
+  })
+}
+
+/** Put a tag on an entity, or take it off. */
+export function toggleEntityTag(entityId: string, tagId: string, on: boolean): void {
+  edit(on ? 'Add tag' : 'Remove tag', (p) => {
+    const e = p.entities[entityId]
+    if (!e || !p.tags?.[tagId]) return
+    const has = e.tagIds?.includes(tagId) ?? false
+    if (on && !has) e.tagIds = [...(e.tagIds ?? []), tagId]
+    if (!on && has) {
+      e.tagIds = e.tagIds!.filter((t) => t !== tagId)
+      if (e.tagIds.length === 0) delete e.tagIds
+    }
+  })
+}
+
+export function reorderTags(orderedIds: string[]): void {
+  edit('Reorder tags', (p) => {
+    orderedIds.forEach((id, order) => {
+      const t = p.tags?.[id]
+      if (t && t.order !== order) t.order = order
+    })
+  })
 }

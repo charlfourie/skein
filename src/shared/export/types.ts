@@ -109,6 +109,8 @@ export interface ExportEntity {
   template: string
   /** Every property, defaults applied. Enums as option names, links as entity names. */
   values: Record<string, ExportValue>
+  /** Its tags, by technical name ("Treasure"), in the project's tag order. Optional extra: older runtimes ignore it. */
+  tags?: string[]
 }
 
 export interface ExportRelationship extends ExportDef {

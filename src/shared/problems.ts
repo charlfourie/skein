@@ -15,7 +15,7 @@ export type ProblemPlace =
   | { kind: 'rule'; ruleId: string }
   | { kind: 'entity'; entityId: string }
   | { kind: 'template'; templateId: string }
-  | { kind: 'state'; doc: 'world' | 'relationships' | 'time' }
+  | { kind: 'state'; doc: 'world' | 'relationships' | 'time' | 'tags' }
   | { kind: 'test'; flowId: string; testId: string }
   | { kind: 'project' }
 
@@ -80,6 +80,8 @@ export function collectProblems(project: Project, opts: ProblemsOptions = {}): P
         out.push({ ...base, place: { kind: 'state', doc: 'world' }, group: 'World variables', label: `${v.namespace}.${v.technicalName || v.name}`, order: 0 })
       } else if (project.state.relationships[owner]) {
         out.push({ ...base, place: { kind: 'state', doc: 'relationships' }, group: 'Relationships', label: project.state.relationships[owner].name, order: 0 })
+      } else if (project.tags?.[owner]) {
+        out.push({ ...base, place: { kind: 'state', doc: 'tags' }, group: 'Tags', label: project.tags[owner].name, order: project.tags[owner].order })
       } else if (owner === 'state:time' || phaseIds.has(owner)) {
         out.push({ ...base, place: { kind: 'state', doc: 'time' }, group: 'Time and rules', label: phaseIds.has(owner) ? `Phase “${project.state.time.phases[owner].label}”` : 'Time', order: -1 })
       } else {

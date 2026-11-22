@@ -33,6 +33,7 @@ export type SearchTarget =
   | { kind: 'entity'; entityId: string; field: 'name' | 'technicalName' }
   | { kind: 'template'; templateId: string }
   | { kind: 'variable'; variableId: string }
+  | { kind: 'tag'; tagId: string }
 
 export interface SearchOptions {
   query: string
@@ -170,6 +171,9 @@ export function searchableFields(project: Project, opts: Pick<SearchOptions, 'fl
   for (const t of Object.values(project.templates).sort((a, b) => a.name.localeCompare(b.name))) {
     out.push({ target: { kind: 'template', templateId: t.id }, category: 'names', fieldLabel: 'Template', flowId: null, value: t.name })
   }
+  for (const t of Object.values(project.tags ?? {}).sort((a, b) => a.name.localeCompare(b.name))) {
+    out.push({ target: { kind: 'tag', tagId: t.id }, category: 'names', fieldLabel: 'Tag', flowId: null, value: t.name })
+  }
   for (const v of Object.values(project.state.variables).sort((a, b) => a.namespace.localeCompare(b.namespace) || a.technicalName.localeCompare(b.technicalName))) {
     out.push({ target: { kind: 'variable', variableId: v.id }, category: 'names', fieldLabel: 'Variable', flowId: null, value: `${v.namespace}.${v.technicalName}` })
   }
@@ -303,6 +307,8 @@ export function targetKey(t: SearchTarget): string {
       return `template:${t.templateId}`
     case 'variable':
       return `variable:${t.variableId}`
+    case 'tag':
+      return `tag:${t.tagId}`
   }
 }
 

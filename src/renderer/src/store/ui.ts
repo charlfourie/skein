@@ -36,6 +36,12 @@ interface UiState {
   setFlowView(view: FlowView): void
   /** "Things to try", shown beside the canvas while a demo is open (null: not a demo, or dismissed). */
   tryList: { title: string; items: string[] } | null
+  /** The tag to bring into view on the Tags page. */
+  tagFocus: { id: string; nonce: number } | null
+  focusTag(id: string): void
+  /** Show only entities with this tag in the explorer (null: all). */
+  tagFilter: string | null
+  setTagFilter(id: string | null): void
   setTryList(list: { title: string; items: string[] } | null): void
   scenePaste: ScenePaste | null
   setScenePaste(paste: ScenePaste | null): void
@@ -58,6 +64,10 @@ export const useUi = create<UiState>((set) => ({
   flowView: 'canvas',
   setFlowView: (flowView) => set({ flowView }),
   tryList: null,
+  tagFocus: null,
+  focusTag: (id) => set({ tagFocus: { id, nonce: Date.now() } }),
+  tagFilter: null,
+  setTagFilter: (tagFilter) => set({ tagFilter }),
   setTryList: (tryList) => set({ tryList }),
   scenePaste: null,
   setScenePaste: (scenePaste) => set({ scenePaste }),

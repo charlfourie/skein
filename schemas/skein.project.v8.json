@@ -29,6 +29,12 @@
             },
             "type": "object"
           },
+          "tagIds": {
+            "items": {
+              "$ref": "#/properties/meta/properties/id"
+            },
+            "type": "array"
+          },
           "technicalName": {
             "default": "",
             "type": "string"
@@ -680,6 +686,41 @@
           "default": {},
           "type": "object"
         }
+      },
+      "type": "object"
+    },
+    "tags": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "properties": {
+          "color": {
+            "default": "#94a3b8",
+            "type": "string"
+          },
+          "description": {
+            "default": "",
+            "type": "string"
+          },
+          "id": {
+            "$ref": "#/properties/meta/properties/id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "order": {
+            "default": 0,
+            "type": "number"
+          },
+          "technicalName": {
+            "default": "",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object"
       },
       "type": "object"
     },

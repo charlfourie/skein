@@ -8,6 +8,11 @@ Project format 8 and export format 5 (see [VERSIONING.md](docs/VERSIONING.md)). 
 only need a version 5 runtime when they use the new hub behaviour below.
 
 ### Added
+- **Tags for entities.** Define a tag once (name, colour, note) and put it on any entity
+  from its sheet. Tags have their own section in the explorer: open one to see every
+  entity that carries it, or use its funnel to show only those entities. Tag names are
+  searchable and checked for clashes, and the export lists each entity's tags by technical
+  name (the C# runtime adds `Tags` and `HasTag`). Tags are part of project format 8.
 - **A backup before an upgrade.** Opening a project saved by an older Skein offers to
   download a copy of it as it was, since saving upgrades the format and older versions
   can't open the result.

@@ -118,7 +118,7 @@ export const ExportFileSchema = z
     templates: z.record(
       z.object({ id: z.string(), name: z.string(), properties: z.record(z.object({ ...defShape, state: z.literal(true).optional() }).strict()) }).strict()
     ),
-    entities: z.record(z.object({ id: z.string(), name: z.string(), template: z.string(), values: z.record(Value) }).strict()),
+    entities: z.record(z.object({ id: z.string(), name: z.string(), template: z.string(), values: z.record(Value), tags: z.array(z.string()).optional() }).strict()),
     state: z
       .object({
         variables: z.record(z.object({ ...defShape, hud: z.literal(true).optional() }).strict()),

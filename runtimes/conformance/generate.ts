@@ -47,7 +47,9 @@ function synth(seed: number): ExportFile {
       id: hex(),
       name: `${name} (shown)`,
       template: 'Character',
-      values: { Mood: pick(['Calm', 'Wary', 'Warm']), Energy: int(6), Title: pick(['', 'Sir', '3', 'Dusk']), Brave: r() < 0.5, Ally: pick([...factions, null]) }
+      values: { Mood: pick(['Calm', 'Wary', 'Warm']), Energy: int(6), Title: pick(['', 'Sir', '3', 'Dusk']), Brave: r() < 0.5, Ally: pick([...factions, null]) },
+      // Tags (an optional extra): some entities have none, some several.
+      ...(r() < 0.6 ? { tags: ['Brave', 'Shopkeeper', 'Treasure', 'Quest'].filter(() => r() < 0.5) } : {})
     }
   for (const name of factions) entities[name] = { id: hex(), name: `The ${name}`, template: 'Faction', values: { Power: int(10) - 3 } }
 
@@ -290,6 +292,12 @@ function trace(file: ExportFile): string {
   const lines: string[] = []
   const { conds, stmts } = collect(file)
   const selves = [null, ...Object.keys(file.entities).sort()]
+
+  // 0. Tags, for each entity that has any (an optional extra runtimes expose to games).
+  for (const name of Object.keys(file.entities).sort()) {
+    const tags = file.entities[name].tags
+    if (tags?.length) lines.push(`TAGS ${name} ${tags.join(',')}`)
+  }
 
   // 1. Statement sweep: run each statement, then evaluate every condition for each self.
   {

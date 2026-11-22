@@ -365,12 +365,26 @@ function StateInspector({ project, id }: { project: Project; id: StateDocId }) {
           <ReadOnly label="Game starts" value={`Day ${time.startDay}${start ? `, ${start}` : ''}`} />
         </Group>
       )}
-      <Group title="Character state">
-        <p className="text-xs leading-relaxed text-muted">
-          Per-character state (Mood, Health, Location) lives on templates: open a template, expand a property and switch on
-          “Changes during play”. Each entity’s value is its starting state.
-        </p>
-      </Group>
+      {id === 'tags' ? (
+        <Group title="Contents">
+          <Stats
+            items={[
+              ['Tags', Object.keys(project.tags ?? {}).length],
+              ['Tagged entities', Object.values(project.entities).filter((e) => e.tagIds?.length).length]
+            ]}
+          />
+          <p className="text-xs leading-relaxed text-muted">
+            Add a tag from any entity’s sheet. The funnel next to a tag in the explorer shows only the entities that carry it.
+          </p>
+        </Group>
+      ) : (
+        <Group title="Character state">
+          <p className="text-xs leading-relaxed text-muted">
+            Per-character state (Mood, Health, Location) lives on templates: open a template, expand a property and switch on
+            “Changes during play”. Each entity’s value is its starting state.
+          </p>
+        </Group>
+      )}
     </Fields>
   )
 }

@@ -208,7 +208,24 @@ export const EntitySchema = z
      * Starting values of one-way relationships from this entity:
      * relationship id → target entity id → value. Only set values are stored.
      */
-    relations: z.record(z.record(PropertyValueSchema)).optional()
+    relations: z.record(z.record(PropertyValueSchema)).optional(),
+    /** Tags on this entity, by tag id (format 8). */
+    tagIds: z.array(Id).optional()
+  })
+  .passthrough()
+
+/**
+ * A tag (format 8): a standard label for entities ("Treasure", "Shopkeeper"),
+ * defined once so every use spells it the same way. Exported by technical name.
+ */
+export const TagSchema = z
+  .object({
+    id: Id,
+    name: z.string(),
+    technicalName: z.string().default(''),
+    color: z.string().default('#94a3b8'),
+    description: z.string().default(''),
+    order: z.number().default(0)
   })
   .passthrough()
 
@@ -369,6 +386,8 @@ export const ProjectSchema = z
     flows: z.record(FlowSchema).default({}),
     templates: z.record(TemplateSchema).default({}),
     entities: z.record(EntitySchema).default({}),
+    /** Format 8: tags for entities. */
+    tags: z.record(TagSchema).optional(),
     state: StateSchema.default({}),
     scenarios: z.record(ScenarioSchema).optional(),
     tests: z.record(StoryTestSchema).optional()
@@ -378,6 +397,7 @@ export const ProjectSchema = z
 export type Position = z.output<typeof PositionSchema>
 export type ProjectMeta = z.output<typeof ProjectMetaSchema>
 export type Folder = z.output<typeof FolderSchema>
+export type Tag = z.output<typeof TagSchema>
 export type FlowNode = z.output<typeof FlowNodeSchema>
 export type FlowEdge = z.output<typeof FlowEdgeSchema>
 export type FlowFrame = z.output<typeof FlowFrameSchema>

@@ -30,7 +30,13 @@ template) and pick the template. The entity sheet shows every property:
 - a grey dot means it is inherited from the template default;
 - ↺ resets a value to the default.
 
-Duplicate an entity with Ctrl+D. At the bottom of its sheet: the lines it speaks, **Used in
+**Tags** are labels you define once, such as Treasure or Shopkeeper, then put on any entity:
+**Add a tag** under its name finds a tag or makes a new one as you type. Tags have their
+own section in the explorer: click one to open the **Tags** page (rename it, pick a colour,
+note what it means, and see every entity that carries it), or its funnel to show only those
+entities in the explorer. Games get each entity's tags in the export.
+
+Duplicate an entity with Ctrl+D (tags come along). At the bottom of its sheet: the lines it speaks, **Used in
 logic** (every condition, effect, requirement, line and rule that reads or changes its
 state or relationships, each a link) and the entities that link to it. A template's page
 lists the entities made from it, each a link to its sheet.

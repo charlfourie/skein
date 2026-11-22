@@ -2,12 +2,12 @@
   "format": "skein.export",
   "version": 5,
   "project": {
-    "id": "399d3a55",
+    "id": "446cf4bd",
     "name": "Synthetic 11"
   },
   "templates": {
     "Character": {
-      "id": "1f2add4c",
+      "id": "baab20ca",
       "name": "Character",
       "properties": {
         "Mood": {
@@ -50,7 +50,7 @@
       }
     },
     "Faction": {
-      "id": "b4bc830d",
+      "id": "fb451ffb",
       "name": "Faction",
       "properties": {
         "Power": {
@@ -74,58 +74,71 @@
         "Title": "Dusk",
         "Brave": true,
         "Ally": "Guild"
-      }
+      },
+      "tags": [
+        "Treasure",
+        "Quest"
+      ]
     },
     "Stranger": {
-      "id": "58a67a62",
+      "id": "a62bc042",
       "name": "Stranger (shown)",
       "template": "Character",
       "values": {
-        "Mood": "Warm",
-        "Energy": 4,
-        "Title": "",
-        "Brave": true,
-        "Ally": "Watch"
-      }
-    },
-    "Child": {
-      "id": "905ecbf0",
-      "name": "Child (shown)",
-      "template": "Character",
-      "values": {
         "Mood": "Wary",
-        "Energy": 4,
-        "Title": "",
-        "Brave": true,
+        "Energy": 0,
+        "Title": "Sir",
+        "Brave": false,
         "Ally": null
       }
     },
+    "Child": {
+      "id": "f05c03d2",
+      "name": "Child (shown)",
+      "template": "Character",
+      "values": {
+        "Mood": "Calm",
+        "Energy": 5,
+        "Title": "Dusk",
+        "Brave": false,
+        "Ally": null
+      },
+      "tags": [
+        "Brave",
+        "Quest"
+      ]
+    },
     "Fisher": {
-      "id": "24dcfb27",
+      "id": "4970c20b",
       "name": "Fisher (shown)",
       "template": "Character",
       "values": {
         "Mood": "Wary",
         "Energy": 3,
         "Title": "Sir",
-        "Brave": true,
-        "Ally": "Guild"
-      }
+        "Brave": false,
+        "Ally": "Watch"
+      },
+      "tags": [
+        "Brave",
+        "Treasure",
+        "Quest"
+      ]
     },
     "Watch": {
-      "id": "70c20b69",
+      "id": "b8383962",
       "name": "The Watch",
       "template": "Faction",
       "values": {
-        "Power": -1
+        "Power": -3
       }
     },
     "Guild": {
-      "id": "f220845b",
+      "id": "bf045c55",
       "name": "The Guild",
       "template": "Faction",
       "values": {
-        "Power": 2
+        "Power": 6
       }
     }
   },
@@ -199,266 +212,167 @@
       ],
       "start": {
         "day": 1,
-        "phase": "Dusk"
+        "phase": "Dawn",
+        "minute": 45.25
       },
       "minutes": [
-        563,
-        424,
-        145.5,
-        207
-      ]
+        82,
+        610,
+        189,
+        111
+      ],
+      "dayStart": 209
     },
     "rules": [
       {
-        "id": "1623d3f4",
+        "id": "38d48628",
         "name": "Rule 0",
         "trigger": "day",
-        "phase": null,
+        "phase": "Night",
         "forEach": "Character",
-        "flow": "flow-2-f5580250",
+        "flow": "flow-1-b053d26f",
+        "when": {
+          "expr": {
+            "op": "phase<",
+            "a": {
+              "get": "time",
+              "field": "phase"
+            },
+            "b": {
+              "lit": "Day"
+            }
+          }
+        },
         "effects": {
           "do": [
             {
               "set": {
-                "get": "var",
-                "var": "World.Label"
+                "get": "prop",
+                "entity": "Fisher",
+                "prop": "Mood"
               },
-              "op": "+=",
+              "op": "=",
               "value": {
-                "op": "/",
-                "a": {
-                  "op": "/",
+                "neg": {
+                  "op": "and",
                   "a": {
-                    "get": "var",
-                    "var": "World.Missing"
-                  },
-                  "b": {
                     "get": "rel",
                     "rel": "Character->Character.Trust",
-                    "from": "Fisher",
+                    "from": "Child",
                     "to": "Fisher"
+                  },
+                  "b": {
+                    "get": "time",
+                    "field": "minute"
                   }
-                },
-                "b": {
-                  "lit": 0.1
                 }
               }
-            },
+            }
+          ]
+        }
+      },
+      {
+        "id": "bbeb24cf",
+        "name": "Rule 1",
+        "trigger": "phase",
+        "phase": "Day",
+        "forEach": "Character",
+        "effects": {
+          "do": [
             {
               "set": {
                 "get": "rel",
-                "rel": "Character->Character.Trust",
-                "from": "Stranger",
-                "to": "Keeper"
-              },
-              "op": "-=",
-              "value": {
-                "op": "or",
-                "a": {
-                  "op": "+",
-                  "a": {
-                    "get": "time",
-                    "field": "minute"
-                  },
-                  "b": {
-                    "lit": "0x1f"
-                  }
-                },
-                "b": {
-                  "lit": 0.1
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
-        "id": "61c3c911",
-        "name": "Rule 1",
-        "trigger": "day",
-        "phase": "Night",
-        "forEach": "Character",
-        "when": {
-          "expr": {
-            "op": "<",
-            "a": {
-              "chance": 78
-            },
-            "b": {
-              "op": "<",
-              "a": {
-                "get": "prop",
-                "entity": "Child",
-                "prop": "Mood"
-              },
-              "b": {
-                "lit": "0x1f"
-              }
-            }
-          }
-        },
-        "effects": {
-          "do": [
-            {
-              "set": {
-                "get": "prop",
-                "entity": "Keeper",
-                "prop": "Energy"
-              },
-              "op": "=",
-              "value": {
-                "op": "phase<",
-                "a": {
-                  "get": "time",
-                  "field": "phase"
-                },
-                "b": {
-                  "lit": "Day"
-                }
-              }
-            },
-            {
-              "set": {
-                "get": "prop",
-                "entity": "Fisher",
-                "prop": "Energy"
+                "rel": "Character->Faction.Loyal",
+                "from": "Fisher",
+                "to": "Guild"
               },
               "op": "+=",
               "value": {
-                "op": "-",
-                "a": {
-                  "op": "/",
-                  "a": {
-                    "lit": 1
-                  },
-                  "b": {
-                    "get": "time",
-                    "field": "minute"
-                  }
-                },
-                "b": {
-                  "get": "var",
-                  "var": "World.Label"
-                }
+                "get": "prop",
+                "entity": "$self",
+                "prop": "Energy"
               }
             }
           ]
         }
       },
       {
-        "id": "6cb67802",
+        "id": "0d11623d",
         "name": "Rule 2",
         "trigger": "phase",
-        "phase": "Night",
-        "forEach": null,
-        "flow": "flow-1-c5fde965",
-        "effects": {
-          "do": [
-            {
-              "set": {
-                "get": "prop",
-                "entity": "Stranger",
-                "prop": "Brave"
-              },
-              "op": "-=",
-              "value": {
-                "op": "-",
-                "a": {
-                  "get": "prop",
-                  "entity": "Child",
-                  "prop": "Title"
-                },
-                "b": {
-                  "op": "phase<",
-                  "a": {
-                    "get": "prop",
-                    "entity": "Stranger",
-                    "prop": "Title"
-                  },
-                  "b": {
-                    "lit": "Night"
-                  }
-                }
-              }
-            }
-          ]
-        }
-      },
-      {
-        "id": "71f02e0e",
-        "name": "Rule 3",
-        "trigger": "day",
-        "phase": "Dusk",
-        "forEach": null,
-        "when": {
-          "expr": {
-            "op": "/",
-            "a": {
-              "op": "<",
-              "a": {
-                "get": "prop",
-                "entity": "Fisher",
-                "prop": "Title"
-              },
-              "b": {
-                "lit": ""
-              }
-            },
-            "b": {
-              "op": "phase>",
-              "a": {
-                "get": "time",
-                "field": "phase"
-              },
-              "b": {
-                "lit": "Night"
-              }
-            }
-          }
-        },
+        "phase": "Day",
+        "forEach": "Character",
+        "flow": "flow-0-f5580250",
         "effects": {
           "do": [
             {
               "set": {
                 "get": "var",
-                "var": "World.Count"
+                "var": "World.Storm"
               },
               "op": "=",
               "value": {
-                "op": "-",
+                "op": ">=",
                 "a": {
-                  "neg": {
+                  "op": ">",
+                  "a": {
+                    "lit": "3"
+                  },
+                  "b": {
                     "lit": -1
                   }
                 },
                 "b": {
-                  "op": "phase>=",
-                  "a": {
-                    "get": "time",
-                    "field": "day"
-                  },
-                  "b": {
-                    "lit": "Dusk"
-                  }
+                  "get": "var",
+                  "var": "World.Storm"
                 }
               }
             },
             {
               "set": {
-                "get": "prop",
-                "entity": "Fisher",
-                "prop": "Mood"
+                "get": "var",
+                "var": "World.Missing"
               },
               "op": "=",
               "value": {
-                "op": "==",
-                "a": {
-                  "get": "var",
-                  "var": "World.Missing"
-                },
-                "b": {
-                  "lit": "Dusk"
-                }
+                "roll": [
+                  -2,
+                  3
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "88539db9",
+        "name": "Rule 3",
+        "trigger": "phase",
+        "phase": "Night",
+        "forEach": "Character",
+        "when": {
+          "expr": {
+            "neg": {
+              "get": "var",
+              "var": "World.Storm"
+            }
+          }
+        },
+        "effects": {
+          "do": [
+            {
+              "set": {
+                "get": "rel",
+                "rel": "Character->Character.Trust",
+                "from": "Child",
+                "to": "$self"
+              },
+              "op": "-=",
+              "value": {
+                "roll": [
+                  -1,
+                  5
+                ]
               }
             }
           ]
@@ -467,248 +381,245 @@
     ]
   },
   "flows": {
-    "flow-0-349aef56": {
-      "id": "flow-0-349aef56",
+    "flow-0-f5580250": {
+      "id": "flow-0-f5580250",
       "name": "Flow 0",
       "start": [
-        "f0n0-839621bf",
-        "f0n3-7f9e3971"
+        "f0n0-bd0a626e",
+        "f0n8-c41b984b"
       ],
       "nodes": {
-        "f0n0-839621bf": {
-          "id": "f0n0-839621bf",
+        "f0n0-bd0a626e": {
+          "id": "f0n0-bd0a626e",
           "count": true,
           "requires": {
             "expr": {
               "op": "==",
               "a": {
                 "get": "visit",
-                "node": "f0n0-839621bf"
+                "node": "f0n0-bd0a626e"
               },
               "b": {
                 "lit": 0
               }
             }
           },
-          "type": "dialogue",
-          "speaker": "Stranger",
-          "text": "Line f0n0-839621bf stray } here",
-          "menuText": "Choose f0n0-839621bf }} and {{",
-          "line": "L_f0n0-839621bf",
-          "menuLine": "L_f0n0-839621bf_M",
-          "next": [
-            "f0n3-7f9e3971"
-          ],
-          "choices": [
-            {
-              "id": "f0n0-839621bf~0"
-            }
-          ]
-        },
-        "f0n1-045c55f8": {
-          "id": "f0n1-045c55f8",
-          "count": true,
-          "requires": {
+          "type": "condition",
+          "condition": {
             "expr": {
-              "op": "phase>=",
+              "op": "+",
               "a": {
-                "get": "time",
-                "field": "phase"
+                "neg": {
+                  "op": "!=",
+                  "a": {
+                    "get": "rel",
+                    "rel": "Character->Faction.Loyal",
+                    "from": "Stranger",
+                    "to": "Guild"
+                  },
+                  "b": {
+                    "get": "visit",
+                    "node": "f1n2-26028234"
+                  }
+                }
               },
               "b": {
-                "lit": null
+                "op": ">=",
+                "a": {
+                  "op": "+",
+                  "a": {
+                    "get": "var",
+                    "var": "World.Label"
+                  },
+                  "b": {
+                    "get": "var",
+                    "var": "World.Count"
+                  }
+                },
+                "b": {
+                  "get": "var",
+                  "var": "World.Label"
+                }
               }
             }
           },
-          "takes": 0.1,
-          "type": "instruction",
-          "instruction": {
-            "do": [
-              {
-                "set": {
+          "onTrue": "f0n2-a538a79e",
+          "onFalse": "f0n8-c41b984b"
+        },
+        "f0n1-7f9e3971": {
+          "id": "f0n1-7f9e3971",
+          "count": true,
+          "type": "call",
+          "flow": "flow-3-96818124",
+          "next": []
+        },
+        "f0n2-a538a79e": {
+          "id": "f0n2-a538a79e",
+          "type": "condition",
+          "condition": {
+            "expr": {
+              "op": "-",
+              "a": {
+                "lit": "Calm"
+              },
+              "b": {
+                "neg": {
+                  "get": "var",
+                  "var": "World.Storm"
+                }
+              }
+            }
+          },
+          "onTrue": "f0n8-c41b984b",
+          "onFalse": "f0n9-1d2bfc1f"
+        },
+        "f0n3-a81cbb26": {
+          "id": "f0n3-a81cbb26",
+          "count": true,
+          "type": "call",
+          "flow": "flow-3-96818124",
+          "next": [
+            "f0n5-6e6ec62a"
+          ]
+        },
+        "f0n4-510019e6": {
+          "id": "f0n4-510019e6",
+          "count": true,
+          "takes": 240.5,
+          "type": "hub",
+          "label": "Hub f0n4-510019e6",
+          "next": [
+            "f0n5-6e6ec62a",
+            "f0n7-9477aabc",
+            "f0n2-a538a79e"
+          ],
+          "fallback": "f0n2-a538a79e",
+          "choices": [
+            {
+              "id": "f0n4-510019e6~0",
+              "text": "Pick {Mood} f0n4-510019e6~0",
+              "line": "C_f0n4-510019e6_0",
+              "vars": {
+                "Mood": {
                   "get": "prop",
-                  "entity": "Guild",
-                  "prop": "Power"
-                },
-                "op": "=",
-                "value": {
-                  "op": "phase<=",
+                  "entity": "Fisher",
+                  "prop": "Mood"
+                }
+              },
+              "requires": {
+                "expr": {
+                  "op": "==",
                   "a": {
-                    "get": "time",
-                    "field": "phase"
+                    "get": "visit",
+                    "node": "f0n4-510019e6~0"
                   },
                   "b": {
-                    "lit": null
+                    "lit": 0
                   }
                 }
               },
-              {
-                "set": {
-                  "get": "prop",
-                  "entity": "Stranger",
-                  "prop": "Mood"
-                },
-                "op": "+=",
-                "value": {
+              "count": true
+            },
+            {
+              "id": "f0n4-510019e6~1",
+              "requires": {
+                "expr": {
                   "op": "and",
                   "a": {
-                    "op": "<=",
+                    "op": "==",
                     "a": {
-                      "lit": false
+                      "get": "visit",
+                      "node": "f0n4-510019e6~1"
                     },
                     "b": {
-                      "lit": "0x1f"
+                      "lit": 0
                     }
                   },
                   "b": {
-                    "op": "/",
+                    "op": "-",
                     "a": {
-                      "get": "var",
-                      "var": "World.Missing"
+                      "get": "prop",
+                      "entity": "Watch",
+                      "prop": "Power"
                     },
                     "b": {
-                      "get": "rel",
-                      "rel": "Character->Faction.Loyal",
-                      "from": "Fisher",
-                      "to": "Watch"
+                      "op": "!=",
+                      "a": {
+                        "get": "time",
+                        "field": "phase"
+                      },
+                      "b": {
+                        "get": "var",
+                        "var": "World.Ratio"
+                      }
                     }
                   }
                 }
+              },
+              "count": true
+            },
+            {
+              "id": "f0n4-510019e6~2",
+              "text": "Pick {Mood} f0n4-510019e6~2",
+              "line": "C_f0n4-510019e6_2",
+              "vars": {
+                "Mood": {
+                  "get": "prop",
+                  "entity": "Keeper",
+                  "prop": "Mood"
+                }
               }
-            ]
-          },
-          "next": [
-            "f0n6-510019e6"
+            }
           ]
         },
-        "f0n2-bd0a626e": {
-          "id": "f0n2-bd0a626e",
+        "f0n5-6e6ec62a": {
+          "id": "f0n5-6e6ec62a",
+          "takes": 240.5,
+          "type": "call",
+          "flow": "flow-0-f5580250",
+          "next": []
+        },
+        "f0n6-7525886a": {
+          "id": "f0n6-7525886a",
+          "count": true,
           "type": "dialogue",
-          "speaker": null,
-          "text": "Line f0n2-bd0a626e { Trust }{Label}.",
-          "line": "L_f0n2-bd0a626e",
+          "speaker": "Fisher",
+          "text": "Line f0n6-7525886a { Trust }",
+          "menuText": "Choose f0n6-7525886a{Mood}. {Ally}",
+          "line": "L_f0n6-7525886a",
+          "menuLine": "L_f0n6-7525886a_M",
           "vars": {
             "Trust": {
               "get": "rel",
               "rel": "Character->Character.Trust",
               "from": "Fisher",
-              "to": "Child"
+              "to": "Fisher"
             },
-            "Label": {
-              "get": "var",
-              "var": "World.Label"
+            "Mood": {
+              "get": "prop",
+              "entity": "Fisher",
+              "prop": "Mood"
+            },
+            "Ally": {
+              "get": "prop",
+              "entity": "Fisher",
+              "prop": "Ally"
             }
           },
-          "next": []
-        },
-        "f0n3-7f9e3971": {
-          "id": "f0n3-7f9e3971",
-          "requires": {
-            "expr": {
-              "get": "rel",
-              "rel": "Character->Character.Trust",
-              "from": "Child",
-              "to": "Child"
-            }
-          },
-          "takes": 20,
-          "type": "condition",
-          "condition": {
-            "expr": {
-              "op": "*",
-              "a": {
-                "op": "/",
-                "a": {
-                  "op": "<",
-                  "a": {
-                    "lit": false
-                  },
-                  "b": {
-                    "get": "time",
-                    "field": "phase"
-                  }
-                },
-                "b": {
-                  "op": ">",
-                  "a": {
-                    "lit": true
-                  },
-                  "b": {
-                    "get": "var",
-                    "var": "World.Ratio"
-                  }
-                }
-              },
-              "b": {
-                "op": "==",
-                "a": {
-                  "op": "phase>",
-                  "a": {
-                    "get": "var",
-                    "var": "World.Storm"
-                  },
-                  "b": {
-                    "lit": null
-                  }
-                },
-                "b": {
-                  "op": "!=",
-                  "a": {
-                    "get": "rel",
-                    "rel": "Character->Faction.Loyal",
-                    "from": "Child",
-                    "to": "Guild"
-                  },
-                  "b": {
-                    "get": "prop",
-                    "entity": "Guild",
-                    "prop": "Power"
-                  }
-                }
-              }
-            }
-          },
-          "onTrue": null,
-          "onFalse": "f0n5-a81cbb26"
-        },
-        "f0n4-a538a79e": {
-          "id": "f0n4-a538a79e",
-          "requires": {
-            "expr": {
-              "op": "-",
-              "a": {
-                "op": "<",
-                "a": {
-                  "lit": -1
-                },
-                "b": {
-                  "get": "time",
-                  "field": "minute"
-                }
-              },
-              "b": {
-                "lit": "Dusk"
-              }
-            }
-          },
-          "type": "hub",
-          "label": "Hub f0n4-a538a79e",
           "next": [
-            "f0n0-839621bf",
-            "f0n5-a81cbb26",
-            "f0n4-a538a79e"
+            "f0n9-1d2bfc1f"
           ]
         },
-        "f0n5-a81cbb26": {
-          "id": "f0n5-a81cbb26",
+        "f0n7-9477aabc": {
+          "id": "f0n7-9477aabc",
           "count": true,
           "takes": 240.5,
           "type": "instruction",
           "instruction": null,
           "next": []
         },
-        "f0n6-510019e6": {
-          "id": "f0n6-510019e6",
+        "f0n8-c41b984b": {
+          "id": "f0n8-c41b984b",
           "takes": 0.06666666666666667,
           "type": "instruction",
           "instruction": {
@@ -735,367 +646,393 @@
             ]
           },
           "next": [
-            "f0n5-a81cbb26"
+            "f0n8-c41b984b"
+          ]
+        },
+        "f0n9-1d2bfc1f": {
+          "id": "f0n9-1d2bfc1f",
+          "type": "call",
+          "flow": "flow-0-f5580250",
+          "next": [
+            "f0n4-510019e6"
           ]
         }
       }
     },
-    "flow-1-c5fde965": {
-      "id": "flow-1-c5fde965",
+    "flow-1-b053d26f": {
+      "id": "flow-1-b053d26f",
       "name": "Flow 1",
       "start": [
-        "f1n0-e6ec62a7",
-        "f1n4-d2bfc1fd"
+        "f1n0-364f282a",
+        "f1n10-08d3c1fb"
       ],
       "nodes": {
-        "f1n0-e6ec62a7": {
-          "id": "f1n0-e6ec62a7",
+        "f1n0-364f282a": {
+          "id": "f1n0-364f282a",
+          "effects": {
+            "do": [
+              {
+                "set": {
+                  "get": "prop",
+                  "entity": "Keeper",
+                  "prop": "Energy"
+                },
+                "op": "=",
+                "value": {
+                  "op": "or",
+                  "a": {
+                    "op": "==",
+                    "a": {
+                      "get": "time",
+                      "field": "hour"
+                    },
+                    "b": {
+                      "get": "prop",
+                      "entity": "Stranger",
+                      "prop": "Title"
+                    }
+                  },
+                  "b": {
+                    "op": "phase>",
+                    "a": {
+                      "lit": false
+                    },
+                    "b": {
+                      "lit": "Dawn"
+                    }
+                  }
+                }
+              }
+            ]
+          },
           "type": "dialogue",
-          "speaker": null,
-          "text": "Line f1n0-e6ec62a7 { Label }",
-          "menuText": "Choose f1n0-e6ec62a7 {Missing} { Ally }",
-          "line": "L_f1n0-e6ec62a7",
-          "menuLine": "L_f1n0-e6ec62a7_M",
+          "speaker": "Stranger",
+          "text": "Line f1n0-364f282a",
+          "menuText": "",
+          "line": "L_f1n0-364f282a",
+          "next": [
+            "f1n0-364f282a"
+          ],
+          "choices": [
+            {
+              "id": "f1n0-364f282a~0",
+              "text": "Pick f1n0-364f282a~0",
+              "line": "C_f1n0-364f282a_0"
+            }
+          ]
+        },
+        "f1n1-e91c00f8": {
+          "id": "f1n1-e91c00f8",
+          "takes": 3,
+          "type": "hub",
+          "label": "Hub f1n1-e91c00f8",
+          "next": [
+            "f1n9-7b949a4f"
+          ],
+          "ask": true,
+          "choices": [
+            {
+              "id": "f1n1-e91c00f8~0",
+              "text": "Pick f1n1-e91c00f8~0",
+              "line": "C_f1n1-e91c00f8_0"
+            }
+          ]
+        },
+        "f1n2-26028234": {
+          "id": "f1n2-26028234",
+          "type": "dialogue",
+          "speaker": "Fisher",
+          "text": "Line f1n2-26028234 {Label} { Third } {Phase}",
+          "line": "L_f1n2-26028234",
           "vars": {
             "Label": {
               "get": "var",
               "var": "World.Label"
             },
+            "Third": {
+              "op": "/",
+              "a": {
+                "get": "var",
+                "var": "World.Count"
+              },
+              "b": {
+                "lit": 3
+              }
+            },
+            "Phase": {
+              "get": "time",
+              "field": "phase"
+            }
+          },
+          "next": []
+        },
+        "f1n3-52aa725b": {
+          "id": "f1n3-52aa725b",
+          "count": true,
+          "type": "instruction",
+          "instruction": null,
+          "next": [
+            "f1n1-e91c00f8",
+            "f1n4-fb3ad300"
+          ]
+        },
+        "f1n4-fb3ad300": {
+          "id": "f1n4-fb3ad300",
+          "requires": {
+            "expr": {
+              "lit": "0x1f"
+            }
+          },
+          "takes": 0.1,
+          "type": "dialogue",
+          "speaker": "Child",
+          "text": "Line f1n4-fb3ad300",
+          "line": "L_f1n4-fb3ad300",
+          "next": [
+            "f1n9-7b949a4f"
+          ],
+          "choices": [
+            {
+              "id": "f1n4-fb3ad300~0",
+              "requires": {
+                "expr": {
+                  "op": "and",
+                  "a": {
+                    "op": "==",
+                    "a": {
+                      "get": "visit",
+                      "node": "f1n4-fb3ad300~0"
+                    },
+                    "b": {
+                      "lit": 0
+                    }
+                  },
+                  "b": {
+                    "op": "<=",
+                    "a": {
+                      "op": "==",
+                      "a": {
+                        "get": "var",
+                        "var": "World.Storm"
+                      },
+                      "b": {
+                        "lit": "Calm"
+                      }
+                    },
+                    "b": {
+                      "op": "*",
+                      "a": {
+                        "get": "prop",
+                        "entity": "Watch",
+                        "prop": "Power"
+                      },
+                      "b": {
+                        "get": "visit",
+                        "node": "f3n4-49dc9cc6"
+                      }
+                    }
+                  }
+                }
+              },
+              "count": true
+            }
+          ]
+        },
+        "f1n5-a989cea6": {
+          "id": "f1n5-a989cea6",
+          "requires": {
+            "expr": {
+              "op": "/",
+              "a": {
+                "get": "time",
+                "field": "minute"
+              },
+              "b": {
+                "op": "or",
+                "a": {
+                  "lit": ""
+                },
+                "b": {
+                  "get": "rel",
+                  "rel": "Character->Faction.Loyal",
+                  "from": "Keeper",
+                  "to": "Watch"
+                }
+              }
+            }
+          },
+          "type": "dialogue",
+          "speaker": "Keeper",
+          "text": "Line f1n5-a989cea6 {Missing} {Phase}",
+          "line": "L_f1n5-a989cea6",
+          "vars": {
             "Missing": {
               "get": "var",
               "var": "World.Missing"
             },
-            "Ally": {
-              "get": "prop",
-              "entity": "Stranger",
-              "prop": "Ally"
+            "Phase": {
+              "get": "time",
+              "field": "phase"
             }
           },
           "next": [
-            "f1n7-26028234",
-            "f1n4-d2bfc1fd",
-            "f1n1-525886a9"
+            "f1n11-f047f468",
+            "f1n11-f047f468"
           ],
           "choices": [
             {
-              "id": "f1n0-e6ec62a7~0",
-              "text": "Pick f1n0-e6ec62a7~0",
-              "requires": {
-                "expr": {
-                  "op": "==",
-                  "a": {
-                    "get": "visit",
-                    "node": "f1n0-e6ec62a7~0"
-                  },
-                  "b": {
-                    "lit": 0
-                  }
-                }
-              },
-              "count": true
+              "id": "f1n5-a989cea6~0",
+              "text": "Pick f1n5-a989cea6~0",
+              "line": "C_f1n5-a989cea6_0"
             },
-            {
-              "id": "f1n0-e6ec62a7~1",
-              "text": "Pick f1n0-e6ec62a7~1",
-              "line": "C_f1n0-e6ec62a7_1"
-            },
-            {
-              "id": "f1n0-e6ec62a7~2"
-            }
+            null
           ]
         },
-        "f1n1-525886a9": {
-          "id": "f1n1-525886a9",
-          "takes": 3,
-          "type": "condition",
-          "condition": {
-            "expr": {
-              "op": "-",
-              "a": {
-                "op": "-",
-                "a": {
-                  "op": "phase>",
-                  "a": {
-                    "lit": 7
-                  },
-                  "b": {
-                    "lit": "Night"
-                  }
-                },
-                "b": {
-                  "get": "prop",
-                  "entity": "Watch",
-                  "prop": "Power"
-                }
-              },
-              "b": {
-                "op": "/",
-                "a": {
-                  "op": "phase>=",
-                  "a": {
-                    "get": "time",
-                    "field": "phase"
-                  },
-                  "b": {
-                    "lit": "Day"
-                  }
-                },
-                "b": {
-                  "op": "phase<=",
-                  "a": {
-                    "get": "time",
-                    "field": "phase"
-                  },
-                  "b": {
-                    "lit": "Dawn"
-                  }
-                }
-              }
-            }
-          },
-          "onTrue": "f1n7-26028234",
-          "onFalse": "f1n2-477aabcc"
-        },
-        "f1n2-477aabcc": {
-          "id": "f1n2-477aabcc",
+        "f1n6-acb18f13": {
+          "id": "f1n6-acb18f13",
+          "count": true,
           "requires": {
             "expr": {
-              "op": "phase<",
+              "op": "or",
               "a": {
-                "op": ">",
+                "op": "or",
                 "a": {
-                  "lit": null
+                  "get": "var",
+                  "var": "World.Missing"
                 },
                 "b": {
-                  "get": "visit",
-                  "node": "f1n5-364f282a"
+                  "lit": "0x1f"
                 }
               },
               "b": {
-                "lit": "Dawn"
+                "get": "time",
+                "field": "day"
               }
             }
           },
-          "type": "condition",
-          "condition": {
-            "expr": {
-              "not": {
-                "op": "phase>",
-                "a": {
-                  "op": "phase>=",
+          "effects": {
+            "do": [
+              {
+                "set": {
+                  "get": "prop",
+                  "entity": "Child",
+                  "prop": "Mood"
+                },
+                "op": "-=",
+                "value": {
+                  "op": "<",
                   "a": {
-                    "get": "time",
-                    "field": "phase"
+                    "op": "/",
+                    "a": {
+                      "get": "prop",
+                      "entity": "Keeper",
+                      "prop": "Brave"
+                    },
+                    "b": {
+                      "get": "var",
+                      "var": "World.Storm"
+                    }
                   },
                   "b": {
-                    "lit": "Night"
+                    "lit": 7
                   }
+                }
+              },
+              {
+                "set": {
+                  "get": "var",
+                  "var": "World.Storm"
                 },
-                "b": {
-                  "lit": "Dawn"
+                "op": "=",
+                "value": {
+                  "get": "var",
+                  "var": "World.Count"
                 }
               }
-            }
+            ]
           },
-          "onTrue": "f1n5-364f282a",
-          "onFalse": "f1n1-525886a9"
-        },
-        "f1n3-41b984b1": {
-          "id": "f1n3-41b984b1",
-          "count": true,
-          "takes": 3,
           "type": "dialogue",
           "speaker": null,
-          "text": "Line f1n3-41b984b1{Label}.",
-          "line": "L_f1n3-41b984b1",
-          "vars": {
-            "Label": {
-              "get": "var",
-              "var": "World.Label"
-            }
-          },
+          "text": "Line f1n6-acb18f13",
+          "menuText": "",
+          "line": "L_f1n6-acb18f13",
           "next": [
-            "f1n2-477aabcc"
+            "f1n6-acb18f13",
+            "f1n4-fb3ad300"
           ],
           "choices": [
             {
-              "id": "f1n3-41b984b1~0",
+              "id": "f1n6-acb18f13~0",
+              "text": "Pick f1n6-acb18f13~0",
+              "line": "C_f1n6-acb18f13_0",
               "requires": {
                 "expr": {
-                  "op": "==",
+                  "op": "and",
                   "a": {
-                    "get": "visit",
-                    "node": "f1n3-41b984b1~0"
+                    "op": "==",
+                    "a": {
+                      "get": "visit",
+                      "node": "f1n6-acb18f13~0"
+                    },
+                    "b": {
+                      "lit": 0
+                    }
                   },
                   "b": {
-                    "lit": 0
+                    "neg": {
+                      "op": "<=",
+                      "a": {
+                        "get": "visit",
+                        "node": "f0n7-9477aabc"
+                      },
+                      "b": {
+                        "lit": "abc"
+                      }
+                    }
                   }
                 }
               },
               "count": true
-            }
+            },
+            null
           ]
         },
-        "f1n4-d2bfc1fd": {
-          "id": "f1n4-d2bfc1fd",
-          "count": true,
-          "requires": {
-            "expr": {
-              "op": "and",
-              "a": {
-                "op": "<",
-                "a": {
-                  "get": "visit",
-                  "node": "f1n4-d2bfc1fd"
-                },
-                "b": {
-                  "lit": 2
-                }
-              },
-              "b": {
-                "op": "<=",
-                "a": {
-                  "op": "phase>=",
-                  "a": {
-                    "get": "time",
-                    "field": "phase"
-                  },
-                  "b": {
-                    "lit": "Day"
-                  }
-                },
-                "b": {
-                  "neg": {
-                    "lit": 0
-                  }
-                }
-              }
-            }
-          },
-          "type": "call",
-          "flow": "flow-3-b053d26f",
-          "next": [
-            "f1n1-525886a9",
-            "f1n0-e6ec62a7"
-          ]
-        },
-        "f1n5-364f282a": {
-          "id": "f1n5-364f282a",
+        "f1n7-bed50aff": {
+          "id": "f1n7-bed50aff",
           "count": true,
           "requires": {
             "expr": {
               "op": "==",
               "a": {
                 "get": "visit",
-                "node": "f1n5-364f282a"
+                "node": "f1n7-bed50aff"
               },
               "b": {
                 "lit": 0
               }
             }
           },
-          "effects": {
-            "do": [
-              {
-                "set": {
-                  "get": "var",
-                  "var": "World.Missing"
-                },
-                "op": "=",
-                "value": {
-                  "op": "/",
-                  "a": {
-                    "op": "+",
-                    "a": {
-                      "get": "time",
-                      "field": "minute"
-                    },
-                    "b": {
-                      "lit": -1
-                    }
-                  },
-                  "b": {
-                    "roll": [
-                      0,
-                      3
-                    ]
-                  }
-                }
-              }
-            ]
-          },
-          "takes": 0.06666666666666667,
           "type": "instruction",
           "instruction": {
             "do": [
               {
                 "set": {
-                  "get": "prop",
-                  "entity": "Watch",
-                  "prop": "Power"
+                  "get": "var",
+                  "var": "World.Label"
                 },
                 "op": "+=",
                 "value": {
-                  "neg": {
-                    "get": "prop",
-                    "entity": "Fisher",
-                    "prop": "Title"
-                  }
-                }
-              },
-              {
-                "set": {
-                  "get": "prop",
-                  "entity": "Fisher",
-                  "prop": "Brave"
-                },
-                "op": "=",
-                "value": {
-                  "op": "or",
-                  "a": {
-                    "op": "or",
-                    "a": {
-                      "get": "var",
-                      "var": "World.Missing"
-                    },
-                    "b": {
-                      "lit": "0x1f"
-                    }
-                  },
-                  "b": {
-                    "get": "time",
-                    "field": "day"
-                  }
-                }
-              }
-            ]
-          },
-          "next": []
-        },
-        "f1n6-e91c00f8": {
-          "id": "f1n6-e91c00f8",
-          "type": "jump",
-          "jumpTo": "f1n3-41b984b1"
-        },
-        "f1n7-26028234": {
-          "id": "f1n7-26028234",
-          "effects": {
-            "do": [
-              {
-                "set": {
-                  "get": "var",
-                  "var": "World.Ratio"
-                },
-                "op": "=",
-                "value": {
-                  "op": "phase<",
+                  "op": "and",
                   "a": {
                     "op": ">=",
                     "a": {
-                      "lit": "Dusk"
+                      "lit": "0x1f"
                     },
                     "b": {
-                      "lit": "Dusk"
+                      "get": "rel",
+                      "rel": "Character->Faction.Loyal",
+                      "from": "Keeper",
+                      "to": "Guild"
                     }
                   },
                   "b": {
@@ -1105,48 +1042,15 @@
               },
               {
                 "set": {
-                  "get": "var",
-                  "var": "World.Missing"
+                  "get": "prop",
+                  "entity": "Keeper",
+                  "prop": "Title"
                 },
                 "op": "=",
                 "value": {
-                  "get": "var",
-                  "var": "World.Ratio"
-                }
-              }
-            ]
-          },
-          "type": "dialogue",
-          "speaker": null,
-          "text": "Line f1n7-26028234",
-          "line": "L_f1n7-26028234",
-          "next": [
-            "f1n5-364f282a"
-          ],
-          "choices": [
-            {
-              "id": "f1n7-26028234~0",
-              "vars": {
-                "Count": {
-                  "get": "var",
-                  "var": "World.Count"
-                }
-              },
-              "requires": {
-                "expr": {
-                  "op": "and",
+                  "op": "==",
                   "a": {
-                    "op": "==",
-                    "a": {
-                      "get": "visit",
-                      "node": "f1n7-26028234~0"
-                    },
-                    "b": {
-                      "lit": 0
-                    }
-                  },
-                  "b": {
-                    "op": "phase>",
+                    "op": "phase<",
                     "a": {
                       "get": "time",
                       "field": "phase"
@@ -1154,182 +1058,55 @@
                     "b": {
                       "lit": "Dusk"
                     }
-                  }
-                }
-              },
-              "count": true
-            }
-          ]
-        },
-        "f1n8-52aa725b": {
-          "id": "f1n8-52aa725b",
-          "count": true,
-          "effects": {
-            "do": [
-              {
-                "set": {
-                  "get": "var",
-                  "var": "World.Missing"
-                },
-                "op": "=",
-                "value": {
-                  "op": "!=",
-                  "a": {
-                    "op": "*",
-                    "a": {
-                      "get": "rel",
-                      "rel": "Character->Character.Trust",
-                      "from": "$self",
-                      "to": "$self"
-                    },
-                    "b": {
-                      "lit": null
-                    }
                   },
                   "b": {
                     "op": ">",
                     "a": {
-                      "lit": 3
+                      "lit": 10
                     },
                     "b": {
-                      "lit": "Dusk"
+                      "lit": ""
                     }
                   }
                 }
               }
             ]
           },
-          "type": "dialogue",
-          "speaker": "Stranger",
-          "text": "Line f1n8-52aa725b{Mood}.",
-          "line": "L_f1n8-52aa725b",
-          "vars": {
-            "Mood": {
-              "get": "prop",
-              "entity": "Keeper",
-              "prop": "Mood"
-            }
-          },
           "next": [
-            "f1n0-e6ec62a7",
-            "f1n8-52aa725b",
-            "f1n0-e6ec62a7"
+            "f1n3-52aa725b"
           ]
-        }
-      }
-    },
-    "flow-2-f5580250": {
-      "id": "flow-2-f5580250",
-      "name": "Flow 2",
-      "start": [
-        "f2n0-b3ad300a",
-        "f2n12-ae592016"
-      ],
-      "nodes": {
-        "f2n0-b3ad300a": {
-          "id": "f2n0-b3ad300a",
-          "type": "condition",
-          "condition": {
-            "expr": {
-              "op": "and",
-              "a": {
-                "op": "phase>",
-                "a": {
+        },
+        "f1n8-f6357a67": {
+          "id": "f1n8-f6357a67",
+          "effects": {
+            "do": [
+              {
+                "set": {
+                  "get": "prop",
+                  "entity": "Keeper",
+                  "prop": "Mood"
+                },
+                "op": "=",
+                "value": {
                   "get": "time",
-                  "field": "phase"
-                },
-                "b": {
-                  "lit": "Nope"
-                }
-              },
-              "b": {
-                "lit": 10
-              }
-            }
-          },
-          "onTrue": "f2n8-8e17ff3e",
-          "onFalse": "f2n0-b3ad300a"
-        },
-        "f2n1-989cea6a": {
-          "id": "f2n1-989cea6a",
-          "effects": {
-            "do": [
-              {
-                "set": {
-                  "get": "var",
-                  "var": "World.Ratio"
-                },
-                "op": "+=",
-                "value": {
-                  "op": "<",
-                  "a": {
-                    "op": "phase>",
-                    "a": {
-                      "get": "time",
-                      "field": "phase"
-                    },
-                    "b": {
-                      "lit": "Day"
-                    }
-                  },
-                  "b": {
-                    "op": "<",
-                    "a": {
-                      "lit": 0
-                    },
-                    "b": {
-                      "get": "time",
-                      "field": "day"
-                    }
-                  }
-                }
-              },
-              {
-                "set": {
-                  "get": "rel",
-                  "rel": "Character->Faction.Loyal",
-                  "from": "$self",
-                  "to": "Watch"
-                },
-                "op": "=",
-                "value": {
-                  "op": "*",
-                  "a": {
-                    "chance": 13
-                  },
-                  "b": {
-                    "op": ">",
-                    "a": {
-                      "get": "var",
-                      "var": "World.Missing"
-                    },
-                    "b": {
-                      "lit": 0.1
-                    }
-                  }
+                  "field": "hour"
                 }
               }
             ]
           },
           "takes": 0.06666666666666667,
-          "type": "dialogue",
-          "speaker": "Keeper",
-          "text": "Line f2n1-989cea6a",
-          "line": "L_f2n1-989cea6a",
-          "next": [
-            "f2n6-8d3c1fbf",
-            "f2n12-ae592016"
-          ]
+          "type": "jump",
+          "jumpTo": "f1n11-f047f468"
         },
-        "f2n2-cb18f13b": {
-          "id": "f2n2-cb18f13b",
+        "f1n9-7b949a4f": {
+          "id": "f1n9-7b949a4f",
           "count": true,
           "requires": {
             "expr": {
               "op": "==",
               "a": {
                 "get": "visit",
-                "node": "f2n2-cb18f13b"
+                "node": "f1n9-7b949a4f"
               },
               "b": {
                 "lit": 0
@@ -1339,21 +1116,35 @@
           "type": "condition",
           "condition": {
             "expr": {
-              "op": "phase<=",
+              "op": ">",
               "a": {
-                "get": "time",
-                "field": "phase"
+                "op": "phase<=",
+                "a": {
+                  "op": "==",
+                  "a": {
+                    "lit": null
+                  },
+                  "b": {
+                    "get": "prop",
+                    "entity": "Watch",
+                    "prop": "Power"
+                  }
+                },
+                "b": {
+                  "lit": "Dawn"
+                }
               },
               "b": {
-                "lit": "Dawn"
+                "get": "var",
+                "var": "World.Storm"
               }
             }
           },
-          "onTrue": "f2n8-8e17ff3e",
-          "onFalse": "f2n2-cb18f13b"
+          "onTrue": "f1n7-bed50aff",
+          "onFalse": "f1n2-26028234"
         },
-        "f2n3-ed50afff": {
-          "id": "f2n3-ed50afff",
+        "f1n10-08d3c1fb": {
+          "id": "f1n10-08d3c1fb",
           "requires": {
             "expr": {
               "op": "phase>",
@@ -1369,8 +1160,8 @@
           "takes": 240.5,
           "type": "dialogue",
           "speaker": "Fisher",
-          "text": "Line f2n3-ed50afff { Count } {Trust} { Phase }",
-          "line": "L_f2n3-ed50afff",
+          "text": "Line f1n10-08d3c1fb { Count } {Trust} { Phase }",
+          "line": "L_f1n10-08d3c1fb",
           "vars": {
             "Count": {
               "get": "var",
@@ -1388,20 +1179,20 @@
             }
           },
           "next": [
-            "f2n10-dc74d1ec",
-            "f2n8-8e17ff3e",
-            "f2n4-6357a677"
+            "f1n9-7b949a4f",
+            "f1n7-bed50aff",
+            "f1n3-52aa725b"
           ]
         },
-        "f2n4-6357a677": {
-          "id": "f2n4-6357a677",
+        "f1n11-f047f468": {
+          "id": "f1n11-f047f468",
           "count": true,
           "requires": {
             "expr": {
               "op": "==",
               "a": {
                 "get": "visit",
-                "node": "f2n4-6357a677"
+                "node": "f1n11-f047f468"
               },
               "b": {
                 "lit": 0
@@ -1460,7 +1251,7 @@
                     "op": "and",
                     "a": {
                       "get": "visit",
-                      "node": "f1n1-525886a9"
+                      "node": "f0n8-c41b984b"
                     },
                     "b": {
                       "get": "rel",
@@ -1474,85 +1265,59 @@
             ]
           },
           "next": []
-        },
-        "f2n5-b949a4f0": {
-          "id": "f2n5-b949a4f0",
+        }
+      }
+    },
+    "flow-2-626a8503": {
+      "id": "flow-2-626a8503",
+      "name": "Flow 2",
+      "start": [
+        "f2n0-8e17ff3e",
+        "f2n3-6a0efe7b"
+      ],
+      "nodes": {
+        "f2n0-8e17ff3e": {
+          "id": "f2n0-8e17ff3e",
           "effects": {
             "do": [
               {
                 "set": {
                   "get": "prop",
                   "entity": "$self",
-                  "prop": "Energy"
+                  "prop": "Title"
                 },
-                "op": "-=",
+                "op": "=",
                 "value": {
-                  "lit": "Dusk"
+                  "not": {
+                    "op": "*",
+                    "a": {
+                      "get": "var",
+                      "var": "World.Storm"
+                    },
+                    "b": {
+                      "get": "var",
+                      "var": "World.Label"
+                    }
+                  }
                 }
               }
             ]
           },
-          "type": "dialogue",
-          "speaker": "Keeper",
-          "text": "Line f2n5-b949a4f0 { Ally }{Ratio}.{Ally}.",
-          "menuText": "Choose f2n5-b949a4f0",
-          "line": "L_f2n5-b949a4f0",
-          "menuLine": "L_f2n5-b949a4f0_M",
-          "vars": {
-            "Ally": {
-              "get": "prop",
-              "entity": "Keeper",
-              "prop": "Ally"
-            },
-            "Ratio": {
-              "op": "*",
-              "a": {
-                "get": "var",
-                "var": "World.Ratio"
-              },
-              "b": {
-                "lit": 7
-              }
-            }
-          },
+          "takes": 3,
+          "type": "instruction",
+          "instruction": null,
           "next": []
         },
-        "f2n6-8d3c1fbf": {
-          "id": "f2n6-8d3c1fbf",
-          "type": "dialogue",
-          "speaker": "Keeper",
-          "text": "Line f2n6-8d3c1fbf",
-          "menuText": "Choose f2n6-8d3c1fbf { Text }{Clock}.",
-          "line": "L_f2n6-8d3c1fbf",
-          "menuLine": "L_f2n6-8d3c1fbf_M",
-          "vars": {
-            "Text": {
-              "lit": ""
-            },
-            "Clock": {
-              "op": "+",
-              "a": {
-                "get": "time",
-                "field": "hour"
-              },
-              "b": {
-                "op": "/",
-                "a": {
-                  "get": "time",
-                  "field": "minute"
-                },
-                "b": {
-                  "lit": 60
-                }
-              }
-            }
-          },
+        "f2n1-9dc6c908": {
+          "id": "f2n1-9dc6c908",
+          "type": "call",
+          "flow": "flow-0-f5580250",
           "next": [
-            "f2n9-9dc6c908"
+            "f2n8-0791f76d"
           ]
         },
-        "f2n7-047f4689": {
-          "id": "f2n7-047f4689",
+        "f2n2-dc74d1ec": {
+          "id": "f2n2-dc74d1ec",
           "effects": {
             "do": [
               {
@@ -1595,7 +1360,7 @@
                     "op": "+",
                     "a": {
                       "get": "visit",
-                      "node": "f2n11-6a0efe7b"
+                      "node": "f2n5-adee654c"
                     },
                     "b": {
                       "lit": ""
@@ -1637,11 +1402,11 @@
               }
             }
           },
-          "onTrue": "f2n12-ae592016",
-          "onFalse": "f2n0-b3ad300a"
+          "onTrue": "f2n9-ac0be677",
+          "onFalse": "f2n0-8e17ff3e"
         },
-        "f2n8-8e17ff3e": {
-          "id": "f2n8-8e17ff3e",
+        "f2n3-6a0efe7b": {
+          "id": "f2n3-6a0efe7b",
           "count": true,
           "requires": {
             "expr": {
@@ -1650,7 +1415,7 @@
                 "op": "<",
                 "a": {
                   "get": "visit",
-                  "node": "f2n8-8e17ff3e"
+                  "node": "f2n3-6a0efe7b"
                 },
                 "b": {
                   "lit": 2
@@ -1714,7 +1479,7 @@
           },
           "type": "dialogue",
           "speaker": "Fisher",
-          "text": "Line f2n8-8e17ff3e {Ally}{Day}.",
+          "text": "Line f2n3-6a0efe7b {Ally}{Day}.",
           "vars": {
             "Ally": {
               "get": "prop",
@@ -1727,19 +1492,19 @@
             }
           },
           "next": [
-            "f2n10-dc74d1ec",
-            "f2n9-9dc6c908"
+            "f2n7-daf243b1",
+            "f2n7-daf243b1"
           ]
         },
-        "f2n9-9dc6c908": {
-          "id": "f2n9-9dc6c908",
+        "f2n4-ae592016": {
+          "id": "f2n4-ae592016",
           "count": true,
           "requires": {
             "expr": {
               "op": "==",
               "a": {
                 "get": "visit",
-                "node": "f2n9-9dc6c908"
+                "node": "f2n4-ae592016"
               },
               "b": {
                 "lit": 0
@@ -1781,15 +1546,15 @@
           },
           "next": []
         },
-        "f2n10-dc74d1ec": {
-          "id": "f2n10-dc74d1ec",
+        "f2n5-adee654c": {
+          "id": "f2n5-adee654c",
           "count": true,
           "requires": {
             "expr": {
               "op": "==",
               "a": {
                 "get": "visit",
-                "node": "f2n10-dc74d1ec"
+                "node": "f2n5-adee654c"
               },
               "b": {
                 "lit": 0
@@ -1803,10 +1568,10 @@
             }
           },
           "onTrue": null,
-          "onFalse": "f2n1-989cea6a"
+          "onFalse": "f2n1-9dc6c908"
         },
-        "f2n11-6a0efe7b": {
-          "id": "f2n11-6a0efe7b",
+        "f2n6-430356bb": {
+          "id": "f2n6-430356bb",
           "count": true,
           "requires": {
             "expr": {
@@ -1815,7 +1580,7 @@
                 "op": "<",
                 "a": {
                   "get": "visit",
-                  "node": "f2n11-6a0efe7b"
+                  "node": "f2n6-430356bb"
                 },
                 "b": {
                   "lit": 2
@@ -1841,11 +1606,11 @@
               "prop": "Brave"
             }
           },
-          "onTrue": "f2n7-047f4689",
+          "onTrue": "f2n5-adee654c",
           "onFalse": null
         },
-        "f2n12-ae592016": {
-          "id": "f2n12-ae592016",
+        "f2n7-daf243b1": {
+          "id": "f2n7-daf243b1",
           "count": true,
           "takes": 20,
           "type": "instruction",
@@ -1867,7 +1632,7 @@
                     },
                     "b": {
                       "get": "visit",
-                      "node": "f1n5-364f282a"
+                      "node": "f1n2-26028234"
                     }
                   },
                   "b": {
@@ -1889,210 +1654,93 @@
             ]
           },
           "next": []
-        }
-      }
-    },
-    "flow-3-b053d26f": {
-      "id": "flow-3-b053d26f",
-      "name": "Flow 3",
-      "start": [
-        "f3n0-dee654c4",
-        "f3n0-dee654c4"
-      ],
-      "nodes": {
-        "f3n0-dee654c4": {
-          "id": "f3n0-dee654c4",
-          "count": true,
+        },
+        "f2n8-0791f76d": {
+          "id": "f2n8-0791f76d",
+          "takes": 0.06666666666666667,
+          "type": "hub",
+          "label": "Hub f2n8-0791f76d",
+          "next": [],
+          "ask": true
+        },
+        "f2n9-ac0be677": {
+          "id": "f2n9-ac0be677",
           "requires": {
             "expr": {
-              "get": "prop",
-              "entity": "$self",
-              "prop": "Brave"
-            }
-          },
-          "type": "dialogue",
-          "speaker": "Child",
-          "text": "Line f3n0-dee654c4{Text}. {Missing}{Storm}.",
-          "line": "L_f3n0-dee654c4",
-          "vars": {
-            "Text": {
-              "lit": "{braces}"
-            },
-            "Missing": {
-              "get": "var",
-              "var": "World.Missing"
-            },
-            "Storm": {
-              "get": "var",
-              "var": "World.Storm"
-            }
-          },
-          "next": []
-        },
-        "f3n1-30356bbd": {
-          "id": "f3n1-30356bbd",
-          "effects": {
-            "do": [
-              {
-                "set": {
-                  "get": "var",
-                  "var": "World.Missing"
-                },
-                "op": "+=",
-                "value": {
-                  "op": "*",
-                  "a": {
-                    "op": "and",
-                    "a": {
-                      "get": "prop",
-                      "entity": "Child",
-                      "prop": "Energy"
-                    },
-                    "b": {
-                      "get": "rel",
-                      "rel": "Character->Faction.Loyal",
-                      "from": "Child",
-                      "to": "Watch"
-                    }
-                  },
-                  "b": {
-                    "op": "/",
-                    "a": {
-                      "lit": 0.1
-                    },
-                    "b": {
-                      "get": "time",
-                      "field": "day"
-                    }
-                  }
-                }
-              },
-              {
-                "set": {
-                  "get": "prop",
-                  "entity": "Stranger",
-                  "prop": "Title"
-                },
-                "op": "+=",
-                "value": {
-                  "op": "!=",
-                  "a": {
-                    "lit": "Night"
-                  },
-                  "b": {
-                    "get": "time",
-                    "field": "minute"
-                  }
-                }
-              }
-            ]
-          },
-          "type": "jump",
-          "jumpTo": null,
-          "jumpFlow": "flow-0-349aef56"
-        },
-        "f3n2-af243b10": {
-          "id": "f3n2-af243b10",
-          "count": true,
-          "effects": {
-            "do": [
-              {
-                "set": {
-                  "get": "prop",
-                  "entity": "Guild",
-                  "prop": "Power"
-                },
-                "op": "=",
-                "value": {
-                  "op": "<=",
-                  "a": {
-                    "lit": "Watch"
-                  },
-                  "b": {
-                    "op": "phase>",
-                    "a": {
-                      "get": "time",
-                      "field": "phase"
-                    },
-                    "b": {
-                      "lit": "Night"
-                    }
-                  }
-                }
-              }
-            ]
-          },
-          "type": "dialogue",
-          "speaker": "Keeper",
-          "text": "Line f3n2-af243b10 {{literal}}",
-          "line": "L_f3n2-af243b10",
-          "next": []
-        },
-        "f3n3-791f76da": {
-          "id": "f3n3-791f76da",
-          "requires": {
-            "expr": {
-              "get": "prop",
-              "entity": "Keeper",
-              "prop": "Mood"
-            }
-          },
-          "takes": 0.1,
-          "type": "dialogue",
-          "speaker": "Fisher",
-          "text": "Line f3n3-791f76da { Day }",
-          "line": "L_f3n3-791f76da",
-          "vars": {
-            "Day": {
-              "get": "time",
-              "field": "day"
-            }
-          },
-          "next": [
-            "f3n1-30356bbd"
-          ]
-        },
-        "f3n4-c0be6774": {
-          "id": "f3n4-c0be6774",
-          "type": "condition",
-          "condition": {
-            "expr": {
-              "op": "*",
+              "op": "/",
               "a": {
-                "lit": 2
+                "lit": 7
               },
               "b": {
                 "op": "*",
                 "a": {
-                  "lit": "Watch"
+                  "get": "prop",
+                  "entity": "Stranger",
+                  "prop": "Energy"
                 },
                 "b": {
-                  "op": "-",
-                  "a": {
-                    "lit": "Night"
-                  },
-                  "b": {
-                    "get": "prop",
-                    "entity": "Guild",
-                    "prop": "Power"
-                  }
+                  "get": "prop",
+                  "entity": "Guild",
+                  "prop": "Power"
                 }
               }
             }
           },
-          "onTrue": "f3n9-49dc9cc6",
-          "onFalse": "f3n5-484a36b7"
+          "takes": 0.1,
+          "type": "dialogue",
+          "speaker": "Child",
+          "text": "Line f2n9-ac0be677{Mood}.",
+          "line": "L_f2n9-ac0be677",
+          "vars": {
+            "Mood": {
+              "get": "prop",
+              "entity": "Fisher",
+              "prop": "Mood"
+            }
+          },
+          "next": []
+        }
+      }
+    },
+    "flow-3-96818124": {
+      "id": "flow-3-96818124",
+      "name": "Flow 3",
+      "start": [
+        "f3n0-484a36b7",
+        "f3n3-c88f959b"
+      ],
+      "nodes": {
+        "f3n0-484a36b7": {
+          "id": "f3n0-484a36b7",
+          "type": "jump",
+          "jumpTo": "f3n3-c88f959b"
         },
-        "f3n5-484a36b7": {
-          "id": "f3n5-484a36b7",
+        "f3n1-ae41c3e8": {
+          "id": "f3n1-ae41c3e8",
+          "takes": 90,
+          "type": "call",
+          "flow": "missing-flow",
+          "next": [
+            "f3n6-349aef56",
+            "f3n3-c88f959b"
+          ]
+        },
+        "f3n2-feb4ce09": {
+          "id": "f3n2-feb4ce09",
+          "type": "jump",
+          "jumpTo": "f3n0-484a36b7"
+        },
+        "f3n3-c88f959b": {
+          "id": "f3n3-c88f959b",
+          "takes": 240.5,
           "type": "instruction",
           "instruction": {
             "do": [
               {
                 "set": {
                   "get": "prop",
-                  "entity": "Guild",
-                  "prop": "Power"
+                  "entity": "Stranger",
+                  "prop": "Title"
                 },
                 "op": "=",
                 "value": {
@@ -2100,156 +1748,179 @@
                   "a": {
                     "op": "phase<=",
                     "a": {
-                      "get": "time",
-                      "field": "phase"
+                      "lit": 7
                     },
                     "b": {
-                      "lit": "Dusk"
+                      "lit": "Nope"
                     }
                   },
                   "b": {
-                    "lit": -1
+                    "get": "time",
+                    "field": "minute"
                   }
                 }
               },
               {
                 "set": {
-                  "get": "prop",
-                  "entity": "$self",
-                  "prop": "Mood"
+                  "get": "var",
+                  "var": "World.Missing"
                 },
-                "op": "=",
+                "op": "-=",
                 "value": {
-                  "op": "-",
+                  "op": ">=",
                   "a": {
-                    "not": {
-                      "lit": 0
+                    "op": "phase<",
+                    "a": {
+                      "get": "rel",
+                      "rel": "Character->Faction.Loyal",
+                      "from": "$self",
+                      "to": "Guild"
+                    },
+                    "b": {
+                      "lit": "Dawn"
                     }
                   },
                   "b": {
-                    "op": "phase>",
+                    "op": "+",
                     "a": {
                       "lit": 2
                     },
                     "b": {
-                      "lit": "Dusk"
+                      "lit": "abc"
                     }
                   }
                 }
+              },
+              {
+                "advance": 2
               }
             ]
           },
           "next": [
-            "f3n5-484a36b7",
-            "f3n1-30356bbd"
+            "f3n6-349aef56",
+            "f3n1-ae41c3e8",
+            "f3n1-ae41c3e8"
           ]
         },
-        "f3n6-ae41c3e8": {
-          "id": "f3n6-ae41c3e8",
-          "count": true,
-          "requires": {
-            "expr": {
-              "op": "and",
+        "f3n4-49dc9cc6": {
+          "id": "f3n4-49dc9cc6",
+          "type": "dialogue",
+          "speaker": null,
+          "text": "Line f3n4-49dc9cc6 {Clock} {Count} {Label}",
+          "menuText": "Choose f3n4-49dc9cc6 { Storm } {Storm}{Clock}.",
+          "line": "L_f3n4-49dc9cc6",
+          "menuLine": "L_f3n4-49dc9cc6_M",
+          "vars": {
+            "Clock": {
+              "op": "+",
               "a": {
-                "op": "<",
-                "a": {
-                  "get": "visit",
-                  "node": "f3n6-ae41c3e8"
-                },
-                "b": {
-                  "lit": 2
-                }
+                "get": "time",
+                "field": "hour"
               },
               "b": {
-                "op": "phase<=",
+                "op": "/",
                 "a": {
-                  "op": "*",
-                  "a": {
-                    "lit": ""
-                  },
-                  "b": {
-                    "lit": -2
-                  }
+                  "get": "time",
+                  "field": "minute"
                 },
                 "b": {
-                  "lit": "Dusk"
+                  "lit": 60
                 }
               }
+            },
+            "Count": {
+              "get": "var",
+              "var": "World.Count"
+            },
+            "Label": {
+              "get": "var",
+              "var": "World.Label"
+            },
+            "Storm": {
+              "get": "var",
+              "var": "World.Storm"
             }
           },
-          "takes": 90,
-          "type": "jump",
-          "jumpTo": null,
-          "jumpFlow": "flow-2-f5580250"
-        },
-        "f3n7-feb4ce09": {
-          "id": "f3n7-feb4ce09",
-          "type": "condition",
-          "condition": {
-            "expr": {
-              "roll": [
-                1,
-                6
-              ]
+          "next": [
+            "f3n1-ae41c3e8"
+          ],
+          "choices": [
+            {
+              "id": "f3n4-49dc9cc6~0"
             }
-          },
-          "onTrue": "f3n1-30356bbd",
-          "onFalse": "f3n7-feb4ce09"
+          ]
         },
-        "f3n8-c88f959b": {
-          "id": "f3n8-c88f959b",
+        "f3n5-0297608d": {
+          "id": "f3n5-0297608d",
           "count": true,
           "requires": {
             "expr": {
               "op": "==",
               "a": {
                 "get": "visit",
-                "node": "f3n8-c88f959b"
+                "node": "f3n5-0297608d"
               },
               "b": {
                 "lit": 0
               }
             }
           },
-          "type": "hub",
-          "label": "Hub f3n8-c88f959b",
+          "type": "dialogue",
+          "speaker": null,
+          "text": "Line f3n5-0297608d{Text}.",
+          "line": "L_f3n5-0297608d",
+          "vars": {
+            "Text": {
+              "lit": "{braces}"
+            }
+          },
           "next": [
-            "f3n8-c88f959b",
-            "f3n10-0297608d"
-          ],
-          "choices": [
-            {
-              "id": "f3n8-c88f959b~0",
-              "text": "Pick f3n8-c88f959b~0",
-              "line": "C_f3n8-c88f959b_0"
-            },
-            {
-              "id": "f3n8-c88f959b~1",
-              "requires": {
-                "expr": {
-                  "lit": "3"
-                }
+            "f3n5-0297608d"
+          ]
+        },
+        "f3n6-349aef56": {
+          "id": "f3n6-349aef56",
+          "requires": {
+            "expr": {
+              "get": "time",
+              "field": "minute"
+            }
+          },
+          "type": "condition",
+          "condition": {
+            "expr": {
+              "op": "phase<",
+              "a": {
+                "get": "prop",
+                "entity": "Fisher",
+                "prop": "Title"
+              },
+              "b": {
+                "lit": "Day"
               }
             }
-          ]
+          },
+          "onTrue": "f3n0-484a36b7",
+          "onFalse": "f3n0-484a36b7"
         },
-        "f3n9-49dc9cc6": {
-          "id": "f3n9-49dc9cc6",
+        "f3n7-c5fde965": {
+          "id": "f3n7-c5fde965",
+          "count": true,
+          "requires": {
+            "expr": {
+              "op": "==",
+              "a": {
+                "get": "visit",
+                "node": "f3n7-c5fde965"
+              },
+              "b": {
+                "lit": 0
+              }
+            }
+          },
           "type": "call",
-          "flow": "flow-2-f5580250",
-          "next": [
-            "f3n1-30356bbd"
-          ]
-        },
-        "f3n10-0297608d": {
-          "id": "f3n10-0297608d",
-          "type": "call",
-          "flow": "missing-flow",
-          "next": [
-            "f3n4-c0be6774",
-            "f3n0-dee654c4",
-            "f3n9-49dc9cc6"
-          ]
+          "flow": "flow-2-626a8503",
+          "next": []
         }
       }
     }

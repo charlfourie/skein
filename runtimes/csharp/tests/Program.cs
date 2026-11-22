@@ -44,6 +44,16 @@ static class Program
         selves.AddRange(data.Entities.Keys.OrderBy(k => k, StringComparer.Ordinal));
         var lines = new List<string>();
 
+        foreach (var name in data.Entities.Keys.OrderBy(k => k, StringComparer.Ordinal))
+        {
+            var e = data.Entities[name];
+            if (e.Tags.Count > 0)
+            {
+                lines.Add($"TAGS {name} {string.Join(",", e.Tags)}");
+                foreach (var t in e.Tags) if (!e.HasTag(t)) throw new Exception($"HasTag(\"{t}\") is false on {name}");
+            }
+        }
+
         {
             var world = new SkeinWorld(data);
             for (int i = 0; i < stmts.Count; i++)

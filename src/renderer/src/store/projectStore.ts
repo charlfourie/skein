@@ -11,7 +11,7 @@ export type TreeKind = 'folder' | 'flow' | 'template' | 'entity'
 export type DocKind = 'flow' | 'template' | 'entity' | 'state'
 
 /** The fixed State documents. */
-export type StateDocId = 'world' | 'relationships' | 'time'
+export type StateDocId = 'world' | 'relationships' | 'time' | 'tags'
 
 export type FlowElementKind = 'node' | 'edge'
 

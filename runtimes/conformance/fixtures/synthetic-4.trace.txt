@@ -1,400 +1,391 @@
-S0 day=1 phase=Night s=4995 false,0,true,true,true,true,true,true,false,19,true,false,4,false,true,false,false,2,0,0,false,false,false,true,false,0
-S1 day=1 phase=Night s=4995 false,0,true,true,true,true,true,true,true,19,true,false,3,false,true,false,false,6,0,0,false,false,false,true,false,0
-S2 day=1 phase=Night s=4995 false,0,true,true,true,true,true,true,true,19,true,false,4,false,true,false,false,4,0,0,false,false,false,true,false,0
-S3 day=1 phase=Night s=4995 false,0,true,true,true,true,true,true,false,19,true,false,1,false,true,false,false,0,0,0,false,true,false,true,true,0
-S4 day=1 phase=Night s=4995 false,0,true,true,true,true,true,true,true,19,true,false,4,false,true,false,true,0,0,0,false,false,false,true,false,0
-S5 day=1 phase=Night s=4995 false,0,true,true,true,true,true,true,true,19,true,false,3,false,true,false,true,0,0,0,false,false,false,true,false,0
-S6 day=1 phase=Night s=4995 false,0,true,true,true,true,true,true,true,19,true,false,3,false,true,false,true,3,0,0,false,false,false,true,false,0
-S7 day=1 phase=Night s=4995 false,0,true,true,true,true,true,true,true,19,true,false,4,false,true,false,true,5,0,0,false,false,false,true,false,0
-S8 day=1 phase=Night s=4995 false,0,true,true,true,true,true,true,true,19,true,false,0,false,true,false,true,1,0,0,false,true,false,true,false,0
-S9 day=1 phase=Night s=4995 false,0,true,true,true,true,true,true,true,19,true,false,-1,false,true,false,true,2,0,0,false,true,false,true,false,0
-S10 day=2 phase=Day s=0 false,0,true,true,true,true,true,true,true,5,true,false,-1,false,true,false,true,3,0,0,false,true,false,true,true,0
-S11 day=2 phase=Day s=7515 false,0,true,true,true,true,true,true,true,7,true,false,2,false,true,false,true,1,0,0,false,false,false,true,true,0
-S12 day=2 phase=Day s=7515 false,0,true,true,true,true,true,true,true,7,true,false,4,false,true,false,true,4,0,0,false,false,false,true,true,0
-S13 day=2 phase=Day s=7515 false,0,true,true,true,true,true,true,true,7,true,false,2,false,true,false,true,2,0,0,false,true,false,true,true,0
-S14 day=2 phase=Day s=7515 false,0,true,true,true,true,true,true,true,7,true,false,0,false,true,false,true,5,0,0,false,true,false,true,false,0
-S15 day=2 phase=Day s=7515 false,0,true,true,true,true,true,true,true,7,true,false,4,false,true,false,true,6,0,0,false,false,false,true,true,0
-S16 day=2 phase=Day s=7515 false,0,true,true,true,true,true,true,true,7,true,false,4,false,true,false,true,5,0,0,false,false,false,true,true,0
-S17 day=2 phase=Day s=7515 false,0,true,true,true,true,true,true,true,7,true,false,2,false,true,false,true,4,0,0,false,false,false,true,true,0
-S18 day=2 phase=Day s=7515 false,0,true,true,true,true,true,true,true,7,true,false,1,false,true,false,true,4,0,0,false,false,false,true,false,0
-S19 day=2 phase=Dusk s=0 false,0,true,true,true,true,true,true,true,13,true,false,-1,false,true,false,true,7,0,0,false,true,false,true,false,0
-S20 day=2 phase=Dusk s=0 false,0,true,true,true,true,true,true,true,13,true,false,1,false,true,false,true,1,0,0,false,false,false,true,false,0
-S21 day=2 phase=Dusk s=0 false,0,true,true,true,true,true,true,true,13,true,false,1,false,true,false,true,2,0,0,false,true,false,true,false,0
-S22 day=2 phase=Dusk s=0 false,0,true,true,true,true,true,true,true,13,true,false,3,false,true,false,true,1,0,0,false,false,false,true,false,0
-S23 day=3 phase=Dawn s=0 false,0,true,true,true,true,true,true,true,4,true,false,2,false,true,false,true,0,0,0,false,true,false,true,true,0
-S24 day=3 phase=Dawn s=0 false,0,true,true,true,true,true,true,true,4,true,false,0,false,true,false,true,5,0,0,false,false,false,true,true,0
-S25 day=3 phase=Dawn s=0 false,0,true,true,true,true,true,true,true,4,true,false,4,false,true,false,true,4,0,0,false,false,false,true,false,0
-S26 day=3 phase=Dawn s=0 false,0,true,true,true,true,true,true,true,4,true,false,1,false,true,false,true,7,0,0,false,false,false,true,true,0
-S27 day=3 phase=Dawn s=0 false,0,true,true,true,true,true,true,true,4,true,false,3,false,true,false,true,2,0,0,false,false,false,true,true,0
-S28 day=3 phase=Dawn s=0 false,0,true,true,true,true,true,true,true,4,true,false,1,false,true,false,true,1,0,0,false,true,false,true,false,0
-S29 day=3 phase=Dawn s=0 false,0,true,true,true,true,true,true,true,4,true,false,-1,false,true,false,true,5,0,0,false,true,false,true,false,0
-S30 day=3 phase=Dawn s=0 false,0,true,true,true,true,true,true,true,4,true,false,1,false,true,false,true,4,0,0,false,false,false,true,false,0
-S31 day=3 phase=Dawn s=0 false,0,true,true,true,true,true,true,true,4,true,false,2,false,true,false,true,5,0,0,false,true,false,true,false,0
-S32 day=3 phase=Dawn s=0 false,0,true,true,true,true,true,true,true,4,true,false,4,false,true,false,true,0,0,0,false,false,false,true,false,0
-S33 day=3 phase=Dawn s=0 false,0,true,true,true,true,true,true,true,4,true,false,1,false,true,false,true,1,0,0,false,false,false,true,false,0
-S34 day=3 phase=Dawn s=0 false,0,true,true,true,true,true,true,true,4,true,false,2,false,true,false,true,3,0,0,false,false,false,true,false,0
-S35 day=3 phase=Dawn s=0 false,0,true,true,true,true,true,true,true,4,true,false,0,false,true,false,true,2,0,0,false,false,false,true,false,0
-SAVE {"changes":{"prop:$self.Mood":20,"prop:Fisher.Brave":true,"prop:Fisher.Mood":9,"prop:Fisher.Title":1,"prop:Stranger.Brave":true,"prop:Stranger.Energy":0,"prop:Watch.Power":true,"rel:Character->Character.Trust:Guild:Child":true,"rel:Character->Character.Trust:Stranger:Fisher":1,"rel:Character->Faction.Loyal:Child:Watch":false,"rel:Character->Faction.Loyal:Fisher:Guild":0,"rel:Character->Faction.Loyal:Keeper:Guild":1,"rel:Character->Faction.Loyal:Keeper:Watch":true,"rel:Character->Faction.Loyal:Stranger:Guild":-21,"var:World.Count":0,"var:World.Label":-1,"var:World.Missing":-2,"var:World.Ratio":-3},"day":3,"phase":"Dawn","seconds":0,"rng":2312814490}
+TAGS Fisher Brave,Treasure,Quest
+S0 day=1 phase=Dawn s=4635 false,false,0,true,true,true,true,true,-1,1,true,1,true,true,true,true,false,0,false,true,false,false,true,false,true,true,6,"Sir"
+S1 day=1 phase=Dusk s=0 false,false,0,true,true,true,true,true,-1,1,true,4,true,true,true,true,false,0,false,true,true,false,true,false,true,true,16,"Sir"
+S2 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,1,true,2,true,true,true,true,false,0,false,true,false,false,true,true,true,true,18,"Sir"
+S3 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,1,true,2,true,true,true,true,false,0,false,true,true,false,true,true,true,true,18,"Sir"
+S4 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,1,true,2,true,true,true,true,false,0,false,true,false,false,true,false,true,true,18,"Sir"
+S5 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,0,true,2,true,true,true,true,false,0,false,true,false,false,true,false,true,true,18,"Sir"
+S6 day=1 phase=Dusk s=7515 false,false,0,true,true,true,true,true,-1,1,true,3,true,true,true,true,false,0,false,true,false,false,true,true,true,true,18,"Sir"
+S7 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,1,true,0,true,true,true,true,false,0,false,true,true,false,true,false,true,true,18,"Sir"
+S8 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,1,true,1,true,true,true,true,false,0,false,true,true,false,true,true,true,true,18,"Sir"
+S9 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,1,true,3,true,true,true,true,false,0,false,true,false,false,true,false,true,true,18,"Sir"
+S10 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,0,true,1,true,true,true,true,false,0,false,true,false,false,true,false,true,true,18,"Sir"
+S11 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,0,true,4,true,true,true,true,false,0,false,true,true,false,true,true,true,true,18,"Sir"
+S12 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,0,true,1,true,true,true,true,false,0,false,true,true,false,true,false,true,true,18,"Sir"
+S13 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,0,true,3,true,true,true,true,false,0,false,true,false,false,true,true,true,true,18,"Sir"
+S14 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,0,true,0,true,true,true,true,false,0,false,true,false,false,true,false,true,true,18,"Sir"
+S15 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,0,true,2,true,true,true,true,false,0,false,true,true,false,true,true,true,true,18,"Sir"
+S16 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,0,true,1,true,true,true,true,false,0,false,true,false,false,true,false,true,true,18,"Sir"
+S17 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,0,true,3,true,true,true,true,false,0,false,true,false,false,true,false,true,true,18,"Sir"
+S18 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,0,true,0,true,true,true,true,false,0,false,true,false,false,true,true,true,true,18,"Sir"
+S19 day=2 phase=Dusk s=0 true,false,0,true,true,true,true,true,-1,0,true,4,false,true,true,true,false,0,false,true,true,false,true,false,true,true,16,"Sir"
+S20 day=2 phase=Dusk s=0 true,false,0,true,true,true,true,true,-1,0,true,4,false,true,true,true,false,0,false,true,false,false,true,true,true,true,16,"Sir"
+S21 day=2 phase=Dusk s=0 true,false,0,true,true,true,true,true,-1,0,true,4,false,true,true,true,false,0,false,true,false,false,true,true,true,true,16,"Sir"
+S22 day=2 phase=Dusk s=0 true,false,0,true,true,true,true,true,-1,0,true,1,false,true,true,true,false,0,false,true,true,false,true,false,true,true,16,"Sir"
+S23 day=2 phase=Dusk s=0 true,false,0,true,true,true,true,true,-1,0,true,0,false,true,true,true,false,0,false,true,false,false,true,true,true,true,16,"Sir"
+S24 day=3 phase=Dawn s=0 true,false,0,true,true,true,true,true,-1,0,true,1,false,true,true,true,false,0,false,true,true,false,true,false,true,true,4,"Sir"
+S25 day=3 phase=Dawn s=0 true,false,0,true,true,true,true,true,-1,0,true,3,false,true,true,true,false,0,false,true,true,false,true,true,true,true,4,"Sir"
+S26 day=3 phase=Dawn s=0 true,false,0,true,true,true,true,true,-1,0,true,4,false,true,true,true,false,0,false,true,true,false,true,false,true,true,4,"Sir"
+S27 day=3 phase=Dawn s=0 true,false,0,true,true,true,true,true,-1,0,true,1,false,true,true,true,false,0,false,true,true,false,true,false,true,true,4,"Sir"
+S28 day=3 phase=Dawn s=0 true,false,0,true,true,true,true,true,-1,0,true,1,false,true,true,true,false,0,false,true,false,false,true,false,true,true,4,"Sir"
+S29 day=3 phase=Dawn s=0 true,false,0,true,true,true,true,true,-1,0,true,4,false,true,true,true,false,0,false,true,false,false,true,false,true,true,4,"Sir"
+S30 day=3 phase=Dawn s=0 true,false,0,true,true,true,true,true,-1,0,true,2,false,true,false,true,false,0,false,true,true,false,true,true,true,true,4,"Sir"
+S31 day=3 phase=Night s=0 true,false,0,true,true,true,true,true,-1,0,true,0,false,true,false,true,false,0,false,true,false,false,true,true,true,true,22,"Sir"
+S32 day=3 phase=Night s=0 true,false,0,true,true,true,true,true,-1,0,true,2,false,true,false,true,false,0,true,true,true,false,true,false,true,true,22,"Sir"
+S33 day=3 phase=Night s=0 true,false,0,true,true,true,true,true,-1,0,true,0,false,true,false,true,false,0,true,true,true,false,true,false,true,true,22,"Sir"
+S34 day=3 phase=Night s=0 true,false,0,true,true,true,true,true,-1,0,true,4,false,true,false,true,false,0,true,true,false,false,true,true,true,true,22,"Sir"
+S35 day=3 phase=Night s=0 true,false,0,true,true,true,true,true,-1,0,true,4,false,true,false,true,false,0,true,true,false,false,true,false,true,true,22,"Sir"
+S36 day=3 phase=Night s=0 true,false,0,true,true,true,true,true,-1,0,true,1,false,true,false,true,false,0,true,true,false,false,true,false,true,true,22,"Sir"
+S37 day=3 phase=Night s=0 true,false,0,true,true,true,true,true,-1,0,true,2,false,true,false,true,false,0,true,true,false,false,true,false,true,true,22,"Sir"
+S38 day=3 phase=Night s=0 true,false,0,true,true,true,true,true,-1,0,true,2,false,true,0,true,false,0,true,true,false,false,true,true,true,true,22,"Sir"
+SAVE {"changes":{"prop:Child.Brave":1,"prop:Fisher.Brave":0,"prop:Fisher.Title":1,"prop:Guild.Power":0,"prop:Stranger.Brave":true,"prop:Stranger.Energy":"Watch","prop:Watch.Power":-1,"rel:Character->Character.Trust:Child:Fisher":0,"rel:Character->Character.Trust:Keeper:Child":true,"rel:Character->Character.Trust:Stranger:Fisher":1,"rel:Character->Faction.Loyal:Child:Watch":false,"rel:Character->Faction.Loyal:Keeper:Guild":1,"rel:Character->Faction.Loyal:Keeper:Watch":true,"rel:Character->Faction.Loyal:Watch:Watch":true,"var:World.Count":false,"var:World.Label":0,"var:World.Missing":true,"var:World.Ratio":-4,"var:World.Storm":0},"day":3,"phase":"Night","seconds":0,"rng":3632850727}
+LOG Time → Day 1, Day
+LOG Time → Day 1, Dusk
+LOG Time → Day 1, Night
 LOG Time → Day 2, Dawn
-LOG Rule “Rule 0”
-LOG Rule “Rule 3” for Fisher
-LOG Rule “Rule 3” for Keeper
-LOG Rule “Rule 3” for Child
-LOG Rule “Rule 3” for Stranger
+LOG Rule “Rule 0” for Keeper
+LOG Rule “Rule 0” for Child
+LOG Rule “Rule 0” for Fisher
+LOG Rule “Rule 0” for Stranger
+LOG Rule “Rule 2” for Keeper
+LOG Rule “Rule 2” for Child
+LOG Rule “Rule 2” for Fisher
+LOG Rule “Rule 2” for Stranger
 LOG Time → Day 2, Day
-LOG Rule “Rule 3” for Fisher
-LOG Rule “Rule 3” for Keeper
-LOG Rule “Rule 3” for Child
-LOG Rule “Rule 3” for Stranger
 LOG Time → Day 2, Dusk
-LOG Rule “Rule 3” for Fisher
-LOG Rule “Rule 3” for Keeper
-LOG Rule “Rule 3” for Child
-LOG Rule “Rule 3” for Stranger
 LOG Time → Day 2, Night
-LOG Rule “Rule 3” for Fisher
-LOG Rule “Rule 3” for Keeper
-LOG Rule “Rule 3” for Child
-LOG Rule “Rule 3” for Stranger
 LOG Time → Day 3, Dawn
-LOG Rule “Rule 0”
-LOG Rule “Rule 3” for Fisher
-LOG Rule “Rule 3” for Keeper
-LOG Rule “Rule 3” for Child
-LOG Rule “Rule 3” for Stranger
-FLOW flow-0-82215fa2 seed=0
-LINE f0n0-ebf82cbe Stranger "Line f0n0-ebf82cbe Wary true Wary" #L_f0n0-ebf82cbe [0:f0n7-a4532512:#-] playing=flow-0-82215fa2 flow=flow-0-82215fa2 depth=0 t=1/Night/4995/19:18
-END f0n8-746b3052 playing=- flow=flow-2-b0e435b1 depth=0 t=2/Dawn/0/4:36
-SAVE {"changes":{"prop:$self.Mood":10,"prop:Watch.Power":true,"rel:Character->Faction.Loyal:Stranger:Guild":-4,"var:World.Missing":-2,"var:World.Ratio":0.5,"visit:f0n7-a4532512":1,"visit:f0n8-746b3052":1},"day":2,"phase":"Dawn","seconds":0,"rng":24301}
-FLOW flow-0-82215fa2 seed=1
-LINE f0n0-ebf82cbe Stranger "Line f0n0-ebf82cbe Wary true Wary" #L_f0n0-ebf82cbe [0:f0n7-a4532512:#-] playing=flow-0-82215fa2 flow=flow-0-82215fa2 depth=0 t=1/Night/4995/19:18
-END f0n8-746b3052 playing=- flow=flow-2-b0e435b1 depth=0 t=1/Night/4995/19:18
-SAVE {"changes":{"var:World.Missing":-2,"visit:f0n7-a4532512":1,"visit:f0n8-746b3052":1},"day":1,"phase":"Night","seconds":4995,"rng":2654435761}
-FLOW flow-0-82215fa2 seed=2
-LINE f0n0-ebf82cbe Stranger "Line f0n0-ebf82cbe Wary true Wary" #L_f0n0-ebf82cbe [0:f0n7-a4532512:#-] playing=flow-0-82215fa2 flow=flow-0-82215fa2 depth=0 t=1/Night/4995/19:18
-END f0n8-746b3052 playing=- flow=flow-2-b0e435b1 depth=0 t=1/Night/4995/19:18
-SAVE {"changes":{"var:World.Missing":-2,"visit:f0n7-a4532512":1,"visit:f0n8-746b3052":1},"day":1,"phase":"Night","seconds":4995,"rng":1013904226}
-FLOW flow-0-82215fa2 seed=3
-LINE f0n0-ebf82cbe Stranger "Line f0n0-ebf82cbe Wary true Wary" #L_f0n0-ebf82cbe [0:f0n7-a4532512:#-] playing=flow-0-82215fa2 flow=flow-0-82215fa2 depth=0 t=1/Night/4995/19:18
-END f0n8-746b3052 playing=- flow=flow-2-b0e435b1 depth=0 t=2/Day/0/5:17
-SAVE {"changes":{"prop:$self.Mood":10,"prop:Watch.Power":true,"rel:Character->Faction.Loyal:Stranger:Guild":-8,"var:World.Missing":-2,"var:World.Ratio":0.5,"visit:f0n7-a4532512":1,"visit:f0n8-746b3052":1},"day":2,"phase":"Day","seconds":0,"rng":3668339987}
-FLOW flow-0-82215fa2 seed=4
-LINE f0n0-ebf82cbe Stranger "Line f0n0-ebf82cbe Wary true Wary" #L_f0n0-ebf82cbe [0:f0n7-a4532512:#-] playing=flow-0-82215fa2 flow=flow-0-82215fa2 depth=0 t=1/Night/4995/19:18
-END f0n8-746b3052 playing=- flow=flow-2-b0e435b1 depth=0 t=1/Night/4995/19:18
-SAVE {"changes":{"var:World.Missing":-2,"visit:f0n7-a4532512":1,"visit:f0n8-746b3052":1},"day":1,"phase":"Night","seconds":4995,"rng":2027808452}
-FLOW flow-0-82215fa2 seed=5
-LINE f0n0-ebf82cbe Stranger "Line f0n0-ebf82cbe Wary true Wary" #L_f0n0-ebf82cbe [0:f0n7-a4532512:#-] playing=flow-0-82215fa2 flow=flow-0-82215fa2 depth=0 t=1/Night/4995/19:18
-END f0n8-746b3052 playing=- flow=flow-2-b0e435b1 depth=0 t=1/Night/4995/19:18
-SAVE {"changes":{"var:World.Missing":-2,"visit:f0n7-a4532512":1,"visit:f0n8-746b3052":1},"day":1,"phase":"Night","seconds":4995,"rng":387276917}
-FLOW flow-1-62a1abf4 seed=0
-CHOICE f1n0-654fa151 [0:f1n10-cf3917ad:Pick f1n0-654fa151~0#C_f1n0-654fa151_0 | 1:f1n3-cfda2637:#- | 2:f1n8-699b6538:Pick f1n0-654fa151~2#-] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=1/Night/4995/19:18
-LINE f1n10-cf3917ad - "Line f1n10-cf3917ad{braces}." #L_f1n10-cf3917ad [0:f1n0-654fa151:Hub f1n0-654fa151#- | 1:f1n2-a6ae0b7b:#- | 2:f1n7-5e7cfa0c:Choose f1n7-5e7cfa0c0.33.#L_f1n7-5e7cfa0c_M] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=2/Dawn/4/4:36
-LINE f1n1-5c891311 Stranger "Line f1n1-5c891311 -1.25 plainplain." #L_f1n1-5c891311 [0:f1n3-cfda2637:#- | 1:f1n7-5e7cfa0c:Choose f1n7-5e7cfa0c0.33.#L_f1n7-5e7cfa0c_M | 2:f1n2-a6ae0b7b:Pick f1n1-5c891311~2#-] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=2/Dawn/4/4:36
-LINE f1n1-5c891311 Stranger "Line f1n1-5c891311 -1.25 plainplain." #L_f1n1-5c891311 [0:f1n3-cfda2637:#- | 1:f1n7-5e7cfa0c:Choose f1n7-5e7cfa0c0.33.#L_f1n7-5e7cfa0c_M] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=2/Dawn/4/4:36
-LINE f1n7-5e7cfa0c Child "Line f1n7-5e7cfa0c 3.5 Dusk" #L_f1n7-5e7cfa0c [0:f1n3-cfda2637:Pick f1n7-5e7cfa0c~0#-] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=2/Day/14430/9:17
-END f1n3-cfda2637 playing=- flow=flow-1-62a1abf4 depth=0 t=2/Day/14430/9:17
-SAVE {"changes":{"prop:$self.Mood":10,"prop:Fisher.Brave":1,"prop:Stranger.Brave":true,"prop:Stranger.Energy":"Watch","prop:Watch.Power":true,"rel:Character->Faction.Loyal:Keeper:Watch":0,"rel:Character->Faction.Loyal:Stranger:Guild":-8,"var:World.Ratio":0.5,"visit:f1n0-654fa151~0":1,"visit:f1n1-5c891311~2":1},"day":2,"phase":"Day","seconds":14430,"rng":3663155927}
-FLOW flow-1-62a1abf4 seed=1
-CHOICE f1n0-654fa151 [0:f1n10-cf3917ad:Pick f1n0-654fa151~0#C_f1n0-654fa151_0 | 1:f1n3-cfda2637:#- | 2:f1n8-699b6538:Pick f1n0-654fa151~2#-] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=1/Night/4995/19:18
-LINE f1n8-699b6538 Stranger "Line f1n8-699b6538 5.38 {literal}" #L_f1n8-699b6538 [0:f1n7-5e7cfa0c:Pick f1n8-699b6538~1#C_f1n8-699b6538_1 | 1:f1n11-f2df1d9e:Line f1n11-f2df1d9e 0.17 The Guild. {literal}#L_f1n11-f2df1d9e] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=2/Day/405/5:23
-LINE f1n7-5e7cfa0c Child "Line f1n7-5e7cfa0c 3.5 Dusk" #L_f1n7-5e7cfa0c [0:f1n3-cfda2637:Pick f1n7-5e7cfa0c~0#-] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=2/Day/14835/9:24
-END f1n3-cfda2637 playing=- flow=flow-1-62a1abf4 depth=0 t=2/Night/0/17:55
-SAVE {"changes":{"prop:$self.Mood":10,"prop:Fisher.Brave":2,"prop:Watch.Power":true,"rel:Character->Faction.Loyal:Stranger:Guild":-16,"var:World.Ratio":0.5,"visit:f1n0-654fa151~2":1,"visit:f1n8-699b6538":1},"day":2,"phase":"Night","seconds":0,"rng":3854165904}
-FLOW flow-1-62a1abf4 seed=2
-CHOICE f1n0-654fa151 [0:f1n10-cf3917ad:Pick f1n0-654fa151~0#C_f1n0-654fa151_0 | 1:f1n3-cfda2637:#- | 2:f1n8-699b6538:Pick f1n0-654fa151~2#-] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=1/Night/4995/19:18
-END f1n3-cfda2637 playing=- flow=flow-1-62a1abf4 depth=0 t=1/Night/4995/19:18
-SAVE {"changes":{"prop:Fisher.Brave":0},"day":1,"phase":"Night","seconds":4995,"rng":382068556}
-FLOW flow-1-62a1abf4 seed=3
-CHOICE f1n0-654fa151 [0:f1n10-cf3917ad:Pick f1n0-654fa151~0#C_f1n0-654fa151_0 | 1:f1n3-cfda2637:#- | 2:f1n8-699b6538:Pick f1n0-654fa151~2#-] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=1/Night/4995/19:18
-LINE f1n10-cf3917ad - "Line f1n10-cf3917ad{braces}." #L_f1n10-cf3917ad [0:f1n0-654fa151:Hub f1n0-654fa151#- | 1:f1n2-a6ae0b7b:#- | 2:f1n7-5e7cfa0c:Choose f1n7-5e7cfa0c0.33.#L_f1n7-5e7cfa0c_M] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=2/Day/4/5:17
-LINE f1n1-5c891311 Stranger "Line f1n1-5c891311 -1.25 plainplain." #L_f1n1-5c891311 [0:f1n3-cfda2637:#- | 1:f1n7-5e7cfa0c:Choose f1n7-5e7cfa0c0.33.#L_f1n7-5e7cfa0c_M | 2:f1n2-a6ae0b7b:Pick f1n1-5c891311~2#-] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=2/Day/4/5:17
-LINE f1n1-5c891311 Stranger "Line f1n1-5c891311 -1.25 plainplain." #L_f1n1-5c891311 [0:f1n3-cfda2637:#- | 1:f1n7-5e7cfa0c:Choose f1n7-5e7cfa0c0.33.#L_f1n7-5e7cfa0c_M] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=2/Day/4/5:17
-END f1n3-cfda2637 playing=- flow=flow-1-62a1abf4 depth=0 t=2/Night/0/17:55
-SAVE {"changes":{"prop:$self.Mood":10,"prop:Fisher.Brave":0,"prop:Stranger.Brave":true,"prop:Stranger.Energy":"Watch","prop:Watch.Power":true,"rel:Character->Faction.Loyal:Keeper:Watch":0,"rel:Character->Faction.Loyal:Stranger:Guild":-16,"var:World.Ratio":0.5,"visit:f1n0-654fa151~0":1,"visit:f1n1-5c891311~2":1},"day":2,"phase":"Night","seconds":0,"rng":3036504317}
-FLOW flow-1-62a1abf4 seed=4
-CHOICE f1n0-654fa151 [0:f1n10-cf3917ad:Pick f1n0-654fa151~0#C_f1n0-654fa151_0 | 1:f1n3-cfda2637:#- | 2:f1n8-699b6538:Pick f1n0-654fa151~2#-] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=1/Night/4995/19:18
-LINE f1n8-699b6538 Stranger "Line f1n8-699b6538 5.38 {literal}" #L_f1n8-699b6538 [0:f1n7-5e7cfa0c:Pick f1n8-699b6538~1#C_f1n8-699b6538_1 | 1:f1n11-f2df1d9e:Line f1n11-f2df1d9e 0.17 The Guild. {literal}#L_f1n11-f2df1d9e] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=2/Day/405/5:23
-LINE f1n11-f2df1d9e Child "Line f1n11-f2df1d9e 0.17 The Guild. {literal}" #L_f1n11-f2df1d9e [0:f1n10-cf3917ad:Line f1n10-cf3917ad{braces}.#L_f1n10-cf3917ad | 1:f1n1-5c891311:Line f1n1-5c891311 -1.25 plainplain.#L_f1n1-5c891311 | 2:f1n3-cfda2637:#-] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=2/Day/405/5:23
-LINE f1n1-5c891311 Stranger "Line f1n1-5c891311 -1.25 plainplain." #L_f1n1-5c891311 [0:f1n3-cfda2637:#- | 1:f1n7-5e7cfa0c:Choose f1n7-5e7cfa0c0.33.#L_f1n7-5e7cfa0c_M | 2:f1n2-a6ae0b7b:Pick f1n1-5c891311~2#-] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=2/Dusk/0/13:58
-LINE f1n1-5c891311 Stranger "Line f1n1-5c891311 -1.25 plainplain." #L_f1n1-5c891311 [0:f1n3-cfda2637:#- | 1:f1n7-5e7cfa0c:Choose f1n7-5e7cfa0c0.33.#L_f1n7-5e7cfa0c_M] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=2/Dusk/0/13:58
-END f1n3-cfda2637 playing=- flow=flow-1-62a1abf4 depth=0 t=2/Dusk/0/13:58
-SAVE {"changes":{"prop:$self.Mood":10,"prop:Fisher.Brave":1,"prop:Stranger.Brave":true,"prop:Stranger.Energy":"Watch","prop:Watch.Power":true,"rel:Character->Faction.Loyal:Keeper:Watch":0,"rel:Character->Faction.Loyal:Stranger:Guild":-12,"var:World.Ratio":0.5,"visit:f1n0-654fa151~2":1,"visit:f1n1-5c891311~2":1,"visit:f1n11-f2df1d9e":1,"visit:f1n8-699b6538":1},"day":2,"phase":"Dusk","seconds":0,"rng":3227538595}
-FLOW flow-1-62a1abf4 seed=5
-CHOICE f1n0-654fa151 [0:f1n10-cf3917ad:Pick f1n0-654fa151~0#C_f1n0-654fa151_0 | 1:f1n3-cfda2637:#- | 2:f1n8-699b6538:Pick f1n0-654fa151~2#-] playing=flow-1-62a1abf4 flow=flow-1-62a1abf4 depth=0 t=1/Night/4995/19:18
-END f1n3-cfda2637 playing=- flow=flow-1-62a1abf4 depth=0 t=1/Night/4995/19:18
-SAVE {"changes":{"prop:Fisher.Brave":1},"day":1,"phase":"Night","seconds":4995,"rng":4050408543}
-FLOW flow-2-b0e435b1 seed=0
-END - playing=- flow=flow-2-b0e435b1 depth=0 t=1/Night/4995/19:18
-SAVE {"changes":{},"day":1,"phase":"Night","seconds":4995,"rng":24301}
-FLOW flow-2-b0e435b1 seed=1
-END - playing=- flow=flow-2-b0e435b1 depth=0 t=1/Night/4995/19:18
-SAVE {"changes":{},"day":1,"phase":"Night","seconds":4995,"rng":2654435761}
-FLOW flow-2-b0e435b1 seed=2
-END - playing=- flow=flow-2-b0e435b1 depth=0 t=1/Night/4995/19:18
-SAVE {"changes":{},"day":1,"phase":"Night","seconds":4995,"rng":1013904226}
-FLOW flow-2-b0e435b1 seed=3
-END - playing=- flow=flow-2-b0e435b1 depth=0 t=1/Night/4995/19:18
-SAVE {"changes":{},"day":1,"phase":"Night","seconds":4995,"rng":3668339987}
-FLOW flow-2-b0e435b1 seed=4
-END - playing=- flow=flow-2-b0e435b1 depth=0 t=1/Night/4995/19:18
-SAVE {"changes":{},"day":1,"phase":"Night","seconds":4995,"rng":2027808452}
-FLOW flow-2-b0e435b1 seed=5
-END - playing=- flow=flow-2-b0e435b1 depth=0 t=1/Night/4995/19:18
-SAVE {"changes":{},"day":1,"phase":"Night","seconds":4995,"rng":387276917}
-FLOW flow-3-54248490 seed=0
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=1/Night/6195/19:38
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Dawn/0/4:36
-SAVE {"changes":{"prop:$self.Mood":40,"prop:Watch.Power":true,"rel:Character->Faction.Loyal:Stranger:Guild":-56,"var:World.Count":1,"var:World.Ratio":-3},"day":5,"phase":"Day","seconds":0,"rng":24301}
-FLOW flow-3-54248490 seed=1
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=1/Night/6195/19:38
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=1/Night/6195/19:38
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=1/Night/6195/19:38
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=8/Day/0/5:17
-SAVE {"changes":{"prop:$self.Mood":70,"prop:Watch.Power":true,"rel:Character->Faction.Loyal:Stranger:Guild":-104,"var:World.Count":1,"var:World.Ratio":-3},"day":8,"phase":"Day","seconds":0,"rng":2654435761}
-FLOW flow-3-54248490 seed=2
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=1/Night/6195/19:38
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=1/Night/6195/19:38
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Dawn/0/4:36
-SAVE {"changes":{"prop:$self.Mood":40,"prop:Watch.Power":true,"rel:Character->Faction.Loyal:Stranger:Guild":-52,"var:World.Count":1,"var:World.Ratio":-3},"day":5,"phase":"Dawn","seconds":0,"rng":1013904226}
-FLOW flow-3-54248490 seed=3
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=1/Night/6195/19:38
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=8/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=8/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=8/Day/0/5:17
-SAVE {"changes":{"prop:$self.Mood":70,"prop:Watch.Power":true,"rel:Character->Faction.Loyal:Stranger:Guild":-112,"var:World.Count":1,"var:World.Ratio":-3},"day":8,"phase":"Night","seconds":0,"rng":3668339987}
-FLOW flow-3-54248490 seed=4
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=1/Night/6195/19:38
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=1/Night/6195/19:38
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=1/Night/6195/19:38
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dawn/0/4:36
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Dusk/0/13:58
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Dawn/0/4:36
-SAVE {"changes":{"prop:$self.Mood":40,"prop:Watch.Power":true,"rel:Character->Faction.Loyal:Stranger:Guild":-52,"var:World.Count":1,"var:World.Ratio":-3},"day":5,"phase":"Dawn","seconds":0,"rng":2027808452}
-FLOW flow-3-54248490 seed=5
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=1/Night/6195/19:38
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=1/Night/6195/19:38
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=2/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=3/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=4/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=5/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=6/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=7/Night/0/17:55
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=8/Day/0/5:17
-LINE f3n6-65f8e509 - "Line f3n6-65f8e509 0The Guild." #- [0:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#- | 1:f3n6-65f8e509:Line f3n6-65f8e509 0The Guild.#-] playing=flow-3-54248490 flow=flow-3-54248490 depth=0 t=8/Day/0/5:17
-SAVE {"changes":{"prop:$self.Mood":70,"prop:Watch.Power":true,"rel:Character->Faction.Loyal:Stranger:Guild":-104,"var:World.Count":1,"var:World.Ratio":-3},"day":8,"phase":"Day","seconds":0,"rng":387276917}
-RESTORE true false,0,true,true,true,true,true,true,true,13,true,false,3,false,true,false,true,3,0,0,false,false,false,true,false,0
-EDGE0 2 Dawn 0 4:36
-DAYS0 6 Dawn 2250 5:13
-EDGE1 1 Night 16500 22:30
-DAYS1 6 Dawn 2190 5:12
+LOG Rule “Rule 0” for Keeper
+LOG Rule “Rule 0” for Child
+LOG Rule “Rule 0” for Fisher
+LOG Rule “Rule 0” for Stranger
+LOG Rule “Rule 2” for Keeper
+LOG Rule “Rule 2” for Child
+LOG Rule “Rule 2” for Fisher
+LOG Rule “Rule 2” for Stranger
+LOG Time → Day 3, Day
+LOG Time → Day 3, Dusk
+LOG Time → Day 3, Night
+FLOW flow-0-73c54000 seed=0
+END f0n0-3edef963 playing=- flow=flow-0-73c54000 depth=0 t=1/Dawn/7035/6:42
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":7035,"rng":1831590114}
+FLOW flow-0-73c54000 seed=1
+LINE f3n8-b7870c8c Stranger "Line f3n8-b7870c8c" #L_f3n8-b7870c8c [0:f3n7-54248490:#-] playing=flow-3-6aee9f9f flow=flow-3-6aee9f9f depth=1 t=1/Dawn/7035/6:42
+END f0n0-3edef963 playing=- flow=flow-0-73c54000 depth=0 t=1/Dawn/7035/6:42
+SAVE {"changes":{"var:World.Count":false,"visit:f3n8-b7870c8c":1},"day":1,"phase":"Dawn","seconds":7035,"rng":191034278}
+FLOW flow-0-73c54000 seed=2
+END f0n0-3edef963 playing=- flow=flow-0-73c54000 depth=0 t=1/Dawn/7035/6:42
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":7035,"rng":2845470039}
+FLOW flow-0-73c54000 seed=3
+END f0n0-3edef963 playing=- flow=flow-0-73c54000 depth=0 t=1/Dawn/7035/6:42
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":7035,"rng":1204938504}
+FLOW flow-0-73c54000 seed=4
+LINE f3n8-b7870c8c Stranger "Line f3n8-b7870c8c" #L_f3n8-b7870c8c [0:f3n7-54248490:#-] playing=flow-3-6aee9f9f flow=flow-3-6aee9f9f depth=1 t=1/Dawn/7035/6:42
+END f0n0-3edef963 playing=- flow=flow-0-73c54000 depth=0 t=1/Dawn/7035/6:42
+SAVE {"changes":{"var:World.Count":false,"visit:f3n8-b7870c8c":1},"day":1,"phase":"Dawn","seconds":7035,"rng":3859374265}
+FLOW flow-0-73c54000 seed=5
+LINE f3n8-b7870c8c Stranger "Line f3n8-b7870c8c" #L_f3n8-b7870c8c [0:f3n7-54248490:#-] playing=flow-3-6aee9f9f flow=flow-3-6aee9f9f depth=1 t=1/Dawn/7035/6:42
+END f0n0-3edef963 playing=- flow=flow-0-73c54000 depth=0 t=1/Dawn/7035/6:42
+SAVE {"changes":{"var:World.Count":false,"visit:f3n8-b7870c8c":1},"day":1,"phase":"Dawn","seconds":7035,"rng":2218842730}
+FLOW flow-1-683dbbff seed=0
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n8-4db81d7f:#- | 2:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=1/Dawn/4635/6:2
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=1/Day/1200/11:5
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=1/Day/2400/11:25
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=1/Day/2404/11:25
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 0.17 Dusk 0.67" #L_f1n2-5e7cfa0c [0:f1n4-efdcebe5:Pick f1n2-5e7cfa0c~0#- | 1:f1n8-4db81d7f:#- | 2:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=1/Dusk/5400/18:15
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=1 t=2/Dawn/4200/5:55
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Dawn/4200/5:55
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Day/1200/11:5
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Day/2400/11:25
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Day/2404/11:25
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 1.5 0 2.33" #L_f1n2-5e7cfa0c [0:f1n4-efdcebe5:Pick f1n2-5e7cfa0c~0#- | 1:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Dusk/5400/18:15
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Dusk/5400/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Dusk/6600/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Night/4/22:45
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Night/4/22:45
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Night/8/22:45
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Dawn/1200/5:5
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Dawn/2400/5:25
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Dawn/2404/5:25
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 2.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Day/5400/12:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Day/6600/12:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Day/6604/12:35
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 2.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Dusk/5400/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Dusk/6600/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Dusk/6604/18:35
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 2.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Night/5400/0:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Night/6600/0:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Night/6604/0:35
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Dawn/5400/6:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Dawn/6600/6:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Dawn/6604/6:35
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Day/5400/12:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Day/6600/12:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Day/6604/12:35
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Dusk/5400/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Dusk/6600/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Dusk/6604/18:35
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Night/5400/0:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Night/6600/0:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Night/6604/0:35
+SAVE {"changes":{"rel:Character->Faction.Loyal:$self:Watch":true,"var:World.Count":7,"var:World.Label":0,"var:World.Ratio":16.5,"visit:f1n0-443f1540":3,"visit:f1n10-5626be51":15,"visit:f1n12-da8826df":12,"visit:f1n2-5e7cfa0c":9,"visit:f1n2-5e7cfa0c~0":1},"day":5,"phase":"Dawn","seconds":1200,"rng":2335543390}
+FLOW flow-1-683dbbff seed=1
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n8-4db81d7f:#- | 2:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=1/Dawn/4635/6:2
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n8-4db81d7f:#- | 2:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=1 t=1/Dawn/4635/6:2
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=1 t=1/Dawn/5835/6:22
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=1 t=1/Dusk/1200/17:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=1 t=1/Dusk/1204/17:5
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 0.17 Dusk 0.67" #L_f1n2-5e7cfa0c [0:f1n4-efdcebe5:Pick f1n2-5e7cfa0c~0#- | 1:f1n8-4db81d7f:#- | 2:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=1 t=1/Dusk/6604/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=2/Dawn/0/4:45
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=2/Dawn/1200/5:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=2/Dawn/1204/5:5
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=2/Dusk/0/16:45
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=2/Dusk/4/16:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 1.5 0 2.33" #L_f1n2-5e7cfa0c [0:f1n4-efdcebe5:Pick f1n2-5e7cfa0c~0#- | 1:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=2/Dusk/5404/18:15
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=3/Dawn/0/4:45
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=3/Dawn/1200/5:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=3/Dawn/1204/5:5
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=3/Dusk/1200/17:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=3/Dusk/1204/17:5
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 2.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=3/Dusk/6604/18:35
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=4/Dawn/1200/5:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=4/Dawn/1204/5:5
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=4/Dawn/6604/6:35
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=4/Dusk/1200/17:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=4/Dusk/1204/17:5
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=4/Dusk/6604/18:35
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=5/Dawn/1200/5:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=5/Dawn/1204/5:5
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 5.5 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=5/Dawn/6604/6:35
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=5/Dusk/1200/17:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=5/Dusk/1204/17:5
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=5/Dusk/2404/17:25
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=6/Dawn/1200/5:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=6/Dawn/1204/5:5
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 6.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=6/Dawn/6604/6:35
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=6/Dusk/1200/17:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=6/Dusk/1204/17:5
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 6.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=6/Dusk/6604/18:35
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=7/Dawn/1200/5:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=7/Dawn/1204/5:5
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 8.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=7/Dawn/6604/6:35
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=7/Dusk/1200/17:5
+SAVE {"changes":{"rel:Character->Faction.Loyal:$self:Watch":true,"var:World.Count":7,"var:World.Label":0,"var:World.Ratio":24.5,"visit:f1n0-443f1540":2,"visit:f1n10-5626be51":14,"visit:f1n12-da8826df":12,"visit:f1n2-5e7cfa0c":9,"visit:f1n2-5e7cfa0c~0":1},"day":7,"phase":"Dusk","seconds":1204,"rng":63151884}
+FLOW flow-1-683dbbff seed=2
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n8-4db81d7f:#- | 2:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=1/Dawn/4635/6:2
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n8-4db81d7f:#- | 2:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=1 t=1/Dusk/3435/17:42
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n8-4db81d7f:#- | 2:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=1/Night/0/22:45
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=1/Night/1200/23:5
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=1/Night/2400/23:25
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Dawn/4/4:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 1.5 0 2" #L_f1n2-5e7cfa0c [0:f1n4-efdcebe5:Pick f1n2-5e7cfa0c~0#- | 1:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Dawn/5404/6:15
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Dawn/5404/6:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Day/1200/11:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Day/1204/11:5
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Day/1204/11:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Dusk/4/16:45
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Dusk/1204/17:5
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Dusk/2404/17:25
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Night/4/22:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 1.5 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Night/5404/0:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Night/6604/0:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Dawn/4/4:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 2.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Dawn/5404/6:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Dawn/6604/6:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Day/4/10:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 2.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Day/5404/12:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Day/6604/12:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Dusk/4/16:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 2.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Dusk/5404/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Dusk/6604/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Night/4/22:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 2.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Night/5404/0:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=3/Night/6604/0:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Dawn/4/4:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Dawn/5404/6:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Dawn/6604/6:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Day/4/10:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Day/5404/12:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Day/6604/12:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Dusk/4/16:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Dusk/5404/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Dusk/6604/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Night/4/22:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=4/Night/5404/0:15
+SAVE {"changes":{"rel:Character->Faction.Loyal:$self:Watch":true,"var:World.Count":7,"var:World.Label":0,"var:World.Ratio":12.5,"visit:f1n0-443f1540":3,"visit:f1n10-5626be51":14,"visit:f1n12-da8826df":12,"visit:f1n2-5e7cfa0c":10,"visit:f1n2-5e7cfa0c~0":1},"day":4,"phase":"Night","seconds":6604,"rng":3349423315}
+FLOW flow-1-683dbbff seed=3
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n8-4db81d7f:#- | 2:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=1/Dawn/4635/6:2
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=1/Dusk/1200/17:5
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=1/Dusk/2400/17:25
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=1/Dusk/2404/17:25
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 1.5 0 2" #L_f1n2-5e7cfa0c [0:f1n4-efdcebe5:Pick f1n2-5e7cfa0c~0#- | 1:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=2/Dawn/5400/6:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=2/Dawn/6600/6:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=2/Dawn/6604/6:35
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 1.5 0 2.33" #L_f1n2-5e7cfa0c [0:f1n4-efdcebe5:Pick f1n2-5e7cfa0c~0#- | 1:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=2/Dusk/5400/18:15
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=2/Dusk/5400/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=2/Dusk/6600/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=3/Dawn/4/4:45
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=3/Dawn/4/4:45
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=3/Dawn/8/4:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 2.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=3/Dusk/5400/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=3/Dusk/6600/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=3/Dusk/6604/18:35
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=4/Dawn/5400/6:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=4/Dawn/6600/6:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=4/Dawn/6604/6:35
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=4/Dusk/5400/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=4/Dusk/6600/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=4/Dusk/6604/18:35
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 5.5 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=5/Dawn/5400/6:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=5/Dawn/6600/6:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=5/Dawn/6604/6:35
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 5.5 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=5/Dusk/5400/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=5/Dusk/6600/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=5/Dusk/6604/18:35
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 6.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=6/Dawn/5400/6:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=6/Dawn/6600/6:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=6/Dawn/6604/6:35
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 6.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=6/Dusk/5400/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=6/Dusk/6600/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=6/Dusk/6604/18:35
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 8.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=7/Dawn/5400/6:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=7/Dawn/6600/6:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=7/Dawn/6604/6:35
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 8.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=7/Dusk/5400/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=7/Dusk/6600/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=7/Dusk/6604/18:35
+SAVE {"changes":{"rel:Character->Faction.Loyal:$self:Watch":true,"var:World.Count":7,"var:World.Label":0,"var:World.Ratio":28.5,"visit:f1n0-443f1540":1,"visit:f1n10-5626be51":13,"visit:f1n12-da8826df":12,"visit:f1n2-5e7cfa0c":12,"visit:f1n2-5e7cfa0c~0":1},"day":8,"phase":"Dawn","seconds":5400,"rng":3540457593}
+FLOW flow-1-683dbbff seed=4
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n8-4db81d7f:#- | 2:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=1/Dawn/4635/6:2
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n8-4db81d7f:#- | 2:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=1 t=1/Dawn/4635/6:2
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=1 t=1/Dawn/5835/6:22
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=1 t=1/Day/1200/11:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=1 t=1/Day/1204/11:5
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 0.17 Dusk 0.67" #L_f1n2-5e7cfa0c [0:f1n4-efdcebe5:Pick f1n2-5e7cfa0c~0#- | 1:f1n8-4db81d7f:#- | 2:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=1 t=1/Day/6604/12:35
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n8-4db81d7f:#- | 2:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=1/Night/20400/4:25
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n8-4db81d7f:#- | 2:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=1/Night/20400/4:25
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=2/Dawn/0/4:45
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=2/Day/1200/11:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=2/Day/1204/11:5
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 1.5 0 2.33" #L_f1n2-5e7cfa0c [0:f1n4-efdcebe5:Pick f1n2-5e7cfa0c~0#- | 1:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=2/Day/6604/12:35
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=2/Dusk/1200/17:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=2/Dusk/1204/17:5
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=2/Dusk/2404/17:25
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=2/Night/1200/23:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=2/Night/1204/23:5
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 1.5 0 2.33" #L_f1n2-5e7cfa0c [0:f1n4-efdcebe5:Pick f1n2-5e7cfa0c~0#- | 1:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=2/Night/6604/0:35
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Dawn/1200/5:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Dawn/1204/5:5
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 2.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n4-efdcebe5:Pick f1n2-5e7cfa0c~0#- | 1:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Dawn/6604/6:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Day/0/10:45
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Day/1200/11:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Day/1204/11:5
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Dusk/0/16:45
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Dusk/4/16:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 2.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Dusk/5404/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Night/1200/23:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Night/1204/23:5
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 2.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Night/6604/0:35
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=4/Dawn/1200/5:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=4/Dawn/1204/5:5
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=4/Dawn/6604/6:35
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=4/Day/1200/11:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=4/Day/1204/11:5
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=4/Day/6604/12:35
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=4/Dusk/1200/17:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=4/Dusk/1204/17:5
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=4/Dusk/6604/18:35
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=4/Night/1200/23:5
+SAVE {"changes":{"rel:Character->Faction.Loyal:$self:Watch":true,"var:World.Count":7,"var:World.Label":0,"var:World.Ratio":12.5,"visit:f1n0-443f1540":4,"visit:f1n10-5626be51":14,"visit:f1n12-da8826df":11,"visit:f1n2-5e7cfa0c":9,"visit:f1n2-5e7cfa0c~0":1},"day":4,"phase":"Night","seconds":1204,"rng":68360245}
+FLOW flow-1-683dbbff seed=5
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n8-4db81d7f:#- | 2:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=0 t=1/Dawn/4635/6:2
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n8-4db81d7f:#- | 2:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=1 t=1/Dusk/3435/17:42
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=2 t=2/Dawn/0/4:45
+LINE f1n0-443f1540 - "Line f1n0-443f1540. -1" #- [0:f1n12-da8826df:#- | 1:f1n5-cf3917ad:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=2/Dawn/0/4:45
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=2/Dawn/1200/5:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=2/Dusk/4/16:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 1.5 0 2" #L_f1n2-5e7cfa0c [0:f1n4-efdcebe5:Pick f1n2-5e7cfa0c~0#- | 1:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=2/Dusk/5404/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=2/Dusk/6604/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Dawn/4/4:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 2.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n4-efdcebe5:Pick f1n2-5e7cfa0c~0#- | 1:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Dawn/5404/6:15
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Dawn/5404/6:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Dusk/1200/17:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Dusk/1204/17:5
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=3/Dusk/1204/17:5
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=4/Dawn/4/4:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=4/Dawn/5404/6:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=4/Dawn/6604/6:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=4/Dusk/4/16:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 4.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=4/Dusk/5404/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=4/Dusk/6604/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=5/Dawn/4/4:45
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=5/Dawn/1204/5:5
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=5/Dawn/2404/5:25
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=5/Dusk/4/16:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 5.5 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=5/Dusk/5404/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=5/Dusk/6604/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=6/Dawn/4/4:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 6.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=6/Dawn/5404/6:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=6/Dawn/6604/6:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=6/Dusk/4/16:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 6.83 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=6/Dusk/5404/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=6/Dusk/6604/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=7/Dawn/4/4:45
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=7/Dawn/1204/5:5
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=7/Dawn/2404/5:25
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=7/Dusk/4/16:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 8.17 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=7/Dusk/5404/18:15
+LINE f1n3-699b6538 Keeper "Line f1n3-699b6538 {Nope}" #L_f1n3-699b6538 [0:f1n6-f2df1d9e:#- | 1:f1n10-5626be51:#- | 2:f1n6-f2df1d9e:#-] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=7/Dusk/6604/18:35
+LINE f1n4-efdcebe5 Fisher "Line f1n4-efdcebe5" #- [0:f1n7-93cffc02:#- | 1:f1n3-699b6538:Pick f1n4-efdcebe5~1#C_f1n4-efdcebe5_1 | 2:f1n12-da8826df:Pick f1n4-efdcebe5~2#C_f1n4-efdcebe5_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=8/Dawn/4/4:45
+LINE f1n2-5e7cfa0c - "Line f1n2-5e7cfa0c 9.5 0 2.33" #L_f1n2-5e7cfa0c [0:f1n12-da8826df:Pick f1n2-5e7cfa0c~2#C_f1n2-5e7cfa0c_2] playing=flow-1-683dbbff flow=flow-1-683dbbff depth=3 t=8/Dawn/5404/6:15
+SAVE {"changes":{"rel:Character->Faction.Loyal:$self:Watch":true,"var:World.Count":7,"var:World.Label":0,"var:World.Ratio":28.5,"visit:f1n0-443f1540":4,"visit:f1n10-5626be51":14,"visit:f1n12-da8826df":12,"visit:f1n2-5e7cfa0c":9,"visit:f1n2-5e7cfa0c~0":1},"day":8,"phase":"Dawn","seconds":6604,"rng":2722796006}
+FLOW flow-2-bd661650 seed=0
+LINE f2n0-e7548447 Child "Line f2n0-e7548447 {braces}The Guild. {}" #- [0:f2n3-00f3d354:Hub f2n3-00f3d354#-] playing=flow-2-bd661650 flow=flow-2-bd661650 depth=0 t=1/Dawn/4635/6:2
+END f2n3-00f3d354 playing=- flow=flow-2-bd661650 depth=0 t=1/Day/0/10:45
+SAVE {"changes":{"prop:Watch.Power":-1},"day":1,"phase":"Day","seconds":0,"rng":24301}
+FLOW flow-2-bd661650 seed=1
+LINE f2n0-e7548447 Child "Line f2n0-e7548447 {braces}The Guild. {}" #- [0:f2n3-00f3d354:Hub f2n3-00f3d354#-] playing=flow-2-bd661650 flow=flow-2-bd661650 depth=0 t=1/Dawn/4635/6:2
+END f2n3-00f3d354 playing=- flow=flow-2-bd661650 depth=0 t=1/Dawn/4635/6:2
+SAVE {"changes":{"prop:Watch.Power":-1},"day":1,"phase":"Dawn","seconds":4635,"rng":2654435761}
+FLOW flow-2-bd661650 seed=2
+LINE f2n0-e7548447 Child "Line f2n0-e7548447 {braces}The Guild. {}" #- [0:f2n3-00f3d354:Hub f2n3-00f3d354#-] playing=flow-2-bd661650 flow=flow-2-bd661650 depth=0 t=1/Dawn/4635/6:2
+END f2n3-00f3d354 playing=- flow=flow-2-bd661650 depth=0 t=1/Dawn/4635/6:2
+SAVE {"changes":{"prop:Watch.Power":-1},"day":1,"phase":"Dawn","seconds":4635,"rng":1013904226}
+FLOW flow-2-bd661650 seed=3
+LINE f2n0-e7548447 Child "Line f2n0-e7548447 {braces}The Guild. {}" #- [0:f2n3-00f3d354:Hub f2n3-00f3d354#-] playing=flow-2-bd661650 flow=flow-2-bd661650 depth=0 t=1/Dawn/4635/6:2
+END f2n3-00f3d354 playing=- flow=flow-2-bd661650 depth=0 t=1/Dusk/0/16:45
+SAVE {"changes":{"prop:Watch.Power":-1},"day":1,"phase":"Dusk","seconds":0,"rng":3668339987}
+FLOW flow-2-bd661650 seed=4
+LINE f2n0-e7548447 Child "Line f2n0-e7548447 {braces}The Guild. {}" #- [0:f2n3-00f3d354:Hub f2n3-00f3d354#-] playing=flow-2-bd661650 flow=flow-2-bd661650 depth=0 t=1/Dawn/4635/6:2
+END f2n3-00f3d354 playing=- flow=flow-2-bd661650 depth=0 t=1/Dawn/4635/6:2
+SAVE {"changes":{"prop:Watch.Power":-1},"day":1,"phase":"Dawn","seconds":4635,"rng":2027808452}
+FLOW flow-2-bd661650 seed=5
+LINE f2n0-e7548447 Child "Line f2n0-e7548447 {braces}The Guild. {}" #- [0:f2n3-00f3d354:Hub f2n3-00f3d354#-] playing=flow-2-bd661650 flow=flow-2-bd661650 depth=0 t=1/Dawn/4635/6:2
+END f2n3-00f3d354 playing=- flow=flow-2-bd661650 depth=0 t=1/Dawn/4635/6:2
+SAVE {"changes":{"prop:Watch.Power":-1},"day":1,"phase":"Dawn","seconds":4635,"rng":387276917}
+FLOW flow-3-6aee9f9f seed=0
+END f3n0-c630c947 playing=- flow=flow-3-6aee9f9f depth=0 t=1/Dawn/5835/6:22
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":5835,"rng":1831590114}
+FLOW flow-3-6aee9f9f seed=1
+LINE f3n8-b7870c8c Stranger "Line f3n8-b7870c8c" #L_f3n8-b7870c8c [0:f3n7-54248490:#-] playing=flow-3-6aee9f9f flow=flow-3-6aee9f9f depth=0 t=1/Dawn/5835/6:22
+END f3n7-54248490 playing=- flow=flow-3-6aee9f9f depth=0 t=1/Dawn/5835/6:22
+SAVE {"changes":{"var:World.Count":false,"visit:f3n8-b7870c8c":1},"day":1,"phase":"Dawn","seconds":5835,"rng":191034278}
+FLOW flow-3-6aee9f9f seed=2
+END f3n0-c630c947 playing=- flow=flow-3-6aee9f9f depth=0 t=1/Dawn/5835/6:22
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":5835,"rng":2845470039}
+FLOW flow-3-6aee9f9f seed=3
+END f3n0-c630c947 playing=- flow=flow-3-6aee9f9f depth=0 t=1/Dawn/5835/6:22
+SAVE {"changes":{},"day":1,"phase":"Dawn","seconds":5835,"rng":1204938504}
+FLOW flow-3-6aee9f9f seed=4
+LINE f3n8-b7870c8c Stranger "Line f3n8-b7870c8c" #L_f3n8-b7870c8c [0:f3n7-54248490:#-] playing=flow-3-6aee9f9f flow=flow-3-6aee9f9f depth=0 t=1/Dawn/5835/6:22
+END f3n7-54248490 playing=- flow=flow-3-6aee9f9f depth=0 t=1/Dawn/5835/6:22
+SAVE {"changes":{"var:World.Count":false,"visit:f3n8-b7870c8c":1},"day":1,"phase":"Dawn","seconds":5835,"rng":3859374265}
+FLOW flow-3-6aee9f9f seed=5
+LINE f3n8-b7870c8c Stranger "Line f3n8-b7870c8c" #L_f3n8-b7870c8c [0:f3n7-54248490:#-] playing=flow-3-6aee9f9f flow=flow-3-6aee9f9f depth=0 t=1/Dawn/5835/6:22
+END f3n7-54248490 playing=- flow=flow-3-6aee9f9f depth=0 t=1/Dawn/5835/6:22
+SAVE {"changes":{"var:World.Count":false,"visit:f3n8-b7870c8c":1},"day":1,"phase":"Dawn","seconds":5835,"rng":2218842730}
+RESTORE true true,false,0,true,true,true,true,true,-1,0,true,0,false,true,true,true,false,0,false,true,false,false,true,true,true,true,16,"Sir"
+EDGE0 1 Day 0 10:45
+DAYS0 4 Day 1050 11:2
+EDGE1 1 Dawn 21540 10:44
+DAYS1 4 Day 990 11:1

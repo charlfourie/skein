@@ -83,6 +83,15 @@ namespace Skein
         public string Template;
         /// <summary>Starting values for every property, defaults applied.</summary>
         public IReadOnlyDictionary<string, object> Values;
+        /// <summary>Its tags, by technical name (empty when it has none).</summary>
+        public IReadOnlyList<string> Tags = Array.Empty<string>();
+
+        /// <summary>Whether it carries the tag (by technical name, e.g. "Treasure").</summary>
+        public bool HasTag(string tag)
+        {
+            foreach (var t in Tags) if (string.Equals(t, tag, StringComparison.Ordinal)) return true;
+            return false;
+        }
     }
 
     public sealed class SkeinRelationship : SkeinDef
@@ -273,7 +282,7 @@ namespace Skein
                 var o = (JsonObject)kv.Value;
                 var values = new Dictionary<string, object>(StringComparer.Ordinal);
                 foreach (var v in o.Obj("values") ?? new JsonObject()) values[v.Key] = v.Value;
-                entities[kv.Key] = new SkeinEntity { Name = kv.Key, Id = o.Str("id"), DisplayName = o.Str("name"), Template = o.Str("template"), Values = values };
+                entities[kv.Key] = new SkeinEntity { Name = kv.Key, Id = o.Str("id"), DisplayName = o.Str("name"), Template = o.Str("template"), Values = values, Tags = SkeinDef.Strings(o.Arr("tags")) };
             }
             x.Entities = entities;
 
