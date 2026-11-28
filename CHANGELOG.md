@@ -2,7 +2,7 @@
 
 What's new in Skein, newest first. Dates are when the work landed on `main`.
 
-## Unreleased · 0.9.1 · Tester feedback
+## 2026-11-28 · 0.9.1 · Tester feedback
 
 Project format 8 and export format 5 (see [VERSIONING.md](docs/VERSIONING.md)). Exports
 only need a version 5 runtime when they use the new hub behaviour below.
