@@ -1420,7 +1420,7 @@
       "setup": "Heist.HasJadeMonkey = true\nHeist.Alarm = 3"
     }
   },
-  "schemaVersion": 8,
+  "schemaVersion": 9,
   "state": {
     "relationships": {
       "f8ccc4e9-1fd1-4118-ad75-416a18d9526d": {

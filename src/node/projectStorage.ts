@@ -1,21 +1,34 @@
 import { promises as fs } from 'fs'
 import { join } from 'path'
-import { FLOWS_DIR, PROJECT_FILE, planWrite, splitProject, type ProjectFiles } from '../shared/projectFiles'
+import { MEDIA_DIR, base64Size, base64ToBytes, bytesToBase64 } from '../shared/media'
+import { FLOWS_DIR, PROJECT_FILE, isMediaPath, planWrite, splitProject, type ProjectFiles } from '../shared/projectFiles'
 import type { Project } from '../shared/schema'
 import { hashText, readTextFile, writeFileAtomic } from './storage'
 
-/** Read a project folder's files: project.json and flows/*.json (temp files and hidden files are skipped). */
-export async function readProjectFolder(dir: string): Promise<ProjectFiles> {
-  const files: ProjectFiles = { [PROJECT_FILE]: await readTextFile(join(dir, PROJECT_FILE)) }
-  let names: string[] = []
+async function listDir(path: string): Promise<string[]> {
   try {
-    names = await fs.readdir(join(dir, FLOWS_DIR))
+    return (await fs.readdir(path)).sort()
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err
+    return []
   }
-  for (const name of names.sort()) {
+}
+
+/**
+ * Read a project folder's files: project.json, flows/*.json and media/* (temp
+ * files and hidden files are skipped). Media files come back as base64; with
+ * `media: 'names'`, only their names are listed (contents empty), which is all
+ * a save needs.
+ */
+export async function readProjectFolder(dir: string, options: { media?: 'contents' | 'names' } = {}): Promise<ProjectFiles> {
+  const files: ProjectFiles = { [PROJECT_FILE]: await readTextFile(join(dir, PROJECT_FILE)) }
+  for (const name of await listDir(join(dir, FLOWS_DIR))) {
     if (name.startsWith('.') || !name.toLowerCase().endsWith('.json')) continue
     files[`${FLOWS_DIR}/${name}`] = await readTextFile(join(dir, FLOWS_DIR, name))
+  }
+  for (const name of await listDir(join(dir, MEDIA_DIR))) {
+    if (name.startsWith('.') || name.endsWith('.tmp')) continue
+    files[`${MEDIA_DIR}/${name}`] = options.media === 'names' ? '' : bytesToBase64(await fs.readFile(join(dir, MEDIA_DIR, name)))
   }
   return files
 }
@@ -41,15 +54,17 @@ export async function writeProjectFolder(dir: string, project: Project): Promise
   await fs.mkdir(join(dir, FLOWS_DIR), { recursive: true })
   let existing: ProjectFiles = {}
   try {
-    existing = await readProjectFolder(dir)
+    existing = await readProjectFolder(dir, { media: 'names' })
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err
   }
   const { write, remove } = planWrite(next, existing)
+  if (Object.keys(write).some(isMediaPath)) await fs.mkdir(join(dir, MEDIA_DIR), { recursive: true })
+  // Flows and media first, project.json last.
   const order = Object.keys(write).sort((a, b) => (a === PROJECT_FILE ? 1 : b === PROJECT_FILE ? -1 : a < b ? -1 : 1))
-  for (const path of order) await writeFileAtomic(join(dir, ...path.split('/')), write[path])
+  for (const path of order) await writeFileAtomic(join(dir, ...path.split('/')), isMediaPath(path) ? base64ToBytes(write[path]) : write[path])
   for (const path of remove) await fs.rm(join(dir, ...path.split('/')), { force: true })
-  const bytes = Object.values(next).reduce((n, t) => n + Buffer.byteLength(t, 'utf8'), 0)
+  const bytes = Object.entries(next).reduce((n, [path, t]) => n + (isMediaPath(path) ? base64Size(t) : Buffer.byteLength(t, 'utf8')), 0)
   return { files: next, bytes }
 }
 
@@ -57,7 +72,7 @@ export async function writeProjectFolder(dir: string, project: Project): Promise
 export async function folderIsUsable(dir: string): Promise<boolean> {
   try {
     const entries = await fs.readdir(dir)
-    return entries.filter((e) => !e.startsWith('.')).every((e) => e === PROJECT_FILE || e === FLOWS_DIR)
+    return entries.filter((e) => !e.startsWith('.')).every((e) => e === PROJECT_FILE || e === FLOWS_DIR || e === MEDIA_DIR)
   } catch (err) {
     return (err as NodeJS.ErrnoException).code === 'ENOENT'
   }

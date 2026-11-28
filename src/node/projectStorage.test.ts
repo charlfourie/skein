@@ -1,4 +1,5 @@
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'fs'
+import { base64ToBytes, createImageItem } from '../shared/media'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { produce } from 'immer'
@@ -37,6 +38,35 @@ describe('project folders on disk', () => {
     expect(readFileSync(join(dir, 'project.json'), 'utf8')).toBe(mtime)
     expect(folderHash(await readProjectFolder(dir))).not.toBe(before)
     expect(await folderIsUsable(dir)).toBe(true)
+  })
+
+  it('writes images as real files in media/, reads them back, and leaves them alone afterwards', async () => {
+    const dir = join(mkdtempSync(join(tmpdir(), 'skein-')), 'Coffee.skein')
+    const png = base64ToBytes('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==')
+    const item = await createImageItem({ id: 'm1', name: 'Pip', type: 'image/png', width: 1, height: 1, bytes: png })
+    const p = produce(coffee(), (d) => {
+      d.media = { m1: item }
+      Object.values(d.entities)[0].portraitId = 'm1'
+    })
+    const { bytes } = await writeProjectFolder(dir, p)
+    expect(readdirSync(dir).sort()).toEqual(['flows', 'media', 'project.json'])
+    expect(readdirSync(join(dir, 'media'))).toEqual([item.file.slice('media/'.length)])
+    expect(new Uint8Array(readFileSync(join(dir, item.file)))).toEqual(png)
+    expect(bytes).toBeGreaterThan(png.length)
+    expect(await folderIsUsable(dir)).toBe(true)
+
+    const back = parseProjectFiles(await readProjectFolder(dir))
+    if (!back.ok) throw new Error(back.error)
+    expect(serializeProject(back.project)).toBe(serializeProject(p))
+
+    // Removing the image from the project leaves its file for the Problems panel to report.
+    const q = produce(p, (d) => {
+      delete d.media
+      for (const e of Object.values(d.entities)) delete e.portraitId
+    })
+    await writeProjectFolder(dir, q)
+    expect(readdirSync(join(dir, 'media'))).toHaveLength(1)
+    expect(Object.keys(await readProjectFolder(dir, { media: 'names' }))).toContain(item.file)
   })
 
   it('refuses to save into a folder that holds something else', async () => {

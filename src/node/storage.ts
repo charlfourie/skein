@@ -21,11 +21,12 @@ const RETRYABLE = new Set(['EPERM', 'EBUSY', 'EACCES'])
  * On Windows, renames can fail briefly while antivirus or a sync client (Dropbox,
  * OneDrive) holds the target open, so those errors are retried with backoff.
  */
-export async function writeFileAtomic(target: string, contents: string): Promise<void> {
+export async function writeFileAtomic(target: string, contents: string | Uint8Array): Promise<void> {
   const tmp = join(dirname(target), `.${basename(target)}.${process.pid}.${Date.now().toString(36)}.tmp`)
   const handle = await fs.open(tmp, 'w')
   try {
-    await handle.writeFile(contents, 'utf8')
+    if (typeof contents === 'string') await handle.writeFile(contents, 'utf8')
+    else await handle.writeFile(contents)
     await handle.sync()
   } finally {
     await handle.close()

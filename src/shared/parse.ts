@@ -1,6 +1,7 @@
 import { assignChoiceLineIds, assignLineIds } from './lineIds'
 import type { z } from 'zod'
 import { createDefaultState } from './factory'
+import { MEDIA_FILE_PATTERN, mediaFileName } from './media'
 import { normalizeOrders } from './flowOrder'
 import { structuralValueProblem } from './values'
 import {
@@ -50,7 +51,10 @@ const MIGRATIONS: Record<number, (raw: Record<string, unknown>) => Record<string
   // moves onto every choice connection into it (`edge.choiceText`); its line ID
   // is kept for the first (see assignChoiceLineIds). Hubs also gain a second
   // output, "fallback", which older files don't use.
-  7: migrateV7toV8
+  7: migrateV7toV8,
+  // v8 → v9: a media library (`media`) and portraits and images on entities
+  // (`portraitId`, `portraitFocus`, `imageIds`). Older files have none.
+  8: (raw) => raw
 }
 
 function migrateV7toV8(raw: Record<string, unknown>): Record<string, unknown> {
@@ -518,6 +522,36 @@ export function repairIntegrity(project: Project): string[] {
       if (kept.length < new Set(entity.tagIds).size) repairs.push(`Entity "${entity.name}": removed tags that no longer exist.`)
       if (kept.length) entity.tagIds = kept
       else delete entity.tagIds
+    }
+  }
+
+  // 12. Media (v9): keys match ids, files are plain names inside media/, and
+  //     entities only point at media that exists (each image once).
+  const media = project.media ?? {}
+  for (const [key, item] of Object.entries(media)) {
+    if (item.id !== key) {
+      repairs.push(`media: entry "${key}" had a mismatched id ("${item.id}"); reset to its key.`)
+      item.id = key
+    }
+    if (!MEDIA_FILE_PATTERN.test(item.file)) {
+      const file = mediaFileName(item.name, item.hash, item.type)
+      repairs.push(`Image "${item.name}": its file name ("${item.file}") wasn't a file inside media/; it's now ${file}.`)
+      item.file = file
+    }
+  }
+  for (const entity of Object.values(project.entities)) {
+    if (entity.portraitId && !(entity.portraitId in media)) {
+      repairs.push(`Entity "${entity.name}": removed a portrait that's no longer in the project.`)
+      delete entity.portraitId
+      delete entity.portraitFocus
+    }
+    if (!entity.portraitId && entity.portraitFocus) delete entity.portraitFocus
+    if (!entity.imageIds) continue
+    const kept = [...new Set(entity.imageIds.filter((id) => id in media))]
+    if (kept.length !== entity.imageIds.length) {
+      if (kept.length < new Set(entity.imageIds).size) repairs.push(`Entity "${entity.name}": removed images that are no longer in the project.`)
+      if (kept.length) entity.imageIds = kept
+      else delete entity.imageIds
     }
   }
 

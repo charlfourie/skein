@@ -25,7 +25,7 @@ export function jsonSchemas(): Record<string, string> {
     publish(
       `skein.project.v${SCHEMA_VERSION}.json`,
       'Skein project',
-      `A Skein project (format "skein.project", version ${SCHEMA_VERSION}): a single .skein.json file, or the project.json of a project folder (whose flows are in flows/*.json).`,
+      `A Skein project (format "skein.project", version ${SCHEMA_VERSION}): a single .skein.json file, or the project.json of a project folder (whose flows are in flows/*.json, and images in media/*).`,
       ProjectSchema
     ),
     publish(

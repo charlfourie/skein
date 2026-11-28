@@ -16,7 +16,7 @@ import { z } from 'zod'
  */
 
 export const PROJECT_FORMAT = 'skein.project' as const
-export const SCHEMA_VERSION = 8 as const
+export const SCHEMA_VERSION = 9 as const
 
 export const SECTION_IDS = ['flows', 'entities', 'templates'] as const
 export type SectionId = (typeof SECTION_IDS)[number]
@@ -210,7 +210,37 @@ export const EntitySchema = z
      */
     relations: z.record(z.record(PropertyValueSchema)).optional(),
     /** Tags on this entity, by tag id (format 8). */
-    tagIds: z.array(Id).optional()
+    tagIds: z.array(Id).optional(),
+    /** Format 9: the entity's portrait, a media id. */
+    portraitId: Id.optional(),
+    /** Format 9: where the portrait is centred when it's cropped to fit (0–1 across and down; the middle when unset). */
+    portraitFocus: z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) }).optional(),
+    /** Format 9: more images (concept art, references), media ids in order. */
+    imageIds: z.array(Id).optional()
+  })
+  .passthrough()
+
+export const MEDIA_KINDS = ['image'] as const
+
+/**
+ * Format 9: one item in the project's media library (see media.ts). `data` is
+ * the bytes as base64: kept inside the entry in a single .skein.json, and in
+ * `file` instead in a project folder.
+ */
+export const MediaItemSchema = z
+  .object({
+    id: Id,
+    name: z.string(),
+    kind: z.enum(MEDIA_KINDS),
+    /** media/<name>.<hash>.<ext>, relative to the project folder (and the game export). */
+    file: z.string().min(1),
+    /** MIME type: image/png, image/jpeg, image/webp or image/gif. */
+    type: z.string().min(1),
+    width: z.number().int().nonnegative(),
+    height: z.number().int().nonnegative(),
+    /** sha-256 of the bytes, lowercase hex. */
+    hash: z.string().regex(/^[0-9a-f]{64}$/, 'should be a sha-256 hash (64 lowercase hex characters)'),
+    data: z.string().optional()
   })
   .passthrough()
 
@@ -388,6 +418,8 @@ export const ProjectSchema = z
     entities: z.record(EntitySchema).default({}),
     /** Format 8: tags for entities. */
     tags: z.record(TagSchema).optional(),
+    /** Format 9: images (and later audio) used by the project. */
+    media: z.record(MediaItemSchema).optional(),
     state: StateSchema.default({}),
     scenarios: z.record(ScenarioSchema).optional(),
     tests: z.record(StoryTestSchema).optional()
@@ -398,6 +430,7 @@ export type Position = z.output<typeof PositionSchema>
 export type ProjectMeta = z.output<typeof ProjectMetaSchema>
 export type Folder = z.output<typeof FolderSchema>
 export type Tag = z.output<typeof TagSchema>
+export type MediaItem = z.output<typeof MediaItemSchema>
 export type FlowNode = z.output<typeof FlowNodeSchema>
 export type FlowEdge = z.output<typeof FlowEdgeSchema>
 export type FlowFrame = z.output<typeof FlowFrameSchema>

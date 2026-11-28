@@ -1,8 +1,8 @@
 {
-  "$id": "https://raw.githubusercontent.com/charlfourie/skein/main/schemas/skein.project.v8.json",
+  "$id": "https://raw.githubusercontent.com/charlfourie/skein/main/schemas/skein.project.v9.json",
   "$schema": "http://json-schema.org/draft-07/schema#",
   "additionalProperties": true,
-  "description": "A Skein project (format \"skein.project\", version 8): a single .skein.json file, or the project.json of a project folder (whose flows are in flows/*.json).",
+  "description": "A Skein project (format \"skein.project\", version 9): a single .skein.json file, or the project.json of a project folder (whose flows are in flows/*.json, and images in media/*).",
   "properties": {
     "entities": {
       "additionalProperties": {
@@ -14,11 +14,40 @@
           "id": {
             "$ref": "#/properties/meta/properties/id"
           },
+          "imageIds": {
+            "items": {
+              "$ref": "#/properties/meta/properties/id"
+            },
+            "type": "array"
+          },
           "name": {
             "$ref": "#/properties/flows/additionalProperties/properties/name"
           },
           "order": {
             "$ref": "#/properties/flows/additionalProperties/properties/order"
+          },
+          "portraitFocus": {
+            "additionalProperties": false,
+            "properties": {
+              "x": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "y": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y"
+            ],
+            "type": "object"
+          },
+          "portraitId": {
+            "$ref": "#/properties/meta/properties/id"
           },
           "relations": {
             "additionalProperties": {
@@ -316,6 +345,60 @@
       "const": "skein.project",
       "type": "string"
     },
+    "media": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "properties": {
+          "data": {
+            "type": "string"
+          },
+          "file": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "height": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "id": {
+            "$ref": "#/properties/meta/properties/id"
+          },
+          "kind": {
+            "enum": [
+              "image"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "width": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "file",
+          "type",
+          "width",
+          "height",
+          "hash"
+        ],
+        "type": "object"
+      },
+      "type": "object"
+    },
     "meta": {
       "additionalProperties": true,
       "properties": {
@@ -385,7 +468,7 @@
       "type": "object"
     },
     "schemaVersion": {
-      "const": 8,
+      "const": 9,
       "type": "number"
     },
     "state": {

@@ -85,6 +85,15 @@ reported with the file's name. A flow file copied by mistake (the same flow twic
 left out, and the repair report says which file to delete. A single `.skein.json` holds
 exactly the same object in one file.
 
+**Images** (format 9) go in `media/<name>.<hash>.<ext>`, where the hash is the start of
+the image's sha-256. The same image added twice is one file, two people adding
+different images never clash, and renaming an image in Skein never renames its file. A
+media file that's already on disk is never rewritten, and Skein never deletes one: a
+file nothing uses any more is left for you to remove. If an image's file is missing (it
+wasn't committed, say), the project still opens and that image shows as missing. In a
+single `.skein.json` the bytes are kept inside the media entry, as base64. In memory
+they always are, so undo, recovery and copy and paste need nothing special.
+
 ## The project file
 
 ```jsonc
@@ -95,7 +104,9 @@ exactly the same object in one file.
       "technicalName": "Keeper",
       "templateId": "<template uuid>",
       "values": { "<property uuid>": 61 },   // only values set on this entity
-      "relations": { "<relationship uuid>": { "<other entity uuid>": -1 } }   // starting values, one-way
+      "relations": { "<relationship uuid>": { "<other entity uuid>": -1 } },  // starting values, one-way
+      "portraitId": "<media uuid>", "portraitFocus": { "x": 0.5, "y": 0.3 },  // v9, optional
+      "imageIds": ["<media uuid>"]                                          // v9, optional, in order
     }
   },
   "flows": {
@@ -111,12 +122,20 @@ exactly the same object in one file.
     }
   },
   "folders": { "<uuid>": { "id", "name", "order", "parentId", "section" } },
+  "media": {   // v9, optional: images used by the project
+    "<uuid>": {
+      "id", "name": "Pip, smiling", "kind": "image", "type": "image/webp", "width": 512, "height": 512,
+      "file": "media/pip-smiling.3f9a2c71.webp",   // where the bytes are, in a project folder
+      "hash": "<sha-256, hex>",
+      "data": "<base64>"                           // the bytes, in a single .skein.json only
+    }
+  },
   "format": "skein.project",
   "meta": { "createdAt", "description", "id", "name" },
   "scenarios": {   // v6, optional: named starting states for testing
     "<uuid>": { "id", "name": "Only 1 coin", "order": 0, "setup": "Player.Coins = 1", "day": 2, "phaseId": "<uuid>", "seed": 42 }
   },
-  "schemaVersion": 7,
+  "schemaVersion": 9,
   "state": {
     "relationships": { "<uuid>": { "fromTemplateId", "toTemplateId", "technicalName": "Trust", "type": "number", "min": -5, "max": 5 } },
     "rules": { "<uuid>": { "trigger": "phase", "phaseId": "<night>", "forEachTemplateId": "<character>", "condition": "", "effects": "self.Energy -= 1" } },
@@ -197,4 +216,5 @@ Add to the repository that holds your `.skein.json` files:
 
 ```gitattributes
 *.skein.json text eol=lf
+*.skein/media/** binary
 ```

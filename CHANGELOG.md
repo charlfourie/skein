@@ -2,6 +2,18 @@
 
 What's new in Skein, newest first. Dates are when the work landed on `main`.
 
+## Unreleased · 0.10.0 · Phase 10: media and voice
+
+In progress on `next`. Project format 9 (see [VERSIONING.md](docs/VERSIONING.md)).
+
+### Added
+- **A media library, in the project format.** Projects can now hold images, ready for
+  portraits and images on entities (the editor for them comes next). In a project folder
+  each image is a file in `media/`, named after its content, so the same image is stored
+  once and two people adding images never clash. A single `.skein.json` keeps them
+  inside the file. Skein never deletes an image file, and a project whose image file is
+  missing still opens. Format 8 projects open unchanged.
+
 ## 2026-11-28 · 0.9.1 · Tester feedback
 
 Project format 8 and export format 5 (see [VERSIONING.md](docs/VERSIONING.md)). Exports

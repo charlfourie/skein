@@ -5,22 +5,24 @@ promise about what keeps working.
 
 | Editor | Project format | Export format | Notes |
 | --- | --- | --- | --- |
+| 0.10.0-dev | 9 | 5 | Phase 10, in progress on `next`: a media library, portraits and images on entities (stored in `media/` in a project folder, inside the file otherwise) |
 | 0.9.1 | 8 | 5 | Tester feedback: choices belong to connections (own text, Only once, Requires), tags for entities, hubs keep asking and fall back, Start at in Play, Play panel and inspector fixes |
 | 0.9.0 | 7 | 4 | Phase 9: search and replace, Problems, copy and paste, recovery, quick line entry, script view, scene paste |
 | 0.8.0 | 7 | 4 | Phase 8: project folders, line IDs, variables inside lines, comments |
 | 0.1.0 | 6 | 3 | Phases 1 to 7 (before the editor version was kept up to date) |
 
-## The editor (`0.9.1`)
+## The editor (`0.10.0-dev`)
 
 The app itself, shown in the status bar. Until 1.0 the minor number is the last
 finished phase of the [roadmap](../README.md#%EF%B8%8F-roadmap), and the patch
-number counts fixes since. Each release is tagged in git (`v0.9.0`) when its phase
+number counts fixes since. While a phase is being built on `next`, the version is the
+coming one with `-dev` on the end (`0.10.0-dev`). Each release is tagged in git (`v0.9.0`) when its phase
 is merged into `main`.
 
-## The project format (`skein.project`, version 8)
+## The project format (`skein.project`, version 9)
 
 What Skein saves: a single `.skein.json` file, or a project folder (`project.json`
-plus `flows/*.json`). Published as JSON Schemas in [`schemas/`](../schemas).
+plus `flows/*.json`, and `media/*` for images). Published as JSON Schemas in [`schemas/`](../schemas).
 
 - **Skein opens every older project**, forever. Each version step has a migration
   in `src/shared/parse.ts`; an old project is upgraded in memory and saved in the

@@ -5,6 +5,8 @@
  *     project.json                      everything except flows (and their tests)
  *     flows/
  *       the-order.3f9a2c.json           one flow, plus the story tests for it
+ *     media/
+ *       pip-smiling.3f9a2c71.webp       an image (format 9), named after its content
  *
  * Two people editing different flows never touch the same file, and a flow's
  * tests travel with it. A flow's file name is its name plus the start of its
@@ -13,10 +15,14 @@
  * single-file project, so saving an unchanged project changes nothing.
  *
  * In memory a folder project is the same Project as a single file: only
- * saving and loading know the difference.
+ * saving and loading know the difference. Media bytes travel inside the media
+ * entries (`data`, base64); here they move out to media/ files and back.
+ * In ProjectFiles a media file is carried as base64 text too, and the storage
+ * code (browser or Node) reads and writes its real bytes.
  */
 import { describeJsonError, findConflictMarker, isPlainObject, parseRaw, type ParseResult } from './parse'
-import type { Flow, Project, StoryTest } from './schema'
+import { MEDIA_DIR, MEDIA_FILE_PATTERN } from './media'
+import type { Flow, MediaItem, Project, StoryTest } from './schema'
 import { serializeCanonical } from './serialize'
 
 export const PROJECT_FILE = 'project.json'
@@ -25,8 +31,12 @@ export const FLOWS_DIR = 'flows'
 export const FOLDER_SUFFIX = '.skein'
 export const FLOW_FORMAT = 'skein.flow'
 
-/** Relative path (always with `/`) → file contents. */
+/** Relative path (always with `/`) → file contents. Files under media/ are base64. */
 export type ProjectFiles = Record<string, string>
+
+export function isMediaPath(path: string): boolean {
+  return path.startsWith(`${MEDIA_DIR}/`)
+}
 
 /** A project path is a folder project when it points at a project.json. */
 export function isFolderProjectPath(path: string): boolean {
@@ -68,8 +78,23 @@ export function splitProject(project: Project): ProjectFiles {
     files[`${FLOWS_DIR}/${name}`] = serializeCanonical({ format: FLOW_FORMAT, ...flow, ...(tests ? { tests } : {}) })
   }
 
-  const { flows: _flows, tests: _tests, ...rest } = project
-  files[PROJECT_FILE] = serializeCanonical({ ...rest, ...(Object.keys(leftover).length ? { tests: leftover } : {}) })
+  // Images: the bytes go to their own files, the entries stay in project.json without them.
+  let media: Record<string, MediaItem> | undefined
+  if (project.media) {
+    media = {}
+    for (const [id, item] of Object.entries(project.media)) {
+      const { data, ...entry } = item
+      media[id] = entry
+      if (data !== undefined && MEDIA_FILE_PATTERN.test(item.file)) files[item.file] = data
+    }
+  }
+
+  const { flows: _flows, tests: _tests, media: _media, ...rest } = project
+  files[PROJECT_FILE] = serializeCanonical({
+    ...rest,
+    ...(media ? { media } : {}),
+    ...(Object.keys(leftover).length ? { tests: leftover } : {})
+  })
   return files
 }
 
@@ -125,16 +150,36 @@ export function parseProjectFiles(files: ProjectFiles): ParseResult {
     if (isPlainObject(flowTests)) Object.assign(tests, flowTests)
   }
 
+  // Images: put each file's bytes back into its entry. A missing file leaves the
+  // entry without data (the Problems panel reports it); nothing fails to load.
+  if (isPlainObject(raw.media)) {
+    const media: Record<string, unknown> = {}
+    for (const [id, item] of Object.entries(raw.media)) {
+      if (isPlainObject(item) && typeof item.file === 'string' && isMediaPath(item.file) && typeof files[item.file] === 'string' && files[item.file] !== '') {
+        media[id] = { ...item, data: files[item.file] }
+      } else media[id] = item
+    }
+    raw.media = media
+  }
+
   raw.flows = flows
   if (Object.keys(tests).length) raw.tests = tests
   else delete raw.tests
   return parseRaw(raw, repairs)
 }
 
-/** Which files to write and which old flow files to delete, given what's on disk now. */
+/**
+ * Which files to write and which old flow files to delete, given what's on disk
+ * now. A media file that's already there is never rewritten (its name comes from
+ * its content, so it holds the same bytes), and media files are never deleted:
+ * ones nothing uses any more are listed in Problems instead. So `existing` only
+ * needs media paths, not their contents.
+ */
 export function planWrite(next: ProjectFiles, existing: ProjectFiles): { write: ProjectFiles; remove: string[] } {
   const write: ProjectFiles = {}
-  for (const [path, text] of Object.entries(next)) if (existing[path] !== text) write[path] = text
+  for (const [path, text] of Object.entries(next)) {
+    if (isMediaPath(path) ? !(path in existing) : existing[path] !== text) write[path] = text
+  }
   const remove = Object.keys(existing).filter((p) => p.startsWith(`${FLOWS_DIR}/`) && p.toLowerCase().endsWith('.json') && !(p in next))
   return { write, remove }
 }

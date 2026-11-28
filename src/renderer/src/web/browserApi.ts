@@ -8,7 +8,8 @@ import type {
   SkeinApi,
   WriteResult
 } from '@shared/bridge'
-import { FLOWS_DIR, FOLDER_SUFFIX, PROJECT_FILE, isFolderProjectPath, planWrite, splitProject, type ProjectFiles } from '@shared/projectFiles'
+import { MEDIA_DIR, base64Size, base64ToBytes, bytesToBase64 } from '@shared/media'
+import { FLOWS_DIR, FOLDER_SUFFIX, PROJECT_FILE, isFolderProjectPath, isMediaPath, planWrite, splitProject, type ProjectFiles } from '@shared/projectFiles'
 import { serializeProject } from '@shared/serialize'
 
 /**
@@ -33,7 +34,7 @@ interface FsFileHandle {
   kind: 'file'
   name: string
   getFile(): Promise<File>
-  createWritable(): Promise<{ write(data: string): Promise<void>; close(): Promise<void> }>
+  createWritable(): Promise<{ write(data: string | Uint8Array): Promise<void>; close(): Promise<void> }>
   queryPermission?(opts: { mode: PermissionMode }): Promise<PermissionState>
   requestPermission?(opts: { mode: PermissionMode }): Promise<PermissionState>
   isSameEntry?(other: FsFileHandle): Promise<boolean>
@@ -171,24 +172,39 @@ function folderKey(dir: FsDirHandle): string {
   return newKey(`${dir.name}/${PROJECT_FILE}`)
 }
 
-async function readFolder(dir: FsDirHandle): Promise<{ files: ProjectFiles; stamp: string }> {
+async function subfolder(dir: FsDirHandle, name: string): Promise<FsDirHandle | null> {
+  try {
+    return await dir.getDirectoryHandle(name)
+  } catch {
+    return null
+  }
+}
+
+async function filesIn(dir: FsDirHandle | null, keep: (name: string) => boolean): Promise<FsFileHandle[]> {
+  if (!dir) return []
+  const entries: FsFileHandle[] = []
+  for await (const entry of dir.values()) if (entry.kind === 'file' && !entry.name.startsWith('.') && keep(entry.name)) entries.push(entry)
+  return entries.sort((a, b) => (a.name < b.name ? -1 : 1))
+}
+
+/**
+ * Read a project folder. Media files come back as base64; with `media: 'names'`
+ * only their names are listed (contents empty), which is all a save or the
+ * watcher needs. Their names come from their contents, so a name is enough to
+ * notice a new or changed image.
+ */
+async function readFolder(dir: FsDirHandle, options: { media?: 'contents' | 'names' } = {}): Promise<{ files: ProjectFiles; stamp: string }> {
   const main = await (await dir.getFileHandle(PROJECT_FILE)).getFile()
   const files: ProjectFiles = { [PROJECT_FILE]: await main.text() }
   const stamp: string[] = [`${main.lastModified}`]
-  let flows: FsDirHandle | null = null
-  try {
-    flows = await dir.getDirectoryHandle(FLOWS_DIR)
-  } catch {
-    flows = null
+  for (const entry of await filesIn(await subfolder(dir, FLOWS_DIR), (n) => n.toLowerCase().endsWith('.json'))) {
+    const file = await entry.getFile()
+    files[`${FLOWS_DIR}/${entry.name}`] = await file.text()
+    stamp.push(`${entry.name}:${file.lastModified}`)
   }
-  if (flows) {
-    const entries: FsFileHandle[] = []
-    for await (const entry of flows.values()) if (entry.kind === 'file' && !entry.name.startsWith('.') && entry.name.toLowerCase().endsWith('.json')) entries.push(entry)
-    for (const entry of entries.sort((a, b) => (a.name < b.name ? -1 : 1))) {
-      const file = await entry.getFile()
-      files[`${FLOWS_DIR}/${entry.name}`] = await file.text()
-      stamp.push(`${entry.name}:${file.lastModified}`)
-    }
+  for (const entry of await filesIn(await subfolder(dir, MEDIA_DIR), (n) => !n.endsWith('.crswap'))) {
+    files[`${MEDIA_DIR}/${entry.name}`] = options.media === 'names' ? '' : bytesToBase64(new Uint8Array(await (await entry.getFile()).arrayBuffer()))
+    stamp.push(`${MEDIA_DIR}/${entry.name}`)
   }
   return { files, stamp: stamp.join('|') }
 }
@@ -198,24 +214,27 @@ async function writeFolder(key: string, dir: FsDirHandle, files: ProjectFiles): 
     if (!(await ensurePermission(dir, 'readwrite'))) return { ok: false, error: 'Permission to save into this folder was not granted.' }
     let existing: ProjectFiles = {}
     try {
-      existing = (await readFolder(dir)).files
+      existing = (await readFolder(dir, { media: 'names' })).files
     } catch {
       existing = {}
     }
     const { write, remove } = planWrite(files, existing)
     const flows = await dir.getDirectoryHandle(FLOWS_DIR, { create: true })
-    // project.json last, so a save that stops part-way never points at flows it doesn't have.
+    const media = Object.keys(write).some(isMediaPath) ? await dir.getDirectoryHandle(MEDIA_DIR, { create: true }) : null
+    // project.json last, so a save that stops part-way never points at flows or images it doesn't have.
     const order = Object.keys(write).sort((a, b) => (a === PROJECT_FILE ? 1 : b === PROJECT_FILE ? -1 : a < b ? -1 : 1))
     for (const path of order) {
-      const target = path === PROJECT_FILE ? dir : flows
-      const handle = await target.getFileHandle(path === PROJECT_FILE ? PROJECT_FILE : path.slice(FLOWS_DIR.length + 1), { create: true })
+      const inMedia = isMediaPath(path)
+      const target = path === PROJECT_FILE ? dir : inMedia ? media! : flows
+      const handle = await target.getFileHandle(path === PROJECT_FILE ? PROJECT_FILE : path.slice(path.indexOf('/') + 1), { create: true })
       const writable = await handle.createWritable()
-      await writable.write(write[path])
+      await writable.write(inMedia ? base64ToBytes(write[path]) : write[path])
       await writable.close()
     }
     for (const path of remove) await flows.removeEntry(path.slice(FLOWS_DIR.length + 1)).catch(() => undefined)
-    folderStamps.set(key, (await readFolder(dir)).stamp)
-    return { ok: true, path: key, bytes: Object.values(files).reduce((n, t) => n + byteLength(t), 0) }
+    folderStamps.set(key, (await readFolder(dir, { media: 'names' })).stamp)
+    const bytes = Object.entries(files).reduce((n, [path, t]) => n + (isMediaPath(path) ? base64Size(t) : byteLength(t)), 0)
+    return { ok: true, path: key, bytes }
   } catch (err) {
     return { ok: false, error: describe(err) }
   }
@@ -286,7 +305,7 @@ setInterval(() => {
   const dir = folders.get(key)
   if (dir) {
     const known = folderStamps.get(key)
-    readFolder(dir).then(
+    readFolder(dir, { media: 'names' }).then(
       ({ stamp }) => {
         if (known !== undefined && stamp !== known) {
           folderStamps.set(key, stamp)
@@ -443,7 +462,7 @@ export const browserApi: SkeinApi = {
         if (parent.name.toLowerCase().endsWith(FOLDER_SUFFIX)) dir = parent // picked an existing project folder
         else dir = await parent.getDirectoryHandle(`${base}${FOLDER_SUFFIX}`, { create: true })
         for await (const entry of dir.values()) {
-          if (entry.name.startsWith('.') || entry.name === PROJECT_FILE || entry.name === FLOWS_DIR) continue
+          if (entry.name.startsWith('.') || entry.name === PROJECT_FILE || entry.name === FLOWS_DIR || entry.name === MEDIA_DIR) continue
           throw new Error(`${dir.name} already holds other files. Choose a new name, or an existing Skein project folder.`)
         }
         const key = folderKey(dir)
