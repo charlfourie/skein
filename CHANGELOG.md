@@ -13,9 +13,12 @@ In progress on `next`. Project format 9 (see [VERSIONING.md](docs/VERSIONING.md)
   choose what stays in view when it's cropped; the image itself is never cropped. Give
   strip images captions, drag them into order, or swap one into the portrait. In a single
   `.skein.json` new images are scaled down to 1024 px and saved as WebP to keep the file
-  small. Duplicating an entity keeps its pictures. Showing portraits on nodes, in Play and
-  in the explorer comes next; templates already have the **Portraits on nodes** switch for
-  it (on by default for character icons).
+  small. Duplicating an entity keeps its pictures.
+- **Portraits wherever characters appear.** A speaker's portrait shows in the header of
+  their dialogue nodes, beside the current line in Play (and small in the transcript),
+  and by their name in the script view. Entities show it in the explorer in place of the
+  template icon. Each template has a **Portraits on nodes** switch (on by default for the
+  person icons), and the canvas toolbar has a toggle to hide portraits in dense flows.
 - **A media library, in the project format.** Projects can now hold images for
   portraits and images on entities. In a project folder
   each image is a file in `media/`, named after its content, so the same image is stored

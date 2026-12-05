@@ -5,7 +5,7 @@ import { applyStart, labelForKey, pathFromKey, tagsOf, type StartState, type Sta
 
 /** One line of the Play panel's transcript. */
 export type PlayEntry =
-  | { kind: 'line'; nodeId: string; speaker: string | null; text: string }
+  | { kind: 'line'; nodeId: string; speaker: string | null; text: string; /** The speaker's entity id in the project, for their portrait. */ speakerId?: string | null }
   | { kind: 'pick'; nodeId: string; text: string }
   | { kind: 'time'; text: string }
   | { kind: 'rule'; text: string }
@@ -159,6 +159,12 @@ export class PlaySession {
   speakerName(speaker: string | null): string | null {
     if (!speaker) return null
     return this.file.entities[speaker]?.name ?? speaker
+  }
+
+  /** The project entity id of a speaker (export speakers are technical names). */
+  speakerEntityId(speaker: string | null): string | null {
+    if (!speaker) return null
+    return this.file.entities[speaker]?.id ?? null
   }
 
   /** Every option the current beat could offer, in order, with the unavailable ones and why. */
@@ -361,7 +367,7 @@ export class PlaySession {
       this.entries.push({ kind: 'change', key, label: labelForKey(key, this.tags), from, to })
     }
     if (beat !== this.beat) {
-      if (beat.kind === 'line') this.entries.push({ kind: 'line', nodeId: beat.node.id, speaker: this.speakerName(beat.speaker), text: beat.text })
+      if (beat.kind === 'line') this.entries.push({ kind: 'line', nodeId: beat.node.id, speaker: this.speakerName(beat.speaker), speakerId: this.speakerEntityId(beat.speaker), text: beat.text })
       if (beat.kind === 'end') this.entries.push({ kind: 'end', nodeId: beat.node?.id ?? null, marked: beat.node?.end === true })
     }
     return beat

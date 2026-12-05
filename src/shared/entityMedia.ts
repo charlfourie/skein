@@ -111,3 +111,25 @@ function setImageIds(entity: Entity, ids: string[]): void {
 
 const clamp01 = (n: number): number => (Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 0.5)
 const round = (n: number): number => Math.round(n * 1000) / 1000
+
+export interface Portrait {
+  item: MediaItem
+  /** Where it's centred when cropped (the middle when the entity hasn't chosen). */
+  focus: { x: number; y: number }
+}
+
+/** An entity's portrait, wherever the entity itself is shown (its sheet, the explorer). */
+export function entityPortrait(project: Pick<Project, 'media' | 'entities'>, entityId: string | null | undefined): Portrait | null {
+  const entity = entityId ? project.entities[entityId] : undefined
+  const item = entity?.portraitId ? project.media?.[entity.portraitId] : undefined
+  if (!entity || !item) return null
+  return { item, focus: entity.portraitFocus ?? { x: 0.5, y: 0.5 } }
+}
+
+/** A speaker's portrait on lines (nodes, Play, the script), unless their template has portraits switched off. */
+export function speakerPortrait(project: Pick<Project, 'media' | 'entities' | 'templates'>, entityId: string | null | undefined): Portrait | null {
+  const entity = entityId ? project.entities[entityId] : undefined
+  const template = entity ? project.templates[entity.templateId] : undefined
+  if (!template || !templateShowsPortraits(template)) return null
+  return entityPortrait(project, entityId)
+}

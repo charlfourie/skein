@@ -36,6 +36,8 @@ import { useIssues } from '../../hooks/useIssues'
 import { confirmAndDelete } from '../../lib/confirmDelete'
 import { cx } from '../../lib/cx'
 import { templateIcon } from '../../lib/meta'
+import { entityPortrait } from '@shared/entityMedia'
+import { Avatar } from '../ui/Avatar'
 import { buildSectionTree, type TreeNode } from '../../lib/tree'
 import { addTag, createFlow, createFolder, createTemplate, duplicateEntity, renameItem } from '../../store/ops'
 import { useUi } from '../../store/ui'
@@ -286,6 +288,7 @@ function Row({ node, depth, section }: { node: TreeNode; depth: number; section:
         : undefined
   const Icon = isFolder ? (open ? FolderOpen : Folder) : template ? templateIcon(template.icon) : NODE_ICON[node.kind]
   const iconColor = template?.color ?? (isActive ? 'rgb(var(--c-accent))' : undefined)
+  const portrait = node.kind === 'entity' ? entityPortrait(project, node.id) : null
 
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -316,12 +319,16 @@ function Row({ node, depth, section }: { node: TreeNode; depth: number; section:
           />
         )}
         {isFolder ? <Chevron open={open} /> : <span className="w-3.5 shrink-0" />}
-        <Icon
-          size={14}
-          strokeWidth={1.8}
-          className={cx('shrink-0', !iconColor && 'text-faint', template && !isSelected && 'opacity-90')}
-          style={iconColor ? { color: iconColor } : undefined}
-        />
+        {portrait ? (
+          <Avatar portrait={portrait} size={16} />
+        ) : (
+          <Icon
+            size={14}
+            strokeWidth={1.8}
+            className={cx('shrink-0', !iconColor && 'text-faint', template && !isSelected && 'opacity-90')}
+            style={iconColor ? { color: iconColor } : undefined}
+          />
+        )}
         {isRenaming && kind ? (
           <InlineRename
             initial={node.name}

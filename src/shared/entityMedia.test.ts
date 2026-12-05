@@ -9,6 +9,8 @@ import {
   renameMedia,
   reorderImages,
   setPortraitFocus,
+  entityPortrait,
+  speakerPortrait,
   templateShowsPortraits
 } from './entityMedia'
 import { base64ToBytes, createImageItem } from './media'
@@ -127,5 +129,23 @@ describe('templateShowsPortraits', () => {
     expect(templateShowsPortraits({ icon: 'gem' })).toBe(false)
     expect(templateShowsPortraits({ icon: 'user', portraits: false })).toBe(false)
     expect(templateShowsPortraits({ icon: 'map-pin', portraits: true })).toBe(true)
+  })
+})
+
+describe('portraits for display', () => {
+  it('entityPortrait always; speakerPortrait only when the template shows portraits', async () => {
+    const { project, pip } = coffee()
+    const a = await image('a', 1)
+    let p = produce(project, (d) => {
+      attachImages(d, pip, [a], 'portrait')
+      setPortraitFocus(d, pip, { x: 0.1, y: 0.9 })
+    })
+    expect(entityPortrait(p, pip)).toEqual({ item: p.media!.a, focus: { x: 0.1, y: 0.9 } })
+    expect(speakerPortrait(p, pip)?.item.id).toBe('a') // Character uses the user icon
+    p = produce(p, (d) => void (d.templates[d.entities[pip].templateId].portraits = false))
+    expect(speakerPortrait(p, pip)).toBeNull()
+    expect(entityPortrait(p, pip)).not.toBeNull()
+    expect(entityPortrait(p, 'nobody')).toBeNull()
+    expect(speakerPortrait(p, null)).toBeNull()
   })
 })

@@ -5,6 +5,8 @@ import { parseScreenplay } from '@shared/screenplay'
 import { directionText, endingNumbers, gotoText, lineParts, scriptHtml, scriptOf, whenText, type BranchInfo, type ScriptItem } from '@shared/script'
 import type { Flow, Project } from '@shared/schema'
 import { speakerOrder } from '@shared/quickEntry'
+import { speakerPortrait } from '@shared/entityMedia'
+import { Avatar } from '../ui/Avatar'
 import { cx } from '../../lib/cx'
 import { quickEntryKey } from '../../lib/quickKeys'
 import { toast } from '../../lib/toast'
@@ -200,10 +202,12 @@ function LineBody({ project, flow, nodeId, chosenAs, ending }: { project: Projec
   }, [mine])
   const { text, menuText } = lineParts(project, node)
   const speakerId = typeof node.data.speakerId === 'string' ? node.data.speakerId : ''
+  const portrait = speakerPortrait(project, speakerId)
   const rows = Math.max(1, text.split('\n').reduce((n, l) => n + Math.max(1, Math.ceil(l.length / 72)), 0))
   return (
     <div>
       <div className="flex items-center gap-2">
+        {portrait && <Avatar portrait={portrait} size={18} />}
         <select
           value={project.entities[speakerId] ? speakerId : ''}
           onChange={(e) => updateNodeData(flow.id, nodeId, { speakerId: e.target.value || null })}

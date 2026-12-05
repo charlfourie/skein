@@ -29,8 +29,9 @@ import {
   ArrowDownToLine,
   ArrowUpToLine,
   type LucideIcon,
-  Activity, AlertTriangle, ClipboardPaste, Copy, CopyPlus, Frame as FrameIcon, Grid3x3, Maximize, MessageSquare, Network, Play, Repeat, Scissors, Trash2 } from 'lucide-react'
+  Activity, AlertTriangle, CircleUserRound, ClipboardPaste, Copy, CopyPlus, Frame as FrameIcon, Grid3x3, Maximize, MessageSquare, Network, Play, Repeat, Scissors, Trash2 } from 'lucide-react'
 import { openThreadCounts } from '@shared/comments'
+import { speakerPortrait } from '@shared/entityMedia'
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
 import { analyzeFlow, type FlowAnalysis } from '@shared/flowAnalysis'
 import { framesOf, nodesInFrame } from '@shared/frames'
@@ -111,7 +112,9 @@ function deriveNodes(project: Project, flow: Flow, analysis: FlowAnalysis, issue
         position: node.position,
         data: {
           node,
-          speaker: speaker ? { name: speaker.name, color: template?.color ?? COLORS.accent, icon: template?.icon ?? 'user' } : null,
+          speaker: speaker
+            ? { name: speaker.name, color: template?.color ?? COLORS.accent, icon: template?.icon ?? 'user', portrait: speakerPortrait(project, speaker.id) }
+            : null,
           jumpTarget: target ? describeNode(project, target) : null,
           otherFlow: otherFlow ? { id: otherFlow.id, name: otherFlow.name } : null,
           takes: nodeTakes(project, node),
@@ -199,7 +202,7 @@ export function FlowEditor({ flow }: { flow: Flow }) {
   const project = useProjectStore((s) => s.project) as Project
   const select = useProjectStore((s) => s.select)
   const focusRequest = useProjectStore((s) => s.focusRequest)
-  const { animateEdges, snapToGrid, set: setPrefs } = usePrefs()
+  const { animateEdges, snapToGrid, portraitsOnNodes, set: setPrefs } = usePrefs()
   const issues = useIssues()
   const analysis = analyzeFlow(flow)
   const rf = useReactFlow<CanvasNode, NarrativeRFEdge>()
@@ -791,6 +794,12 @@ export function FlowEditor({ flow }: { flow: Flow }) {
                 />
                 <div className="mx-0.5 h-5 w-px bg-line" />
                 <ToolButton icon={<Grid3x3 size={15} />} label="Snap to grid" active={snapToGrid} onClick={() => setPrefs({ snapToGrid: !snapToGrid })} />
+                <ToolButton
+                  icon={<CircleUserRound size={15} />}
+                  label="Portraits on nodes"
+                  active={portraitsOnNodes}
+                  onClick={() => setPrefs({ portraitsOnNodes: !portraitsOnNodes })}
+                />
                 <ToolButton
                   icon={<Activity size={15} />}
                   label="Animate flow direction"

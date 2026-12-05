@@ -13,10 +13,13 @@ import { openThreadCounts } from '@shared/comments'
 import { ExprText } from '../defs/ExprText'
 import { formatDuration, nodeTakes } from '@shared/time'
 import { useProjectStore } from '../../store/projectStore'
+import { usePrefs } from '../../store/prefs'
+import type { Portrait } from '@shared/entityMedia'
+import { Avatar } from '../ui/Avatar'
 
 export interface NarrativeNodeData extends Record<string, unknown> {
   node: FlowNode
-  speaker: { name: string; color: string; icon: string } | null
+  speaker: { name: string; color: string; icon: string; portrait: Portrait | null } | null
   jumpTarget: string | null
   /** Jump hand-off or Play flow: the other flow. */
   otherFlow: { id: string; name: string } | null
@@ -72,6 +75,7 @@ export const NarrativeNode = memo(function NarrativeNode({ id, data, selected }:
   const meta = data.speaker ? { ...baseMeta, color: data.speaker.color } : baseMeta
   const Icon = data.speaker ? templateIcon(data.speaker.icon) : meta.icon
   const outputs = outputHandles(node.type)
+  const showPortrait = usePrefs((s) => s.portraitsOnNodes) && Boolean(data.speaker?.portrait)
 
   let inputState: HandleState = 'idle'
   const outputState: Record<string, HandleState> = {}
@@ -119,7 +123,11 @@ export const NarrativeNode = memo(function NarrativeNode({ id, data, selected }:
         className="flex items-center gap-2 rounded-t-xl border-b px-3 py-1.5"
         style={{ borderColor: `${meta.color}33`, background: `linear-gradient(90deg, ${meta.color}1f, transparent)` }}
       >
-        <Icon size={13} style={{ color: meta.color }} className="shrink-0" />
+        {showPortrait ? (
+          <Avatar portrait={data.speaker!.portrait} size={20} className="-my-0.5" />
+        ) : (
+          <Icon size={13} style={{ color: meta.color }} className="shrink-0" />
+        )}
         <span className="min-w-0 flex-1 truncate text-2xs font-semibold uppercase tracking-wider" style={{ color: meta.color }}>
           {header(node, data, meta.label)}
         </span>

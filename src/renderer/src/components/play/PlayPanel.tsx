@@ -24,6 +24,8 @@ import { toast } from '../../lib/toast'
 import { runTestsNow, useTests } from '../../store/tests'
 import { TextArea, TextInput } from '../ui/fields'
 import { currentStart } from './startState'
+import { speakerPortrait } from '@shared/entityMedia'
+import { Avatar } from '../ui/Avatar'
 
 /** One export per project version, shared by every panel, so a play-through only reads as stale after a real edit. */
 const exports = new WeakMap<Project, ReturnType<typeof buildExport>>()
@@ -259,6 +261,7 @@ function PlayTab({
   const focusNode = useProjectStore((s) => s.focusNode)
   const [nextFlow, setNextFlow] = useState<string | null>(null)
   const beat = session.beat
+  const speaking = beat.kind === 'line' ? speakerPortrait(project, session.speakerEntityId(beat.speaker)) : null
   const options = session.options()
   const stale = session.file !== build
   const w = session.world
@@ -373,11 +376,14 @@ function PlayTab({
 
       {/* The current beat */}
       {beat.kind === 'line' && (
-        <div className="rounded-lg border border-line bg-bg/60 p-3">
-          <p className={cx('text-2xs font-semibold uppercase tracking-wider', beat.speaker ? 'text-accent' : 'text-faint')}>
-            {session.speakerName(beat.speaker) ?? 'Narration'}
-          </p>
-          <p className={cx('mt-1 whitespace-pre-wrap text-sm leading-relaxed', beat.speaker ? 'text-fg' : 'italic text-muted')}>{beat.text}</p>
+        <div className="flex gap-3 rounded-lg border border-line bg-bg/60 p-3">
+          {speaking && <Avatar portrait={speaking} size={56} className="mt-0.5" />}
+          <div className="min-w-0 flex-1">
+            <p className={cx('text-2xs font-semibold uppercase tracking-wider', beat.speaker ? 'text-accent' : 'text-faint')}>
+              {session.speakerName(beat.speaker) ?? 'Narration'}
+            </p>
+            <p className={cx('mt-1 whitespace-pre-wrap text-sm leading-relaxed', beat.speaker ? 'text-fg' : 'italic text-muted')}>{beat.text}</p>
+          </div>
         </div>
       )}
       {beat.kind === 'choice' && (
@@ -494,7 +500,7 @@ function PlayTab({
         <h3 className="mb-1 text-2xs font-semibold uppercase tracking-wider text-faint">Transcript</h3>
         <div className="flex max-h-72 flex-col gap-0.5 overflow-y-auto rounded-md border border-line/60 bg-bg/30 p-1">
           {session.entries.map((e, i) => (
-            <TranscriptLine key={i} entry={e} onFocus={(id) => focusNode(session.flowId, id)} />
+            <TranscriptLine key={i} project={project} entry={e} onFocus={(id) => focusNode(session.flowId, id)} />
           ))}
           <div ref={transcriptEnd} />
         </div>
@@ -540,15 +546,20 @@ function Hud({ project, session }: { project: Project; session: PlaySession }) {
   )
 }
 
-function TranscriptLine({ entry: e, onFocus }: { entry: PlayEntry; onFocus(id: string): void }) {
+function TranscriptLine({ project, entry: e, onFocus }: { project: Project; entry: PlayEntry; onFocus(id: string): void }) {
   switch (e.kind) {
-    case 'line':
+    case 'line': {
+      const portrait = speakerPortrait(project, e.speakerId)
       return (
-        <button type="button" onClick={() => onFocus(e.nodeId)} className="rounded px-1 py-0.5 text-left text-xs hover:bg-raised">
-          {e.speaker ? <span className="font-medium text-accent">{e.speaker}: </span> : null}
-          <span className={e.speaker ? 'text-fg' : 'italic text-muted'}>{e.text}</span>
+        <button type="button" onClick={() => onFocus(e.nodeId)} className="flex gap-1.5 rounded px-1 py-0.5 text-left text-xs hover:bg-raised">
+          {portrait && <Avatar portrait={portrait} size={16} className="mt-px" />}
+          <span className="min-w-0">
+            {e.speaker ? <span className="font-medium text-accent">{e.speaker}: </span> : null}
+            <span className={e.speaker ? 'text-fg' : 'italic text-muted'}>{e.text}</span>
+          </span>
         </button>
       )
+    }
     case 'pick':
       return (
         <button type="button" onClick={() => onFocus(e.nodeId)} className="rounded px-1 py-0.5 text-left text-xs text-ok hover:bg-raised">

@@ -4,7 +4,9 @@ import { create } from 'zustand'
 interface CanvasPrefs {
   animateEdges: boolean
   snapToGrid: boolean
-  set(patch: Partial<Pick<CanvasPrefs, 'animateEdges' | 'snapToGrid'>>): void
+  /** Speakers' portraits in dialogue node headers (off for dense flows). */
+  portraitsOnNodes: boolean
+  set(patch: Partial<Pick<CanvasPrefs, 'animateEdges' | 'snapToGrid' | 'portraitsOnNodes'>>): void
 }
 
 const KEY = 'skein.canvasPrefs.v1'
@@ -22,12 +24,13 @@ const reducedMotion = typeof window !== 'undefined' && window.matchMedia?.('(pre
 export const usePrefs = create<CanvasPrefs>((set, get) => ({
   animateEdges: !reducedMotion,
   snapToGrid: true,
+  portraitsOnNodes: true,
   ...(typeof localStorage !== 'undefined' ? load() : {}),
   set: (patch) => {
     set(patch)
     try {
-      const { animateEdges, snapToGrid } = get()
-      localStorage.setItem(KEY, JSON.stringify({ animateEdges, snapToGrid }))
+      const { animateEdges, snapToGrid, portraitsOnNodes } = get()
+      localStorage.setItem(KEY, JSON.stringify({ animateEdges, snapToGrid, portraitsOnNodes }))
     } catch {
       // Storage unavailable: preferences just won't persist.
     }
