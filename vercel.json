@@ -4,6 +4,7 @@
   "installCommand": "npm ci",
   "buildCommand": "npx vite build --config vite.web.config.ts",
   "outputDirectory": "dist",
+  "redirects": [{ "source": "/app", "destination": "/app/", "permanent": true }],
   "headers": [
     {
       "source": "/(.*)",

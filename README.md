@@ -53,12 +53,12 @@ It's built for:
 | 🎙️ **Ready for voice and translation** | Every line has a stable line ID, and lines can show live values: `You've got {Player.Coins} left.` |
 | 💬 **Made for teams** | Comment threads on any node, and one file per flow, so people working on different scenes never collide in git. |
 | 🔒 **Yours, on your disk** | No accounts, no server. Files are written atomically, repaired after messy merges, and watched for `git pull` changes. |
-| 🌐 **Runs in your browser** | Nothing to install. [Open it](https://skein.charl.space) and work on files on your own disk. Chrome, Edge and Arc open and save project folders; Firefox and Safari use single files. |
+| 🌐 **Runs in your browser** | Nothing to install. [Open it](https://skein.charl.space/app/) and work on files on your own disk. Chrome, Edge and Arc open and save project folders; Firefox and Safari use single files. |
 
 ## 🚀 Quick start
 
-Open **[skein.charl.space](https://skein.charl.space)** and pick a demo under
-**Try a demo**, or **New project** to start your own. Nothing to install, and no account.
+Open **[skein.charl.space](https://skein.charl.space)** and press **Play a demo**, or
+**Open the editor** and pick **New project** to start your own. Nothing to install, and no account.
 
 Skein reads and writes files on your own computer: nothing you write is uploaded. Chrome,
 Edge, Brave and Arc open and save project folders in place; Firefox and Safari open a
@@ -74,7 +74,7 @@ Requires [Node.js](https://nodejs.org) 20 or newer.
 git clone https://github.com/charlfourie/skein.git
 cd skein
 npm install
-npm run dev        # http://localhost:5173, with hot reload
+npm run dev        # http://localhost:5173 (the front page; the editor is at /app/), with hot reload
 npm run build      # a static site in dist/, for any web server
 ```
 

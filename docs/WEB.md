@@ -1,6 +1,7 @@
 # Skein in the browser
 
-Skein is a web app. The hosted copy is at [skein.charl.space](https://skein.charl.space),
+Skein is a web app. The hosted copy is at [skein.charl.space](https://skein.charl.space)
+(the front page; the editor itself is at [/app/](https://skein.charl.space/app/)),
 and you can run your own (below). Either way, your projects are files on your own
 computer: Skein reads and writes them through the browser, and nothing you write is
 uploaded anywhere.
@@ -50,10 +51,15 @@ on any web server:
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173, with hot reload
+npm run dev        # http://localhost:5173 (front page) and /app/ (the editor), with hot reload
 npm run build      # the static site, in dist/
 npm run preview    # serve the build locally
 ```
+
+The site has two pages. The **front page** at `/` (`web/index.html`, with its CSS and
+fonts in `web/landing/`) says what Skein is, in plain HTML and CSS with none of the
+editor's code. The **editor** is at `/app/` (`web/app/index.html`). `/app/?demo=coffee-order`
+or `?demo=museum-heist` opens a demo straight away; the front page links to both.
 
 `src/renderer/src/web/browserApi.ts` is the bridge between the editor and the browser
 (files, Recent, shortcuts); `src/renderer/src/web/main.tsx` installs it and starts the editor.

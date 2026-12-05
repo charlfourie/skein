@@ -7,6 +7,10 @@ What's new in Skein, newest first. Dates are when the work landed on `main`.
 In progress on `next`. Project format 9 (see [VERSIONING.md](docs/VERSIONING.md)).
 
 ### Added
+- **A front page.** skein.charl.space now opens on a short page saying what Skein is,
+  with screenshots, a code sample and the two demos. The editor moves to `/app/`
+  (`/app/?demo=coffee-order` opens a demo straight away). Projects, Recent and recovery
+  copies are unaffected: they belong to the site, not the page.
 - **Story time on or off.** A **Story time** switch in the project's settings. Off,
   nothing takes time, rules don't run, `Time` can't be used in expressions (Problems says
   so if a line still does), no rules are exported, and the editor hides everything about

@@ -1,14 +1,179 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Skein: local-first, node-based narrative design. Your projects stay on your computer." />
-    <title>Skein</title>
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Skein is a free narrative design editor for games. Write branching dialogue on a canvas, play it through, test every path, and export clean data for Unity, Godot and .NET. Your projects stay on your computer." />
+    <title>Skein: branching dialogue for games, on your own disk</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/landing/landing.ts"></script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/@skein/web-entry"></script>
+    <header class="top">
+      <a class="brand" href="/" aria-label="Skein home">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 6c6 0 6 12 14 12M5 18c6 0 6-12 14-12" stroke="var(--violet)" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="5" cy="6" r="2.4" fill="var(--violet)" />
+          <circle cx="19" cy="18" r="2.4" fill="var(--lilac)" />
+          <circle cx="19" cy="6" r="2.4" fill="var(--ink)" />
+          <circle cx="5" cy="18" r="2.4" fill="var(--graphite)" />
+        </svg>
+        Skein
+      </a>
+      <nav aria-label="Main">
+        <a href="https://github.com/charlfourie/skein">Source on GitHub</a>
+        <a class="button small" href="/app/">Open the editor</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Branching dialogue, written like a script and wired like a flowchart.</h1>
+          <p class="lede">
+            Skein is a free narrative design editor for games. Lay out conversations as connected lines, play them through, test every path,
+            and hand your engine clean data. It runs in your browser, and your project is a folder on your own computer.
+          </p>
+          <div class="actions">
+            <a class="button" href="/app/">Open the editor</a>
+            <a class="button quiet" href="/app/?demo=coffee-order">Play a demo</a>
+          </div>
+          <p class="fine">No account, no sign-up, nothing uploaded.</p>
+        </div>
+
+        <figure class="hero-graph" aria-label="A short branching conversation from the Coffee Order demo: Pip asks what you'd like, three choices branch off, and a coin check splits the flat white into two outcomes.">
+          <svg viewBox="0 0 560 470" role="img" aria-hidden="true">
+            <g class="threads">
+              <path class="thread choice" style="--d: 0.15s" d="M280 78 C280 120 96 110 96 160" />
+              <path class="thread choice" style="--d: 0.3s" d="M280 78 C280 120 280 120 280 160" />
+              <path class="thread choice" style="--d: 0.45s" d="M280 78 C280 120 464 110 464 160" />
+              <path class="thread" style="--d: 0.75s" d="M96 214 C96 250 100 250 100 270" />
+              <path class="thread yes" style="--d: 1.05s" d="M72 318 C72 360 120 350 130 390" />
+              <path class="thread no" style="--d: 1.2s" d="M128 318 C128 340 360 330 400 390" />
+            </g>
+            <g class="node" transform="translate(150 22)">
+              <rect width="260" height="56" rx="10" />
+              <text class="who" x="16" y="22">PIP THE BARISTA</text>
+              <text class="say" x="16" y="43">Morning! What can I get you?</text>
+            </g>
+            <g class="node you" transform="translate(8 160)">
+              <rect width="176" height="54" rx="10" />
+              <text class="who" x="14" y="21">YOU</text>
+              <text class="picked" x="44" y="21">“A flat white (4 coins)”</text>
+              <text class="say" x="14" y="41">A flat white, please.</text>
+            </g>
+            <g class="node you" transform="translate(192 160)">
+              <rect width="176" height="54" rx="10" />
+              <text class="who" x="14" y="21">YOU</text>
+              <text class="picked" x="44" y="21">“That’s everything”</text>
+              <text class="say" x="14" y="41">That's everything, thanks.</text>
+            </g>
+            <g class="node you" transform="translate(376 160)">
+              <rect width="176" height="54" rx="10" />
+              <text class="who" x="14" y="21">YOU</text>
+              <text class="picked" x="44" y="21">“Just water (free)”</text>
+              <text class="say" x="14" y="41">Just water, thanks.</text>
+            </g>
+            <g class="node check" transform="translate(30 270)">
+              <rect width="140" height="48" rx="10" />
+              <text class="code" x="14" y="29">Player.Coins ≥ 4</text>
+            </g>
+            <text class="branch yes" x="54" y="354">true</text>
+            <text class="branch no" x="232" y="328">false</text>
+            <g class="node" transform="translate(8 390)">
+              <rect width="252" height="56" rx="10" />
+              <text class="who" x="14" y="22">PIP THE BARISTA</text>
+              <text class="say" x="14" y="43">One flat white, with a fern on top.</text>
+            </g>
+            <g class="node" transform="translate(272 390)">
+              <rect width="280" height="56" rx="10" />
+              <text class="who" x="14" y="22">PIP THE BARISTA</text>
+              <text class="say" x="14" y="43">A flat white's 4 coins, and you've…</text>
+            </g>
+          </svg>
+          <figcaption>From the Coffee Order demo. Every line keeps a stable ID, like <code>ORDER_8ae4d8</code>, for voice and translation.</figcaption>
+        </figure>
+      </section>
+
+      <section class="feature">
+        <div class="feature-copy">
+          <h2>Write it the way it reads.</h2>
+          <p>
+            Work on the canvas, where every line, choice and condition is a node you can wire up, or switch to the script view and write it as a
+            screenplay: press Enter for the next line and speakers alternate by themselves. Paste a scene written anywhere and it becomes connected
+            lines.
+          </p>
+          <p>Characters, items and places are entities with their own fields and portraits, and every count you need is there: lines, words, and how long it takes to read aloud.</p>
+        </div>
+        <img class="shot" src="/landing/script.webp" width="1600" height="978" loading="lazy" alt="Skein's script view: the Coffee Order written as a screenplay, with Pip's and your lines, the menu's numbered choices, a coin check and what happens either way." />
+      </section>
+
+      <section class="feature flip">
+        <div class="feature-copy">
+          <h2>Play it before your players do.</h2>
+          <p>
+            Play runs a flow exactly as the game will, with live state, locked choices that say why, and a transcript. Explore tries every
+            combination of choices and reports each ending, every node it never reached, and loops with no way out.
+          </p>
+          <p>Save a play-through as a story test and it re-checks after every edit, in the editor and in your build pipeline.</p>
+        </div>
+        <img class="shot" src="/landing/play.webp" width="1600" height="978" loading="lazy" alt="The Coffee Order playing in Skein: the canvas highlights the current line, and the Play panel shows the coins left, your portrait and line, and the transcript so far." />
+      </section>
+
+      <section class="feature">
+        <div class="feature-copy">
+          <h2>Hand your engine clean data.</h2>
+          <p>
+            Export a deterministic JSON file with every condition compiled, so the game needs no parser. Ready-made runtimes play it in Unity,
+            Godot .NET, plain .NET and TypeScript, and a shared test kit checks every runtime against the same reference.
+          </p>
+        </div>
+        <pre class="code-sample" aria-label="Playing an exported story in Unity"><code><span class="k">var</span> skein = SkeinRunner.Instance;
+skein.Play(<span class="s">"The Order"</span>);
+skein.BeatChanged += beat =&gt;
+    ShowLine(beat.Speaker, beat.Text, beat.Choices);
+skein.Choose(<span class="n">0</span>);
+
+<span class="k">int</span> coins = (<span class="k">int</span>)skein.World.GetNumber(<span class="s">"Player.Coins"</span>);</code></pre>
+      </section>
+
+      <section class="yours">
+        <div class="yours-inner">
+          <h2>Your story stays on your computer.</h2>
+          <ul>
+            <li><strong>No accounts and no server.</strong> Skein is a web page that reads and writes files you pick. Nothing you write is uploaded.</li>
+            <li><strong>Files that work with git.</strong> A project is a folder with one file per flow, saved the same way every time, so teammates can merge without stepping on each other.</li>
+            <li><strong>Open source.</strong> The editor is Apache 2.0 and the runtimes that ship inside your game are MIT. Your stories are yours to sell.</li>
+          </ul>
+          <p class="browsers">Chrome, Edge and Arc work with project folders. Firefox and Safari use single project files.</p>
+        </div>
+      </section>
+
+      <section class="start">
+        <h2>Start with a demo.</h2>
+        <div class="demos">
+          <a class="demo" href="/app/?demo=coffee-order">
+            <span class="demo-title">The Coffee Order</span>
+            <span class="demo-text">Spend 5 coins at a café. Ask for what you can't afford and Pip tells you so. One flow, a loop and a coin check.</span>
+          </a>
+          <a class="demo" href="/app/?demo=museum-heist">
+            <span class="demo-title">The Midnight Museum Heist</span>
+            <span class="demo-text">Three flows, a coin budget, items, trust between the crew, time of night and five endings.</span>
+          </a>
+        </div>
+        <p class="or">Or <a href="/app/">open the editor</a> and start your own.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made by <a href="https://charl.space">Charl Fourie</a>.</p>
+      <nav aria-label="Documentation">
+        <a href="https://github.com/charlfourie/skein/blob/main/docs/GUIDE.md">User guide</a>
+        <a href="https://github.com/charlfourie/skein/blob/main/docs/EXPORT.md">Export format</a>
+        <a href="https://github.com/charlfourie/skein/blob/main/CHANGELOG.md">What's new</a>
+        <a href="https://github.com/charlfourie/skein">GitHub</a>
+      </nav>
+    </footer>
   </body>
 </html>

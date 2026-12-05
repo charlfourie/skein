@@ -19,7 +19,7 @@ Requires [Node.js](https://nodejs.org) 20 or newer.
 git clone https://github.com/charlfourie/skein.git
 cd skein
 npm install
-npm run dev                                   # the editor at http://localhost:5173, with hot reload
+npm run dev                                   # the editor at http://localhost:5173/app/, with hot reload
 ```
 
 ## Branches

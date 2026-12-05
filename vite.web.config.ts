@@ -7,7 +7,9 @@ import react from '@vitejs/plugin-react'
  *
  * Same renderer code as the desktop app; only the entry point differs: it
  * installs a browser implementation of `window.api` (src/renderer/src/web)
- * in place of the Electron preload. Output is a static site in dist/.
+ * in place of the Electron preload. Output is a static site in dist/: the front
+ * page (web/index.html, plain HTML and CSS in web/landing/) at /, and the editor
+ * (web/app/index.html) at /app/.
  */
 
 const CSP = [
@@ -60,6 +62,13 @@ export default defineConfig({
   server: { fs: { allow: [__dirname] } },
   build: {
     outDir: resolve(__dirname, 'dist'),
-    emptyOutDir: true
+    emptyOutDir: true,
+    rollupOptions: {
+      // Two pages: the front page at / (what Skein is) and the editor at /app/.
+      input: {
+        main: resolve(__dirname, 'web/index.html'),
+        app: resolve(__dirname, 'web/app/index.html')
+      }
+    }
   }
 })
