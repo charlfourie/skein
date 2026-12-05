@@ -78,6 +78,17 @@
       "tags": [
         "Shopkeeper",
         "Quest"
+      ],
+      "portrait": "media/keeper.6a99b44c.webp",
+      "images": [
+        {
+          "file": "media/sketch.0a1b2c3d.png",
+          "name": "Sketch, first pass"
+        },
+        {
+          "file": "media/ref.9f8e7d6c.jpg",
+          "name": "Ref"
+        }
       ]
     },
     "Stranger": {

@@ -1,4 +1,7 @@
 TAGS Child Brave,Treasure
+PORTRAIT Child media/child.b54cda26.webp
+IMAGE Child 0 media/sketch.0a1b2c3d.png Sketch, first pass
+IMAGE Child 1 media/ref.9f8e7d6c.jpg Ref
 TAGS Fisher Brave,Shopkeeper,Quest
 TAGS Keeper Brave,Shopkeeper,Quest
 S0 day=1 phase=Day s=4035 1,false,true,1,0,4,true,false,null,true,2,true,false,false,true,true,true,false,true,2,false,true,false,true,true,false,7,false,true,"3",true

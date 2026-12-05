@@ -59,6 +59,12 @@ export interface SkeinApi {
   exportDialog(suggestedName: string): Promise<string | null>
   /** Write export text to a path chosen with exportDialog. */
   exportWrite(path: string, text: string): Promise<WriteResult>
+  /**
+   * Export with its images (Include media): ask where, then write `fileName` and
+   * a media/ folder beside it (a folder picker where the browser can write
+   * folders, else one .zip download). Null when the person cancels.
+   */
+  exportWithMedia(fileName: string, text: string, media: Record<string, string>): Promise<WriteResult | null>
   onMenuCommand(callback: (command: MenuCommand) => void): () => void
   onExternalChange(callback: (change: ExternalChange) => void): () => void
 }

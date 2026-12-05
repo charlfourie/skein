@@ -1,4 +1,7 @@
 TAGS Child Quest
+PORTRAIT Child media/child.3c6ef362.webp
+IMAGE Child 0 media/sketch.0a1b2c3d.png Sketch, first pass
+IMAGE Child 1 media/ref.9f8e7d6c.jpg Ref
 TAGS Stranger Brave,Shopkeeper,Quest
 S0 day=1 phase=Dawn s=0 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,0.5,false,0,-1,false,2,true,true,true,-2,1
 S1 day=1 phase=Dawn s=0 1,false,false,false,true,false,true,0,true,"Calm",true,true,true,0,0.5,false,0,-1,false,2,true,true,true,-2,1

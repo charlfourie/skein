@@ -85,6 +85,13 @@ namespace Skein
         public IReadOnlyDictionary<string, object> Values;
         /// <summary>Its tags, by technical name (empty when it has none).</summary>
         public IReadOnlyList<string> Tags = Array.Empty<string>();
+        /// <summary>
+        /// Its portrait: a path relative to the export file ("media/pip-smiling.3f9a2c71.webp"),
+        /// or null when it has none. The runtime never loads images; your game does.
+        /// </summary>
+        public string Portrait;
+        /// <summary>More images (concept art, references), in order (empty when it has none).</summary>
+        public IReadOnlyList<SkeinImage> Images = Array.Empty<SkeinImage>();
 
         /// <summary>Whether it carries the tag (by technical name, e.g. "Treasure").</summary>
         public bool HasTag(string tag)
@@ -92,6 +99,15 @@ namespace Skein
             foreach (var t in Tags) if (string.Equals(t, tag, StringComparison.Ordinal)) return true;
             return false;
         }
+    }
+
+    /// <summary>An image belonging to an entity.</summary>
+    public sealed class SkeinImage
+    {
+        /// <summary>Path relative to the export file, e.g. "media/cafe-sketch.1a2b3c4d.png".</summary>
+        public string File;
+        /// <summary>Its name (caption) in Skein.</summary>
+        public string Name;
     }
 
     public sealed class SkeinRelationship : SkeinDef
@@ -282,7 +298,14 @@ namespace Skein
                 var o = (JsonObject)kv.Value;
                 var values = new Dictionary<string, object>(StringComparer.Ordinal);
                 foreach (var v in o.Obj("values") ?? new JsonObject()) values[v.Key] = v.Value;
-                entities[kv.Key] = new SkeinEntity { Name = kv.Key, Id = o.Str("id"), DisplayName = o.Str("name"), Template = o.Str("template"), Values = values, Tags = SkeinDef.Strings(o.Arr("tags")) };
+                var images = new List<SkeinImage>();
+                foreach (var item in o.Arr("images") ?? new List<object>())
+                    if (item is JsonObject io) images.Add(new SkeinImage { File = io.Str("file"), Name = io.Str("name") });
+                entities[kv.Key] = new SkeinEntity
+                {
+                    Name = kv.Key, Id = o.Str("id"), DisplayName = o.Str("name"), Template = o.Str("template"), Values = values,
+                    Tags = SkeinDef.Strings(o.Arr("tags")), Portrait = o.Str("portrait"), Images = images
+                };
             }
             x.Entities = entities;
 

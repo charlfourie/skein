@@ -1,4 +1,7 @@
 TAGS Fisher Brave,Treasure,Quest
+PORTRAIT Keeper media/keeper.78dde6c4.webp
+IMAGE Keeper 0 media/sketch.0a1b2c3d.png Sketch, first pass
+IMAGE Keeper 1 media/ref.9f8e7d6c.jpg Ref
 S0 day=1 phase=Dawn s=4635 false,false,0,true,true,true,true,true,-1,1,true,1,true,true,true,true,false,0,false,true,false,false,true,false,true,true,6,"Sir"
 S1 day=1 phase=Dusk s=0 false,false,0,true,true,true,true,true,-1,1,true,4,true,true,true,true,false,0,false,true,true,false,true,false,true,true,16,"Sir"
 S2 day=1 phase=Dusk s=7515 true,false,0,true,true,true,true,true,-1,1,true,2,true,true,true,true,false,0,false,true,false,false,true,true,true,true,18,"Sir"

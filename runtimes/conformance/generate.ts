@@ -52,6 +52,10 @@ function synth(seed: number): ExportFile {
       ...(r() < 0.6 ? { tags: ['Brave', 'Shopkeeper', 'Treasure', 'Quest'].filter(() => r() < 0.5) } : {})
     }
   for (const name of factions) entities[name] = { id: hex(), name: `The ${name}`, template: 'Faction', values: { Power: int(10) - 3 } }
+  // Pictures (optional extras), chosen without the random stream so the stories above stay the same.
+  const k = chars[seed % chars.length]
+  entities[k].portrait = `media/${k.toLowerCase()}.${(seed * 2654435761 >>> 0).toString(16).padStart(8, '0')}.webp`
+  if (seed % 2 === 0) entities[k].images = [{ file: 'media/sketch.0a1b2c3d.png', name: 'Sketch, first pass' }, { file: 'media/ref.9f8e7d6c.jpg', name: 'Ref' }]
 
   const lits: ExprNode[] = [
     ...[-2, -1, 0, 0.5, 1, 2, 3, 10, 0.1, 7].map((v) => ({ lit: v })),
@@ -297,6 +301,9 @@ function trace(file: ExportFile): string {
   for (const name of Object.keys(file.entities).sort()) {
     const tags = file.entities[name].tags
     if (tags?.length) lines.push(`TAGS ${name} ${tags.join(',')}`)
+    const { portrait, images } = file.entities[name]
+    if (portrait) lines.push(`PORTRAIT ${name} ${portrait}`)
+    images?.forEach((im, i) => lines.push(`IMAGE ${name} ${i} ${im.file} ${im.name}`))
   }
 
   // 1. Statement sweep: run each statement, then evaluate every condition for each self.

@@ -5,7 +5,7 @@ promise about what keeps working.
 
 | Editor | Project format | Export format | Notes |
 | --- | --- | --- | --- |
-| 0.10.0-dev | 9 | 5 | Phase 10, in progress on `next`: a media library, portraits and images on entities (stored in `media/` in a project folder, inside the file otherwise) |
+| 0.10.0-dev | 9 | 5 | Phase 10, in progress on `next`: a media library, portraits and images on entities (stored in `media/` in a project folder, inside the file otherwise); exports name each entity's pictures, an optional extra that doesn't raise the export version |
 | 0.9.1 | 8 | 5 | Tester feedback: choices belong to connections (own text, Only once, Requires), tags for entities, hubs keep asking and fall back, Start at in Play, Play panel and inspector fixes |
 | 0.9.0 | 7 | 4 | Phase 9: search and replace, Problems, copy and paste, recovery, quick line entry, script view, scene paste |
 | 0.8.0 | 7 | 4 | Phase 8: project folders, line IDs, variables inside lines, comments |
@@ -46,7 +46,7 @@ What games read. Specified in [EXPORT.md](EXPORT.md) and published as
   version 3 keeps working when the editor updates.
 - **A runtime reads its own version and every older one**, and refuses a newer
   file with a message naming both versions.
-- **Optional extras don't raise the version.** Line IDs (`line`, `menuLine`) are
+- **Optional extras don't raise the version.** Line IDs (`line`, `menuLine`), tags and pictures (`portrait`, `images`) are
   information an older runtime can ignore, so they don't force an update.
   Anything that changes how a story plays (a new node type, a new statement, how
   text is shown) does.

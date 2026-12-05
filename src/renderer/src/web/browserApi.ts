@@ -126,6 +126,26 @@ function download(fileName: string, text: string): void {
   setTimeout(() => URL.revokeObjectURL(url), 10_000)
 }
 
+/** A .zip download holding an export and its media/ folder (Include media, where the browser can't write folders). */
+async function downloadZip(zipName: string, fileName: string, text: string, media: Record<string, string>): Promise<number> {
+  const { zipSync, strToU8 } = await import('fflate')
+  const entries: Record<string, Uint8Array> = { [fileName]: strToU8(text) }
+  // Images are already compressed: store them as they are.
+  for (const [path, data] of Object.entries(media)) entries[path] = base64ToBytes(data)
+  const zipped = zipSync(
+    Object.fromEntries(Object.entries(entries).map(([k, v]) => [k, isMediaPath(k) ? [v, { level: 0 }] : v])) as Parameters<typeof zipSync>[0]
+  )
+  const url = URL.createObjectURL(new Blob([zipped as Uint8Array<ArrayBuffer>], { type: 'application/zip' }))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = zipName
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 10_000)
+  return zipped.length
+}
+
 /** Fallback Open: a hidden <input type=file>. Resolves null if the user cancels. */
 function pickUpload(): Promise<File | null> {
   return new Promise((resolve) => {
@@ -626,6 +646,54 @@ export const browserApi: SkeinApi = {
 
   exportWrite(path, text) {
     return writeText(path, text)
+  },
+
+  async exportWithMedia(fileName, text, media) {
+    const name = withJsonExtension(fileNameOf(fileName) || 'game.json', '.json')
+    const bytes = () => byteLength(text) + Object.values(media).reduce((n, d) => n + base64Size(d), 0)
+    if (!hasFolders) {
+      try {
+        const size = await downloadZip(name.replace(/(\.game)?\.json$/i, '') + '.zip', name, text, media)
+        return { ok: true, path: `${DOWNLOAD_PREFIX}/${name.replace(/(\.game)?\.json$/i, '')}.zip`, bytes: size }
+      } catch (err) {
+        return { ok: false, error: describe(err) }
+      }
+    }
+    let dir: FsDirHandle
+    try {
+      dir = await fsWindow.showDirectoryPicker!({ id: 'skein-export-folder', mode: 'readwrite' })
+    } catch (err) {
+      if (isAbort(err)) return null
+      return { ok: false, error: describe(err) }
+    }
+    try {
+      if (!(await ensurePermission(dir, 'readwrite'))) return { ok: false, error: 'Permission to write into this folder was not granted.' }
+      const exists = await dir.getFileHandle(name).then(
+        () => true,
+        () => false
+      )
+      if (exists && !window.confirm(`Replace ${name} in ${dir.name}?\n\nIts images in media/ are added to, never removed.`)) return null
+      const paths = Object.keys(media)
+      if (paths.length) {
+        const mediaDir = await dir.getDirectoryHandle(MEDIA_DIR, { create: true })
+        const have = new Set<string>()
+        for await (const entry of mediaDir.values()) if (entry.kind === 'file') have.add(entry.name)
+        for (const path of paths) {
+          const file = path.slice(MEDIA_DIR.length + 1)
+          if (have.has(file)) continue // named after its content: already the same bytes
+          const writable = await (await mediaDir.getFileHandle(file, { create: true })).createWritable()
+          await writable.write(base64ToBytes(media[path]) as Uint8Array<ArrayBuffer>)
+          await writable.close()
+        }
+      }
+      // The export last, so a write that stops part-way never points at images it doesn't have.
+      const writable = await (await dir.getFileHandle(name, { create: true })).createWritable()
+      await writable.write(text)
+      await writable.close()
+      return { ok: true, path: `${dir.name}/${name}`, bytes: bytes() }
+    } catch (err) {
+      return { ok: false, error: describe(err) }
+    }
   },
 
   onMenuCommand(callback) {

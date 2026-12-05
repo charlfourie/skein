@@ -26,6 +26,13 @@ In progress on `next`. Project format 9 (see [VERSIONING.md](docs/VERSIONING.md)
   problem badge, and **Delete unused** removes them in one undoable step; in a project
   folder their files are deleted from `media/` on the next save. Problems has a new filter
   for notes.
+- **Pictures in the game export.** Each entity names its `portrait` and `images` by path
+  (`media/pip-smiling.3f9a2c71.webp`). Turn on **Include media** when exporting to get the
+  files too: Chrome, Edge and Arc write the export with a `media/` folder beside it;
+  Firefox and Safari download a `.zip` of both. From the command line, `npm run export`
+  takes `--include-media`. Like tags these are optional extras, so the export format stays
+  at version 5 and older runtimes keep working. The C# runtime adds `SkeinEntity.Portrait`
+  and `SkeinEntity.Images`, checked by the conformance kit.
 - **A media library, in the project format.** Projects can now hold images for
   portraits and images on entities. In a project folder
   each image is a file in `media/`, named after its content, so the same image is stored

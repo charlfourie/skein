@@ -111,6 +111,16 @@ export interface ExportEntity {
   values: Record<string, ExportValue>
   /** Its tags, by technical name ("Treasure"), in the project's tag order. Optional extra: older runtimes ignore it. */
   tags?: string[]
+  /** Its portrait, as a path relative to the export ("media/pip-smiling.3f9a2c71.webp"). Optional extra. */
+  portrait?: string
+  /** More images (concept art, references), in order. Optional extra. */
+  images?: ExportImage[]
+}
+
+/** An image belonging to an entity: a path relative to the export, and the name it has in Skein. */
+export interface ExportImage {
+  file: string
+  name: string
 }
 
 export interface ExportRelationship extends ExportDef {

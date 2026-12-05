@@ -52,6 +52,8 @@ static class Program
                 lines.Add($"TAGS {name} {string.Join(",", e.Tags)}");
                 foreach (var t in e.Tags) if (!e.HasTag(t)) throw new Exception($"HasTag(\"{t}\") is false on {name}");
             }
+            if (e.Portrait != null) lines.Add($"PORTRAIT {name} {e.Portrait}");
+            for (int i = 0; i < e.Images.Count; i++) lines.Add($"IMAGE {name} {i} {e.Images[i].File} {e.Images[i].Name}");
         }
 
         {

@@ -1,5 +1,6 @@
 TAGS Keeper Brave,Treasure,Quest
 TAGS Stranger Brave
+PORTRAIT Stranger media/stranger.8ff34739.webp
 S0 day=1 phase=Night s=0 true,true,1,true,false,false,7,true,true,true,true,true,-3,false,false,44,0,true,true,false,false,false,true,"Calm",false
 S1 day=1 phase=Night s=0 true,true,1,true,false,false,7,true,true,true,true,true,-3,false,false,44,0,true,true,false,false,false,true,"Calm",false
 S2 day=1 phase=Night s=0 true,true,1,true,false,false,7,true,true,true,true,true,0,false,false,44,0,true,true,false,false,false,true,"Calm",false

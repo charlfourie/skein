@@ -1,5 +1,8 @@
 TAGS Child Shopkeeper,Treasure
 TAGS Keeper Shopkeeper,Quest
+PORTRAIT Keeper media/keeper.f1bbcd88.webp
+IMAGE Keeper 0 media/sketch.0a1b2c3d.png Sketch, first pass
+IMAGE Keeper 1 media/ref.9f8e7d6c.jpg Ref
 TAGS Stranger Brave,Shopkeeper,Treasure,Quest
 S0 day=1 phase=Dawn s=0 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,false,true,true,false,true,0.5,false,true,true,1,0
 S1 day=2 phase=Dawn s=25890 false,true,true,"Calm",true,0,false,true,true,false,true,1,-1,1,false,true,true,false,true,0.5,false,true,true,1,0

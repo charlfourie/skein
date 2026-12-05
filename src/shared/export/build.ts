@@ -1,6 +1,7 @@
 import { compile, nodeTag, type Bound, type BoundStatement, type CompileContext, type StateRef } from '../expr/check'
 import { CONDITION_NODE_CTX, VALUE_CTX } from '../expr/sites'
 import { placeholderSources } from '../expr/template'
+import { entityMediaIds } from '../media'
 import { entityTags } from '../tags'
 import { choiceCanDisappear, choiceEdges, choiceRequiresOf, choiceTextOf, isOnceChoice } from '../choices'
 import { choiceLineIdOf, menuLineId } from '../lineIds'
@@ -216,7 +217,22 @@ export function buildExport(project: Project, options: ExportOptions = {}): Expo
     const values: Record<string, ExportValue> = {}
     for (const p of Object.values(t.properties)) values[p.technicalName] = value(p, effectiveValue(p, e.values).value)
     const tags = entityTags(project, e).map((tag) => tag.technicalName)
-    entities[e.technicalName] = { id: e.id, name: e.name, template: t.technicalName, values, ...(tags.length ? { tags } : {}) }
+    // Pictures (optional extras): paths relative to the export, where Include media puts the files.
+    const portrait = e.portraitId ? project.media?.[e.portraitId]?.file : undefined
+    const images = (e.imageIds ?? []).map((id) => project.media?.[id]).filter((m) => m !== undefined).map((m) => ({ file: m.file, name: m.name }))
+    for (const id of entityMediaIds(e)) {
+      const m = project.media?.[id]
+      if (m && m.data === undefined) problems.push({ level: 'warning', message: `Entity “${e.name}”: the image file ${m.file} is missing, so Include media can't copy it.` })
+    }
+    entities[e.technicalName] = {
+      id: e.id,
+      name: e.name,
+      template: t.technicalName,
+      values,
+      ...(tags.length ? { tags } : {}),
+      ...(portrait ? { portrait } : {}),
+      ...(images.length ? { images } : {})
+    }
   }
 
   // --- State -------------------------------------------------------------------

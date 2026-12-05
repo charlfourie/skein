@@ -1,4 +1,7 @@
 TAGS Child Brave,Treasure,Quest
+PORTRAIT Child media/child.2e2ac0ea.webp
+IMAGE Child 0 media/sketch.0a1b2c3d.png Sketch, first pass
+IMAGE Child 1 media/ref.9f8e7d6c.jpg Ref
 TAGS Fisher Quest
 TAGS Keeper Brave,Shopkeeper,Treasure,Quest
 TAGS Stranger Brave,Shopkeeper

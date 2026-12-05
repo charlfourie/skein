@@ -1,5 +1,6 @@
 TAGS Child Brave,Quest
 TAGS Fisher Brave,Treasure,Quest
+PORTRAIT Fisher media/fisher.cc623a9b.webp
 TAGS Keeper Treasure,Quest
 S0 day=1 phase=Dawn s=2715 0,true,1,true,true,true,true,true,"0x1f",0,true,true,true,false,true,false,true,true,10,true,false,false,0,true,true,14,true,true,-1
 S1 day=1 phase=Dawn s=2715 0,true,1,true,true,true,true,true,"0x1f",0,true,true,true,false,true,false,true,true,10,true,false,false,0,true,true,14,true,true,-1

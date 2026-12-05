@@ -107,6 +107,17 @@
       "tags": [
         "Brave",
         "Treasure"
+      ],
+      "portrait": "media/child.b54cda26.webp",
+      "images": [
+        {
+          "file": "media/sketch.0a1b2c3d.png",
+          "name": "Sketch, first pass"
+        },
+        {
+          "file": "media/ref.9f8e7d6c.jpg",
+          "name": "Ref"
+        }
       ]
     },
     "Fisher": {

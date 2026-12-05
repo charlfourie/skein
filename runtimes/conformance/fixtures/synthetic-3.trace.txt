@@ -1,3 +1,4 @@
+PORTRAIT Fisher media/fisher.daa66d13.webp
 S0 day=1 phase=Day s=4875 -2,0,true,true,false,-1,1,-6,false,true,true,0,true,true,17,0,false,false,false,-4,0,false
 S1 day=2 phase=Dawn s=0 -2,0,true,true,true,-1,1,-6,false,true,true,0,true,true,8,0,false,false,false,-4,0,false
 S2 day=3 phase=Dusk s=3540 -2,0,true,true,false,-1,1,-7,false,true,true,0,true,true,17,0,false,false,false,-4,0,false

@@ -106,6 +106,17 @@
       },
       "tags": [
         "Quest"
+      ],
+      "portrait": "media/child.3c6ef362.webp",
+      "images": [
+        {
+          "file": "media/sketch.0a1b2c3d.png",
+          "name": "Sketch, first pass"
+        },
+        {
+          "file": "media/ref.9f8e7d6c.jpg",
+          "name": "Ref"
+        }
       ]
     },
     "Fisher": {

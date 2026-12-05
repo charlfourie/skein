@@ -49,7 +49,7 @@ It's built for:
 | ▶️ **Play mode** | Click through any flow exactly as the game will run it, with live state, a transcript, and a HUD for values like coins. Choices you can't afford show as locked, with the reason. Step back, skip to the next choice, pick which start to begin from, and download the play-through as a `.log.txt`. |
 | 🔍 **Explore every path** | Plays every combination of choices and reports endings, unreachable nodes, loops with no way out, and where numbers end up. |
 | 🧪 **Story tests** | Save a play-through or an every-path check, with conditions that must hold. Tests re-run after every edit and in your build pipeline, so a change that breaks the story shows up straight away. |
-| 📦 **Engine export** | Clean, deterministic JSON with every condition pre-compiled, plus ready-made runtimes for **TypeScript**, **C#** (Unity, Godot .NET, .NET) and **Unity components**. |
+| 📦 **Engine export** | Clean, deterministic JSON with every condition pre-compiled (and, with **Include media**, every portrait and image beside it), plus ready-made runtimes for **TypeScript**, **C#** (Unity, Godot .NET, .NET) and **Unity components**. |
 | 🎙️ **Ready for voice and translation** | Every line has a stable line ID, and lines can show live values: `You've got {Player.Coins} left.` |
 | 💬 **Made for teams** | Comment threads on any node, and one file per flow, so people working on different scenes never collide in git. |
 | 🔒 **Yours, on your disk** | No accounts, no server. Files are written atomically, repaired after messy merges, and watched for `git pull` changes. |
@@ -152,6 +152,7 @@ from a build pipeline:
 
 ```bash
 npm run export -- Story.skein build/story.game.json       # a project folder or a .skein.json
+npm run export -- Story.skein build/story.game.json --include-media   # plus portraits and images in build/media/
 npm run test:story -- Story.skein                         # fail the build if a story test fails
 ```
 

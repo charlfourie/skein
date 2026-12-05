@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { AlertTriangle, ChevronRight, FileJson, PackageOpen, XCircle } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { buildExport, serializeExport, type ExportProblem } from '@shared/export/build'
+import { exportMedia } from '@shared/export/media'
 import type { Project } from '@shared/schema'
 import { cx } from '../../lib/cx'
 import { basename, shortcut, suggestedFileName } from '../../lib/platform'
@@ -17,15 +18,17 @@ const PREFS_KEY = 'skein.exportPrefs.v1'
 interface Prefs {
   compact: boolean
   includeSource: boolean
+  /** Write the entities' images (media/) beside the export. */
+  includeMedia: boolean
   /** Last export location per project id (this machine only). */
   lastPath: Record<string, string>
 }
 
 function loadPrefs(): Prefs {
   try {
-    return { compact: false, includeSource: true, lastPath: {}, ...JSON.parse(localStorage.getItem(PREFS_KEY) ?? '{}') }
+    return { compact: false, includeSource: true, includeMedia: true, lastPath: {}, ...JSON.parse(localStorage.getItem(PREFS_KEY) ?? '{}') }
   } catch {
-    return { compact: false, includeSource: true, lastPath: {} }
+    return { compact: false, includeSource: true, includeMedia: true, lastPath: {} }
   }
 }
 
@@ -61,6 +64,9 @@ function ExportModal({ project, open, onClose }: { project: Project; open: boole
 
   const { file, problems } = useMemo(() => buildExport(project, { includeSource: prefs.includeSource }), [project, prefs.includeSource])
   const text = useMemo(() => serializeExport(file, prefs.compact), [file, prefs.compact])
+  const media = useMemo(() => exportMedia(project), [project])
+  const mediaCount = Object.keys(media.files).length
+  const withMedia = prefs.includeMedia && mediaCount > 0
   const errors = problems.filter((p) => p.level === 'error')
   const warnings = problems.filter((p) => p.level === 'warning')
   const nodes = Object.values(file.flows).reduce((n, f) => n + Object.keys(f.nodes).length, 0)
@@ -84,6 +90,15 @@ function ExportModal({ project, open, onClose }: { project: Project; open: boole
       if (!ok) return
     }
     const suggested = lastPath ?? suggestedFileName(project.meta.name).replace(/\.skein\.json$/, '.game.json')
+    if (withMedia) {
+      setBusy(true)
+      const res = await window.api.exportWithMedia(basename(suggested), text, media.files)
+      setBusy(false)
+      if (!res) return
+      if (!res.ok) return void toast.error('Export failed', res.error)
+      toast.success('Exported with images', `${basename(res.path)} · ${mediaCount} image${mediaCount === 1 ? '' : 's'} · ${formatBytes(res.bytes)}`)
+      return onClose()
+    }
     const path = await window.api.exportDialog(suggested)
     if (!path) return
     setBusy(true)
@@ -145,6 +160,18 @@ function ExportModal({ project, open, onClose }: { project: Project; open: boole
             checked={prefs.includeSource}
             onChange={(includeSource) => update({ includeSource })}
           />
+          {mediaCount > 0 && (
+            <OptionRow
+              label={`Include media · ${mediaCount} image${mediaCount === 1 ? '' : 's'}`}
+              hint={
+                window.api.supportsFolders
+                  ? 'Choose a folder: the export goes in it with a media/ folder of portraits and images beside it, at the paths the export names.'
+                  : 'Downloads a .zip holding the export and a media/ folder of portraits and images, at the paths the export names.'
+              }
+              checked={prefs.includeMedia}
+              onChange={(includeMedia) => update({ includeMedia })}
+            />
+          )}
           <OptionRow
             label="Compact"
             hint="No whitespace: smallest file. Leave off for readable, diff-friendly output."

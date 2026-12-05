@@ -1,4 +1,5 @@
 TAGS Fisher Treasure,Quest
+PORTRAIT Fisher media/fisher.538453d7.webp
 TAGS Keeper Quest
 TAGS Stranger Brave,Quest
 S0 day=1 phase=Dawn s=615 true,true,true,false,0.5,true,true,-1,0.5,true,false,true,false,0,true,true,false,false,true,true,false,null,false,1,0

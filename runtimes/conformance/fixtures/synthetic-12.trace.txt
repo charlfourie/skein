@@ -1,6 +1,9 @@
 TAGS Child Shopkeeper
 TAGS Fisher Brave,Shopkeeper,Treasure
 TAGS Keeper Shopkeeper,Quest
+PORTRAIT Keeper media/keeper.6a99b44c.webp
+IMAGE Keeper 0 media/sketch.0a1b2c3d.png Sketch, first pass
+IMAGE Keeper 1 media/ref.9f8e7d6c.jpg Ref
 S0 day=1 phase=Dusk s=420 true,true,1,true,"Watch",true,false,true,false,true,true,true,0,true,true,true,0,true,1," 4 ",true,true,true,true,false,true,0.5,true,false,true,false,"Dusk",true,0,true,true,0.16666666666666666,false
 S1 day=1 phase=Dusk s=420 true,false,1,true,"Watch",true,false,true,false,true,true,true,0,true,true,true,0,true,1," 4 ",true,true,true,true,false,true,0.5,true,false,true,false,"Dusk",true,0,true,true,0.16666666666666666,false
 S2 day=1 phase=Dusk s=420 true,true,1,true,"Watch",true,false,true,false,true,true,true,0,true,true,true,0,true,2," 4 ",true,true,true,true,false,true,0.5,true,false,true,false,"Dusk",true,0,true,true,0.16666666666666666,false

@@ -1,6 +1,7 @@
 TAGS Child Brave,Shopkeeper,Quest
 TAGS Fisher Brave
 TAGS Stranger Shopkeeper,Treasure
+PORTRAIT Stranger media/stranger.17156075.webp
 S0 day=1 phase=Dusk s=0 false,true,1,false,0,true,null,true,"0x1f",-3,true,true,true,true,2,true,true,1,false,true,true,true,0,-1,null,true,false,3,true,true,false,false,true,false
 S1 day=1 phase=Dusk s=0 false,true,1,false,0,true,null,true,"0x1f",-3,true,true,true,true,-1,true,true,1,false,true,true,true,0,-1,null,true,false,0,true,true,false,false,true,false
 S2 day=1 phase=Dusk s=0 false,true,1,false,0,true,null,true,"0x1f",-3,true,true,true,true,3,true,true,1,false,true,true,true,0,-1,null,true,false,-1,true,true,false,false,true,false

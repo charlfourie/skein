@@ -34,8 +34,11 @@ dotnet run --project runtimes/csharp/tests     # checks the C# runtime against r
 You can also export from the command line, for build pipelines:
 
 ```bash
-npm run export -- path/to/project.skein.json out/game.json [--compact] [--no-source]
+npm run export -- path/to/project.skein.json out/game.json [--compact] [--no-source] [--include-media]
 ```
+
+`--include-media` also writes the entities' portraits and images to `out/media/`, at the
+paths the export names (see [Pictures](#pictures)).
 
 ## Versions
 
@@ -122,6 +125,30 @@ Values are:
   It's absent when the entity has none. Like line IDs it's an extra that doesn't raise the
   file's version: a runtime that doesn't know it ignores it. The C# runtime exposes it as
   `SkeinEntity.Tags` and `HasTag("Treasure")`.
+
+### Pictures
+
+```jsonc
+"Pip": { "id": "…", "name": "Pip the Barista", "template": "Character", "values": { … },
+         "portrait": "media/pip-smiling.3f9a2c71.webp",
+         "images": [ { "file": "media/cafe-sketch.1a2b3c4d.png", "name": "Café sketch" } ] }
+```
+
+- `portrait` (optional) is the entity's portrait and `images` (optional) its other
+  pictures (concept art, references), in the order set in Skein. Each is a path relative
+  to the export file. They're absent when the entity has none.
+- File names end in the start of the image's content hash, so a changed image is a new
+  file and an unchanged one keeps its name from export to export.
+- **The export only names the files.** Turn on **Include media** when exporting (or pass
+  `--include-media` on the command line) to get them: Chrome, Edge and Arc ask for a
+  folder and write the export with a `media/` folder beside it; Firefox and Safari
+  download a `.zip` holding both. Existing files in `media/` are never removed.
+- Like tags, pictures are extras that don't raise the file's version: a runtime that
+  doesn't know them ignores them. Runtimes never load images; the game does. The C#
+  runtime exposes them as `SkeinEntity.Portrait` (null when there's none) and
+  `SkeinEntity.Images` (`File`, `Name`).
+- The crop focus chosen in Skein isn't exported: games crop pictures to suit their own
+  layouts.
 
 ## State
 

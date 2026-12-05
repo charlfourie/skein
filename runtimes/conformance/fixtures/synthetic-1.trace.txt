@@ -1,5 +1,6 @@
 TAGS Child Brave,Shopkeeper
 TAGS Stranger Brave,Quest
+PORTRAIT Stranger media/stranger.9e3779b1.webp
 S0 day=1 phase=Dusk s=4215 0,true,true,true,0.5,false,0,true,true,true,false,1,true,"Calm",true,0,false,true,"3",1,true,1,false,0.5,0,0,0,null,false,-2,0,false
 S1 day=1 phase=Dusk s=4215 0,true,true,true,0.5,false,0,true,true,true,false,1,true,"Calm",true,0,false,true,"3",1,true,1,false,0.5,0,0,0,null,true,-2,0,false
 S2 day=1 phase=Dusk s=4215 0,true,true,true,0.5,false,0,true,true,true,false,1,true,"Calm",true,0,false,false,"3",1,true,2,false,0.5,0,0,0,null,false,-2,0,false
