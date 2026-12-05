@@ -200,7 +200,7 @@ runtimes, the tools to play and test a story, a format ready for teams, voice an
 | ⬜ | **14 · Godot:** a native GDScript runtime and add-on | Planned |
 | ⬜ | **15 · Extensibility:** event nodes and custom node types that every runtime hands to the game, and plugins | Planned |
 | ⬜ | **16 · Unreal, interchange and adoption:** a C++ runtime and Unreal plugin, import from ink, Yarn Spinner and Twine, a CLI and a docs site | Planned |
-| 💤 | **Later · Recorded voice:** audio files matched to line IDs (import a studio's folder in one go), played in Play, with recording coverage per flow and character and takes flagged when a line changes after recording. Planned, then parked: it changes how Skein holds large files, so it waits until it's needed | Parked |
+| 💤 | **Later · Recorded voice:** audio files matched to line IDs (import a studio's folder in one go), played in Play, with recording coverage per flow and character and takes flagged when a line changes after recording. Planned, then parked for later | Parked |
 
 Through every phase Skein stays **local-first** (your projects are files on your own
 disk, and you can run Skein yourself), keeps **deterministic files** that diff cleanly,
