@@ -1,8 +1,13 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { AlertTriangle, ChevronRight, FileJson, PackageOpen, XCircle } from 'lucide-react'
+import { AlertTriangle, ChevronRight, Download, FileJson, FileText, PackageOpen, Printer, XCircle } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { buildExport, serializeExport, type ExportProblem } from '@shared/export/build'
 import { exportMedia } from '@shared/export/media'
+import { countProject, formatCount, readAloud } from '@shared/counts'
+import { reviewFlows, reviewScriptHtml } from '@shared/reviewScript'
+import { speakerOrder } from '@shared/quickEntry'
+import { downloadText } from '../../lib/playLog'
+import { Select } from '../ui/fields'
 import type { Project } from '@shared/schema'
 import { cx } from '../../lib/cx'
 import { basename, shortcut, suggestedFileName } from '../../lib/platform'
@@ -22,6 +27,9 @@ interface Prefs {
   includeMedia: boolean
   /** Last export location per project id (this machine only). */
   lastPath: Record<string, string>
+  /** Which export the dialog shows: game data, or a script to read and review. */
+  kind?: 'game' | 'review'
+  review?: { scope: 'all' | 'current'; lineIds: boolean; logic: boolean; notes: boolean }
 }
 
 function loadPrefs(): Prefs {
@@ -71,6 +79,8 @@ function ExportModal({ project, open, onClose }: { project: Project; open: boole
   const warnings = problems.filter((p) => p.level === 'warning')
   const nodes = Object.values(file.flows).reduce((n, f) => n + Object.keys(f.nodes).length, 0)
   const lastPath = prefs.lastPath[project.meta.id]
+
+  if (prefs.kind === 'review') return <ReviewModal project={project} open={open} onClose={onClose} prefs={prefs} update={update} />
 
   const go = (p: ExportProblem) => {
     if (!p.at) return
@@ -136,6 +146,7 @@ function ExportModal({ project, open, onClose }: { project: Project; open: boole
         </>
       }
     >
+        <KindSwitch kind="game" onChange={(kind) => update({ kind })} />
         <div className="grid grid-cols-5 gap-2">
           {(
             [
@@ -256,4 +267,158 @@ function OptionRow({ label, hint, checked, onChange }: { label: string; hint: st
 
 function formatBytes(n: number): string {
   return n < 1024 ? `${n} B` : n < 1024 * 1024 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1024 / 1024).toFixed(2)} MB`
+}
+
+/** The two kinds of export, at the top of the dialog. */
+function KindSwitch({ kind, onChange }: { kind: 'game' | 'review'; onChange(kind: 'game' | 'review'): void }) {
+  const tab = (k: 'game' | 'review', label: string) => (
+    <button
+      type="button"
+      role="tab"
+      aria-selected={kind === k}
+      onClick={() => onChange(k)}
+      className={cx('rounded-md px-3 py-1.5 text-xs font-medium transition-colors', kind === k ? 'bg-raised text-fg ring-1 ring-line' : 'text-muted hover:text-fg')}
+    >
+      {label}
+    </button>
+  )
+  return (
+    <div role="tablist" aria-label="What to export" className="mb-4 flex gap-1">
+      {tab('game', 'For the game')}
+      {tab('review', 'Script for review')}
+    </div>
+  )
+}
+
+const REVIEW_DEFAULTS = { scope: 'all' as const, lineIds: true, logic: false, notes: true }
+
+/**
+ * The review script: the story as one web page to read, print or annotate away
+ * from Skein, with the word counts up front and a notes column.
+ */
+function ReviewModal({
+  project,
+  open,
+  onClose,
+  prefs,
+  update
+}: {
+  project: Project
+  open: boolean
+  onClose(): void
+  prefs: Prefs
+  update(patch: Partial<Prefs>): void
+}) {
+  const review = { ...REVIEW_DEFAULTS, ...prefs.review }
+  const set = (patch: Partial<typeof review>) => update({ review: { ...review, ...patch } })
+  const [characterId, setCharacterId] = useState<string | null>(null)
+  const activeDoc = useProjectStore((s) => s.activeDoc)
+  const currentFlow = activeDoc?.kind === 'flow' && project.flows[activeDoc.id] ? project.flows[activeDoc.id] : null
+  const scope = review.scope === 'current' && currentFlow ? 'current' : 'all'
+  const flowIds = scope === 'current' && currentFlow ? [currentFlow.id] : reviewFlows(project).map((f) => f.id)
+  const counts = countProject(project)
+  const words = flowIds.reduce((n, id) => n + (counts.byFlow.get(id)?.words ?? 0), 0)
+  const lines = flowIds.reduce((n, id) => n + (counts.byFlow.get(id)?.lines ?? 0), 0)
+  const speakers = speakerOrder(project).filter((id) => counts.bySpeaker.has(id))
+  const who = characterId && project.entities[characterId] ? characterId : null
+
+  const html = (typedNotes: boolean) =>
+    reviewScriptHtml(project, {
+      flowIds,
+      lineIds: review.lineIds,
+      logic: review.logic,
+      notes: review.notes,
+      characterId: who,
+      date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+      typedNotes
+    })
+  const fileName = () => {
+    const base = project.meta.name.replace(/[\\/:*?"<>|]+/g, '-').trim() || 'Skein'
+    const part = scope === 'current' && currentFlow ? ` - ${currentFlow.name.replace(/[\\/:*?"<>|]+/g, '-')}` : ''
+    const actor = who ? ` - ${project.entities[who].name.replace(/[\\/:*?"<>|]+/g, '-')}` : ''
+    return `${base}${part}${actor} review script.html`
+  }
+  const download = () => {
+    downloadText(fileName(), html(true))
+    toast.success('Review script downloaded', fileName())
+  }
+  const print = () => {
+    const w = window.open('', '_blank')
+    if (!w) return void toast.warn("Couldn't open the print view", 'Allow pop-ups for this site, then try again.')
+    w.document.write(html(false))
+    w.document.close()
+    w.focus()
+    w.print()
+  }
+
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      title="Script for review"
+      icon={FileText}
+      subtitle={
+        <>
+          The story as one page to read away from Skein: for a table read, an actor, an editor or a translator. Word counts up front, a column for notes, and
+          nothing to install. Notes typed on the page download as a spreadsheet keyed by line ID.
+        </>
+      }
+      footer={
+        <>
+          <span className="min-w-0 flex-1 truncate text-2xs text-faint">
+            {formatCount(lines)} lines · {formatCount(words)} words · {readAloud(words)} read aloud
+          </span>
+          <Button variant="ghost" icon={Printer} onClick={print}>
+            Print…
+          </Button>
+          <Button variant="primary" icon={Download} onClick={download}>
+            Download (.html)
+          </Button>
+        </>
+      }
+    >
+      <KindSwitch kind="review" onChange={(kind) => update({ kind })} />
+      <div className="space-y-3 rounded-lg border border-line bg-bg/40 p-3">
+        <div className="grid grid-cols-2 gap-3">
+          <label className="block">
+            <span className="mb-1 block text-xs text-fg">Flows</span>
+            <Select
+              value={scope}
+              options={[
+                { value: 'all', label: `All flows (${Object.keys(project.flows).length})` },
+                ...(currentFlow ? [{ value: 'current', label: `Just “${currentFlow.name}”` }] : [])
+              ]}
+              onChange={(v) => set({ scope: v as 'all' | 'current' })}
+            />
+          </label>
+          <label className="block">
+            <span className="mb-1 block text-xs text-fg">Pick out a character</span>
+            <Select
+              value={who ?? ''}
+              options={[{ value: '', label: 'No one: everyone alike' }, ...speakers.map((id) => ({ value: id, label: project.entities[id].name }))]}
+              onChange={(v) => setCharacterId(v || null)}
+            />
+          </label>
+        </div>
+        <OptionRow
+          label="Line IDs"
+          hint="Each line's ID beside it, so notes and recordings can point at the exact line."
+          checked={review.lineIds}
+          onChange={(lineIds) => set({ lineIds })}
+        />
+        <OptionRow
+          label="Logic"
+          hint="Requirements, effects and checks under the lines they belong to. Leave off for actors and editors."
+          checked={review.logic}
+          onChange={(logic) => set({ logic })}
+        />
+        <OptionRow
+          label="Notes column"
+          hint="A column beside the script: type in it on screen, or write in it on a printout."
+          checked={review.notes}
+          onChange={(notes) => set({ notes })}
+        />
+      </div>
+    </Modal>
+  )
 }

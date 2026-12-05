@@ -421,6 +421,26 @@ Exports are deterministic, so they diff cleanly. The dialog:
   put the export there with a `media/` folder beside it; Firefox and Safari download a
   `.zip` of both. From the command line: `npm run export -- … --include-media`.
 
+### A script for review
+
+The export dialog's second tab, **Script for review**, makes the story into one web page to
+read away from Skein: send it to an actor, an editor or a translator, or print it for a
+table read. It opens in any browser, with nothing to install.
+
+- The **word counts** come first: lines, words, choice words, read-aloud time, and each
+  character's share. Then a list of flows, then each flow as the script view reads it.
+- **Flows:** all of them, or just the one open on the canvas.
+- **Pick out a character:** their lines are marked and bold, and everyone else's are
+  greyed as cues. Handy for an actor's copy.
+- **Line IDs** beside each line, so a note or a recording can point at the exact line.
+- **Logic:** requirements, effects and checks under the lines they belong to. Leave it off
+  for actors and editors.
+- **Notes column:** a box beside each line. Whoever reads the page can type in it (notes
+  stay in their browser), then **Download notes (.csv)** gives a spreadsheet of flow, line
+  ID, character, line and note to send back. On paper, the boxes become lines to write on.
+
+**Print…** opens the same script ready to print or save as a PDF.
+
 ## Play and Explore
 
 **Play and Explore:** press **Play** on any flow to click through it exactly as a game

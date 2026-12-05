@@ -7,6 +7,13 @@ What's new in Skein, newest first. Dates are when the work landed on `main`.
 In progress on `next`. Project format 9 (see [VERSIONING.md](docs/VERSIONING.md)).
 
 ### Added
+- **A script for review.** The export dialog (Ctrl+E) has a second tab, **Script for
+  review**: the whole story (or just the open flow) as one web page to read away from
+  Skein, for a table read, an actor, an editor or a translator. The word counts come first,
+  then every flow as the script view reads it. Choose whether to show line IDs and logic,
+  pick out one character for an actor's copy, and add a notes column. Notes typed on the
+  page stay in that browser and **Download notes (.csv)** saves them by line ID, ready to
+  send back; or print it and write on the paper. The page needs nothing else to work.
 - **A front page.** skein.charl.space now opens on a short page saying what Skein is,
   with screenshots, a code sample and the two demos. The editor moves to `/app/`
   (`/app/?demo=coffee-order` opens a demo straight away). Projects, Recent and recovery
