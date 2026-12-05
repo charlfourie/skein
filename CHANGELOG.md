@@ -7,6 +7,12 @@ What's new in Skein, newest first. Dates are when the work landed on `main`.
 In progress on `next`. Project format 9 (see [VERSIONING.md](docs/VERSIONING.md)).
 
 ### Added
+- **Word and line counts.** The project inspector has a **Words** section: lines, words
+  in lines, choice words, and roughly how long it all takes to read aloud, then each
+  character's share (click one to open them) and **Download counts (.csv)**, a row per
+  flow and character for scheduling recording or translation. Each flow's inspector, each
+  entity's inspector and sheet, and the script view show their own counts. A placeholder
+  like `{Player.Coins}` counts as one word, as it's read aloud.
 - **Portraits and images on entities.** Every entity sheet has a portrait slot and a strip
   of images for concept art and references. Drop images on them, paste one into a
   selected slot, or browse for files (PNG, JPEG, WebP or GIF). Drag inside the portrait to

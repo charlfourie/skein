@@ -5,6 +5,7 @@ import { parseScreenplay } from '@shared/screenplay'
 import { directionText, endingNumbers, gotoText, lineParts, scriptHtml, scriptOf, whenText, type BranchInfo, type ScriptItem } from '@shared/script'
 import type { Flow, Project } from '@shared/schema'
 import { speakerOrder } from '@shared/quickEntry'
+import { countProject, formatCount, readAloud } from '@shared/counts'
 import { speakerPortrait } from '@shared/entityMedia'
 import { Avatar } from '../ui/Avatar'
 import { cx } from '../../lib/cx'
@@ -28,6 +29,7 @@ export function ScriptView({ flow }: { flow: Flow }) {
   const endings = useMemo(() => endingNumbers(flow, items), [flow, items])
   const selectedId = selection?.kind === 'node' && selection.flowId === flow.id ? selection.id : null
   const lines = items.filter((i) => i.kind === 'line').length
+  const flowWords = countProject(project).byFlow.get(flow.id)?.words ?? 0
   const list = useRef<HTMLDivElement>(null)
 
   // Keep the selected line in view (it may have been picked on the canvas or just added).
@@ -61,7 +63,8 @@ export function ScriptView({ flow }: { flow: Flow }) {
     <div className="flex h-full flex-col" onPaste={onPaste}>
       <div className="flex shrink-0 items-center gap-2 border-b border-line px-4 py-2">
         <p className="min-w-0 flex-1 truncate text-xs text-muted">
-          {lines} line{lines === 1 ? '' : 's'} · Enter adds the next line · Alt+↑/↓ changes the speaker
+          {lines} line{lines === 1 ? '' : 's'} · {formatCount(flowWords)} words · {readAloud(flowWords)} aloud · Enter adds the next line · Alt+↑/↓ changes the
+          speaker
         </p>
         <Button variant="ghost" icon={ClipboardPaste} onClick={() => openScene(flow, '', selectedId)}>
           Paste a scene…

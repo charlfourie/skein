@@ -1,9 +1,12 @@
 import { motion } from 'framer-motion'
-import { MousePointer2 } from 'lucide-react'
+import { Download, MousePointer2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { TEMPLATE_COLORS } from '@shared/factory'
 import { findEntityReferences, instancesOf } from '@shared/mutations'
-import { templateShowsPortraits } from '@shared/entityMedia'
+import { templateShowsPortraits, entityPortrait } from '@shared/entityMedia'
+import { countProject, countsCsv, formatCount, readAloud } from '@shared/counts'
+import { downloadText } from '../../lib/playLog'
+import { Avatar } from '../ui/Avatar'
 import { SCHEMA_VERSION, type Project } from '@shared/schema'
 import { useIssuesFor } from '../../hooks/useIssues'
 import { cx } from '../../lib/cx'
@@ -122,7 +125,68 @@ function ProjectInspector({ project }: { project: Project }) {
           ]}
         />
       </Group>
+      <WordCounts project={project} />
     </Fields>
+  )
+}
+
+/** How much there is to write, read and record: totals, then each character's share. */
+function WordCounts({ project }: { project: Project }) {
+  const select = useProjectStore((s) => s.select)
+  const counts = countProject(project)
+  const t = counts.total
+  if (t.lines === 0 && t.choices === 0) return null
+  const speakers = [...counts.bySpeaker.entries()].sort((a, b) => b[1].words - a[1].words || (a[0] === null ? 1 : -1))
+  const most = Math.max(1, ...speakers.map(([, c]) => c.words))
+  return (
+    <Group title="Words">
+      <Stats
+        items={[
+          ['Lines', formatCount(t.lines)],
+          ['Words in lines', formatCount(t.words)],
+          ['Choice words', formatCount(t.choiceWords)],
+          ['Read aloud', readAloud(t.words)]
+        ]}
+      />
+      <p className="mt-1 text-2xs font-semibold uppercase tracking-wider text-faint">By character</p>
+      <ul className="flex flex-col">
+        {speakers.map(([id, c]) => {
+          const entity = id ? project.entities[id] : undefined
+          const template = entity ? project.templates[entity.templateId] : undefined
+          return (
+            <li key={id ?? 'narration'}>
+              <button
+                type="button"
+                disabled={!entity}
+                onClick={() => entity && select({ kind: 'entity', id: entity.id })}
+                title={`${c.lines} line${c.lines === 1 ? '' : 's'} · ${c.words} words · ${readAloud(c.words)} aloud`}
+                className="group flex w-full items-center gap-2 rounded px-1 py-1 text-left text-xs enabled:hover:bg-raised/60"
+              >
+                {entity ? (
+                  <Avatar portrait={entityPortrait(project, entity.id)} size={16} icon={templateIcon(template?.icon)} color={template?.color} />
+                ) : (
+                  <span className="w-4 shrink-0" />
+                )}
+                <span className="min-w-0 flex-1">
+                  <span className={cx('block truncate', entity ? 'text-fg' : 'italic text-muted')}>{entity?.name ?? 'Narration'}</span>
+                  <span className="mt-0.5 block h-1 rounded-full bg-accent/60" style={{ width: `${Math.max(4, (c.words / most) * 100)}%` }} />
+                </span>
+                <span className="shrink-0 text-right tabular-nums text-2xs text-faint">
+                  {formatCount(c.words)} words · {c.lines} {c.lines === 1 ? 'line' : 'lines'}
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+      <button
+        type="button"
+        onClick={() => downloadText(`${project.meta.name.replace(/[\\/:*?"<>|]+/g, '-').trim() || 'Skein'} word counts.csv`, countsCsv(project))}
+        className="mt-1 flex items-center gap-1.5 self-start rounded px-1.5 py-1 text-2xs text-accent hover:bg-accent/10"
+      >
+        <Download size={12} /> Download counts (.csv)
+      </button>
+    </Group>
   )
 }
 
@@ -149,6 +213,7 @@ function FlowInspector({ project, id }: { project: Project; id: string }) {
   const issues = useIssuesFor(id)
   if (!flow) return <Empty />
   const location = folderPath(project, flow.folderId)
+  const flowCount = countProject(project).byFlow.get(id) ?? { lines: 0, words: 0, choices: 0, choiceWords: 0 }
   return (
     <Fields>
       <FieldLabel label="Name">
@@ -166,7 +231,11 @@ function FlowInspector({ project, id }: { project: Project; id: string }) {
         <Stats
           items={[
             ['Nodes', Object.keys(flow.nodes).length],
-            ['Connections', Object.keys(flow.edges).length]
+            ['Connections', Object.keys(flow.edges).length],
+            ['Lines', formatCount(flowCount.lines)],
+            ['Words in lines', formatCount(flowCount.words)],
+            ['Choice words', formatCount(flowCount.choiceWords)],
+            ['Read aloud', readAloud(flowCount.words)]
           ]}
         />
       </Group>
@@ -292,6 +361,7 @@ function EntityInspector({ project, id }: { project: Project; id: string }) {
   const location = folderPath(project, entity.folderId)
   const links = findEntityReferences(project, id).length
   const overridden = Object.keys(entity.values).length
+  const spoken = countProject(project).bySpeaker.get(id)
 
   return (
     <Fields>
@@ -333,7 +403,8 @@ function EntityInspector({ project, id }: { project: Project; id: string }) {
         <Stats
           items={[
             ['Values set', overridden],
-            ['Linked from', links]
+            ['Linked from', links],
+            ...(spoken ? ([['Lines', formatCount(spoken.lines)], ['Words', formatCount(spoken.words)]] as Array<[string, string]>) : [])
           ]}
         />
       </Group>
@@ -460,7 +531,7 @@ function LinePrefix({ project, flowId }: { project: Project; flowId: string }) {
   )
 }
 
-function Stats({ items }: { items: Array<[string, number]> }) {
+function Stats({ items }: { items: Array<[string, number | string]> }) {
   return (
     <div className="grid grid-cols-2 gap-1.5">
       {items.map(([label, n]) => (

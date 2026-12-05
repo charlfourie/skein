@@ -6,6 +6,7 @@ import { AlertTriangle, ArrowRight, Copy, HeartHandshake, Info, Link2, MessageSq
 import { useMemo } from 'react'
 import { findEntityReferences, findSpeakerLines } from '@shared/mutations'
 import { dataString } from '@shared/nodes'
+import { countProject, formatCount, readAloud } from '@shared/counts'
 import type { Entity, Project } from '@shared/schema'
 import { defaultOf, effectiveValue } from '@shared/values'
 import { useIssuesFor } from '../../hooks/useIssues'
@@ -28,6 +29,7 @@ export function EntitySheet({ entity }: { entity: Entity }) {
   const props = useMemo(() => (template ? sortedProperties(template) : []), [template])
   const references = useMemo(() => findEntityReferences(project, entity.id), [project, entity.id])
   const lines = useMemo(() => findSpeakerLines(project, entity.id), [project, entity.id])
+  const spoken = countProject(project).bySpeaker.get(entity.id)
   const focusNode = useProjectStore((s) => s.focusNode)
 
   if (!template) {
@@ -163,7 +165,7 @@ export function EntitySheet({ entity }: { entity: Entity }) {
         {lines.length > 0 && (
           <section className="mt-8">
             <h2 className="mb-2 text-2xs font-semibold uppercase tracking-wider text-faint">
-              Speaks in · {lines.length} line{lines.length === 1 ? '' : 's'}
+              Speaks in · {lines.length} line{lines.length === 1 ? '' : 's'} · {formatCount(spoken?.words ?? 0)} words · {readAloud(spoken?.words ?? 0)} aloud
             </h2>
             <ul className="flex flex-col gap-1">
               {lines.slice(0, 50).map(({ flowId, nodeId }) => {

@@ -243,6 +243,20 @@ shows every change first, and refuses any that would break a condition or action
 those in place, so everything that uses them follows. With a regular expression, `$1` in the
 replacement is the first group.
 
+### Word counts
+
+The project's inspector (click its name at the top of the explorer) has a **Words**
+section: how many lines and words the project has, how many words of choice text, and
+roughly how long the lines take to read aloud (at 150 words a minute). Below that, each
+character's share, largest first; click one to open them. **Download counts (.csv)** gives
+a row for each flow and character, handy for planning recording sessions or a translation
+quote.
+
+A flow's inspector, an entity's inspector and sheet, and the script view show their own
+counts. Lines are dialogue nodes with text; a placeholder like `{Player.Coins}` counts as
+one word. Choice text is counted on its own: it's written and translated, but usually not
+recorded.
+
 ### Problems
 
 The **Problems** tab (next to Search, with a count) lists every error and warning in the
