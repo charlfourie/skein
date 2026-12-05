@@ -1,4 +1,5 @@
 import { readFileSync } from 'fs'
+import { withoutPictures } from '../testing'
 import { produce } from 'immer'
 import { describe, expect, it } from 'vitest'
 import { attachImages } from '../entityMedia'
@@ -16,6 +17,7 @@ const image = (id: string, salt: number, name: string): Promise<MediaItem> =>
 function coffee(): { project: Project; pip: string } {
   const r = parseProject(readFileSync('src/renderer/src/demos/coffee-order.skein.json', 'utf8'))
   if (!r.ok) throw new Error(r.error)
+  withoutPictures(r.project)
   const pip = Object.values(r.project.entities).sort((a, b) => (a.id < b.id ? -1 : 1))[0].id
   return { project: r.project, pip }
 }

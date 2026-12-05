@@ -1,4 +1,5 @@
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'fs'
+import { withoutPictures } from '../shared/testing'
 import { base64ToBytes, createImageItem, removeUnusedMedia } from '../shared/media'
 import { tmpdir } from 'os'
 import { join } from 'path'
@@ -12,6 +13,7 @@ import { folderHash, folderIsUsable, readProjectFolder, writeProjectFolder } fro
 const coffee = () => {
   const r = parseProject(readFileSync('src/renderer/src/demos/coffee-order.skein.json', 'utf8'))
   if (!r.ok) throw new Error(r.error)
+  withoutPictures(r.project)
   return r.project
 }
 

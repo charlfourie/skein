@@ -221,7 +221,7 @@ See what's changed recently in the [changelog](CHANGELOG.md).
 | --- | --- |
 | [User guide](docs/GUIDE.md) | Templates, entities, flows, state, the expression language, time, export |
 | [Play and Explore](docs/PLAY.md) | Testing flows, start states, path exploration |
-| [Demos](docs/DEMOS.md) | The two demos and their full choice matrices |
+| [Demos](docs/DEMOS.md) | The two demos, their pictures, and their full choice matrices |
 | [Export format](docs/EXPORT.md) | The game export, and exactly how a story runs |
 | [Architecture](docs/ARCHITECTURE.md) | Code layout, project folders and files, and why they merge cleanly |
 | [Versions](docs/VERSIONING.md) | Editor, project and export versions, and what each one promises |

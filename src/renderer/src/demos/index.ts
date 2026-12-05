@@ -29,6 +29,7 @@ export const DEMOS: readonly Demo[] = [
       'Open the Explore tab and press Explore all paths to see every ending.',
       'In Start state, set Coins to 1 and play again: what changes?',
       'Click the hub “The menu” to see each choice’s text and settings.',
+      'Open Pip the Barista and drag inside her portrait to choose what shows. The canvas, Play and the script view follow.',
       'Try to break it! Odd wording, dead ends, anything that feels off.'
     ],
     text: coffeeOrder
@@ -45,6 +46,8 @@ export const DEMOS: readonly Demo[] = [
       'Open State › Relationships to see who trusts whom.',
       'Run Explore on each flow: there are five endings in all. Can you reach every one in Play?',
       'Click the tests count in the status bar (bottom right): saved tests re-check after every edit.',
+      'Items and places have pictures too, but only the crew show theirs on lines: compare the Portraits on nodes switch on each template.',
+      'Problems lists one picture nothing uses (an early van sketch). Delete unused tidies it away.',
       'Try to break it! Odd wording, dead ends, anything that feels off.'
     ],
     text: museumHeist

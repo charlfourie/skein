@@ -22,12 +22,14 @@ describe('project folders', () => {
   it('splits into project.json plus one file per flow (tests go with their flow), and loads back identically', () => {
     const p = heist()
     const files = splitProject(p)
-    expect(Object.keys(files).map((k) => k.replace(/\.[0-9a-f]{6}\.json$/, '.*.json')).sort()).toEqual([
+    expect(Object.keys(files).filter((k) => !k.startsWith('media/')).map((k) => k.replace(/\.[0-9a-f]{6}\.json$/, '.*.json')).sort()).toEqual([
       'flows/1-the-plan.*.json',
       'flows/2-the-heist.*.json',
       'flows/3-the-getaway.*.json',
       'project.json'
     ])
+    // The demo's pictures, one file each (the unused sketch too: it's still in the library).
+    expect(Object.keys(files).filter((k) => k.startsWith('media/'))).toHaveLength(Object.keys(p.media ?? {}).length)
     expect(Object.keys(files).filter((k) => k.startsWith('flows/'))).toHaveLength(3)
     const head = JSON.parse(files['project.json'])
     expect(head.flows).toBeUndefined()

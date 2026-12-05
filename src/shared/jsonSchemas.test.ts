@@ -42,6 +42,7 @@ describe('published JSON Schemas', () => {
     for (const p of projects) {
       expect(projectSchema(JSON.parse(JSON.stringify(p))), JSON.stringify(projectSchema.errors?.slice(0, 2))).toBe(true)
       for (const [path, text] of Object.entries(splitProject(p))) {
+        if (path.startsWith('media/')) continue // image bytes, not JSON
         const ok = path === 'project.json' ? projectSchema(JSON.parse(text)) : flowSchema(JSON.parse(text))
         expect(ok, `${path}: ${JSON.stringify((path === 'project.json' ? projectSchema : flowSchema).errors?.slice(0, 2))}`).toBe(true)
       }

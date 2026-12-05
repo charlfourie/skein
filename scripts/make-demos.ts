@@ -7,7 +7,7 @@
  *                              relationships, three chained flows, several endings
  */
 import dagre from '@dagrejs/dagre'
-import { mkdirSync, writeFileSync } from 'fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'fs'
 import {
   createEmptyProject,
   createEntity,
@@ -23,6 +23,8 @@ import {
 import { analyzeFlow } from '../src/shared/flowAnalysis'
 import { newId } from '../src/shared/ids'
 import { assignLineIds } from '../src/shared/lineIds'
+import { attachImages } from '../src/shared/entityMedia'
+import { createImageItem } from '../src/shared/media'
 import type { Flow, Project, PropertyDef } from '../src/shared/schema'
 import { parseRaw } from '../src/shared/parse'
 import { serializeProject } from '../src/shared/serialize'
@@ -543,9 +545,66 @@ function museumHeist(): Project {
   return project
 }
 
-mkdirSync(OUT, { recursive: true })
-seedIds(1)
-writeFileSync(`${OUT}/coffee-order.skein.json`, serializeProject(asCurrentFormat(withLineIds(coffeeOrder()))))
-seedIds(2)
-writeFileSync(`${OUT}/museum-heist.skein.json`, serializeProject(asCurrentFormat(withLineIds(museumHeist()))))
-console.log(`Wrote ${OUT}/coffee-order.skein.json and ${OUT}/museum-heist.skein.json`)
+// =============================================================================
+// Pictures: original art drawn for the demos (scripts/demo-art/*.svg, rendered to WebP)
+// =============================================================================
+const ART = 'scripts/demo-art'
+
+interface Pictures {
+  /** Entity technical name → its portrait and strip images: [art file, name in Skein]. */
+  entities: Record<string, { portrait?: [string, string]; images?: Array<[string, string]> }>
+  /** In the library but on no entity: shows up in Problems as a note (Delete unused). */
+  unused?: Array<[string, string]>
+}
+
+async function picture(file: string, name: string) {
+  const bytes = new Uint8Array(readFileSync(`${ART}/${file}.webp`))
+  return createImageItem({ id: newId(), name, type: 'image/webp', width: 256, height: 256, bytes })
+}
+
+/** Added after everything else, so the pictures' ids don't shift the rest of the demo's. */
+async function withPictures(project: Project, pictures: Pictures): Promise<Project> {
+  const byName = new Map(Object.values(project.entities).map((e) => [e.technicalName, e.id]))
+  for (const [tech, { portrait, images }] of Object.entries(pictures.entities)) {
+    const id = byName.get(tech)
+    if (!id) throw new Error(`No entity ${tech}`)
+    if (portrait) attachImages(project, id, [await picture(...portrait)], 'portrait')
+    if (images) attachImages(project, id, await Promise.all(images.map((i) => picture(...i))), 'images')
+  }
+  for (const u of pictures.unused ?? []) {
+    const item = await picture(...u)
+    project.media = { ...project.media, [item.id]: item }
+  }
+  return project
+}
+
+async function main(): Promise<void> {
+  mkdirSync(OUT, { recursive: true })
+  seedIds(1)
+  const coffee = await withPictures(asCurrentFormat(withLineIds(coffeeOrder())), {
+    entities: {
+      Pip: { portrait: ['pip', 'Pip, behind the counter'], images: [['cafe-sketch', 'The café counter']] },
+      You: { portrait: ['you', 'You, in your best scarf'] }
+    }
+  })
+  writeFileSync(`${OUT}/coffee-order.skein.json`, serializeProject(coffee))
+  seedIds(2)
+  const heist = await withPictures(asCurrentFormat(withLineIds(museumHeist())), {
+    entities: {
+      Rook: { portrait: ['rook', 'Rook'] },
+      Juni: { portrait: ['juni', 'Juni, headset on'] },
+      Bruno: { portrait: ['bruno', 'Bruno'] },
+      Vex: { portrait: ['vex', 'Madame Vex'] },
+      Gustav: { portrait: ['gustav', 'Gustav (and Biscuit’s tail)'] },
+      Blueprints: { portrait: ['blueprints', 'Blueprints'] },
+      JadeMonkey: { portrait: ['jade-monkey', 'The Jade Monkey'] },
+      GrandGallery: { portrait: ['grand-gallery', 'The Grand Gallery by moonlight'] },
+      GetawayVan: { portrait: ['getaway-van', 'The flower van'] }
+    },
+    unused: [['van-first-sketch', 'Van, first idea']]
+  })
+  writeFileSync(`${OUT}/museum-heist.skein.json`, serializeProject(heist))
+  console.log(`Wrote ${OUT}/coffee-order.skein.json and ${OUT}/museum-heist.skein.json`)
+}
+
+void main()

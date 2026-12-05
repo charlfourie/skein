@@ -1,4 +1,5 @@
 import { readFileSync } from 'fs'
+import { withoutPictures } from './testing'
 import { produce } from 'immer'
 import { describe, expect, it } from 'vitest'
 import {
@@ -25,6 +26,7 @@ const OTHER = new Uint8Array([...PNG, 0])
 const coffee = (): Project => {
   const r = parseProject(readFileSync('src/renderer/src/demos/coffee-order.skein.json', 'utf8'))
   if (!r.ok) throw new Error(r.error)
+  withoutPictures(r.project)
   return r.project
 }
 

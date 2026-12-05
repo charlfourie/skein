@@ -1,3 +1,9 @@
 * text=auto eol=lf
 # Skein project files are always written with LF; keep git from rewriting them on Windows.
 *.skein.json text eol=lf
+# Images are binary: never touch their line endings or try to diff them as text.
+*.webp binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary

@@ -5,6 +5,7 @@
       "id": "0a1943b8-de62-44b6-b829-ef96c400b453",
       "name": "You",
       "order": 1,
+      "portraitId": "bf396810-53ab-4e12-97f5-5556a4a9cddf",
       "technicalName": "You",
       "templateId": "26ef41ca-b9e2-4938-b43c-0c7924179f49",
       "values": {}
@@ -12,8 +13,12 @@
     "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63": {
       "folderId": null,
       "id": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
+      "imageIds": [
+        "582344cc-8656-4b56-ba6e-e815c31ec0b8"
+      ],
       "name": "Pip the Barista",
       "order": 0,
+      "portraitId": "898bcf78-90b0-4980-85cb-aa85b0fbb062",
       "technicalName": "Pip",
       "templateId": "26ef41ca-b9e2-4938-b43c-0c7924179f49",
       "values": {
@@ -795,6 +800,41 @@
   },
   "folders": {},
   "format": "skein.project",
+  "media": {
+    "582344cc-8656-4b56-ba6e-e815c31ec0b8": {
+      "data": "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",
+      "file": "media/the-cafe-counter.fc2f1e45.webp",
+      "hash": "fc2f1e45a6d7ff5be2fb99daac923ede363034bab26bdcc040122f8eae8f4765",
+      "height": 256,
+      "id": "582344cc-8656-4b56-ba6e-e815c31ec0b8",
+      "kind": "image",
+      "name": "The café counter",
+      "type": "image/webp",
+      "width": 256
+    },
+    "898bcf78-90b0-4980-85cb-aa85b0fbb062": {
+      "data": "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",
+      "file": "media/pip-behind-the-counter.f6219afb.webp",
+      "hash": "f6219afb2caae6696c26a5956f7e38399b5d40b9347ab3a3c9cbd0b3d2065a2c",
+      "height": 256,
+      "id": "898bcf78-90b0-4980-85cb-aa85b0fbb062",
+      "kind": "image",
+      "name": "Pip, behind the counter",
+      "type": "image/webp",
+      "width": 256
+    },
+    "bf396810-53ab-4e12-97f5-5556a4a9cddf": {
+      "data": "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",
+      "file": "media/you-in-your-best-scarf.89728c30.webp",
+      "hash": "89728c30c89dae9a5973f116444235cccf97a9abb1c3ab78023677f07277ad8e",
+      "height": 256,
+      "id": "bf396810-53ab-4e12-97f5-5556a4a9cddf",
+      "kind": "image",
+      "name": "You, in your best scarf",
+      "type": "image/webp",
+      "width": 256
+    }
+  },
   "meta": {
     "createdAt": "2026-01-01T00:00:00.000Z",
     "description": "A tiny branching conversation about spending coins. You start with 5 coins (shown at the top of the Play panel). Order anything on the menu: a condition checks you can pay, and if you can't, Pip tells you what it costs and how much you have, and you pick again. Water is always free. After each order Pip asks \"anything else?\" and the jump loops back to the menu. On the way out there's a tip jar, with the same check if you offer more than you have.",

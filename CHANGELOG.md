@@ -33,6 +33,10 @@ In progress on `next`. Project format 9 (see [VERSIONING.md](docs/VERSIONING.md)
   takes `--include-media`. Like tags these are optional extras, so the export format stays
   at version 5 and older runtimes keep working. The C# runtime adds `SkeinEntity.Portrait`
   and `SkeinEntity.Images`, checked by the conformance kit.
+- **Pictures in the demos.** Both demos come with original portraits (Pip and You; the
+  heist crew, Vex and Gustav) and pictures of items and places, and the Things to try
+  lists point them out. The heist also carries one unused sketch, so Problems' **Delete
+  unused** has something to tidy.
 - **A media library, in the project format.** Projects can now hold images for
   portraits and images on entities. In a project folder
   each image is a file in `media/`, named after its content, so the same image is stored

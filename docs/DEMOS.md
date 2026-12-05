@@ -19,6 +19,20 @@ nothing to pick.
 The tables below were produced by playing the exported demos through Skein's reference runtime.
 Regenerate the demos with `npm run make:demos`.
 
+## Pictures
+
+Both demos show portraits and images (Phase 10). The art is original, drawn for the demos
+as SVG in [`scripts/demo-art`](../scripts/demo-art) and rendered to small 256 px WebP files,
+which `npm run make:demos` embeds in the demo files.
+
+- **The Coffee Order:** Pip and You have portraits, shown on their lines, in Play and in
+  the script view. Pip also has a picture of the café counter on her image strip.
+- **The Museum Heist:** the whole crew, Madame Vex and Gustav have portraits. So do the
+  blueprints, the Jade Monkey, the Grand Gallery and the getaway van, but Item and Location
+  templates leave **Portraits on nodes** off, so theirs show in the explorer and on their
+  sheets, never on lines. One picture, an early sketch of the van, isn't on any entity:
+  Problems lists it as a note, so **Delete unused** has something to tidy.
+
 ## The Coffee Order (simple)
 
 You start with **5 coins**. After each order Pip asks "Anything else?" (and tells you how many
