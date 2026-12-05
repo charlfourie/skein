@@ -129,6 +129,7 @@ export function ExploreTab({ file, flowId, onReplay }: { file: ExportFile; flowI
 }
 
 function Report({ flowId, report, file, ms, onReplay }: { flowId: string; report: ExploreReport; file: ExportFile; ms: number; onReplay(e: PathExample): void }) {
+  const timeOn = useProjectStore((s) => s.project?.state.time.enabled !== false)
   const focusNode = useProjectStore((s) => s.focusNode)
   const flow = file.flows[flowId]
   const total = Object.keys(flow?.nodes ?? {}).length
@@ -250,7 +251,7 @@ function Report({ flowId, report, file, ms, onReplay }: { flowId: string; report
         </section>
       )}
 
-      {report.times.length > 0 && (
+      {timeOn && report.times.length > 0 && (
         <p className="text-2xs text-faint">
           Paths end on {report.times.slice(0, 4).map((t) => `${t.label} (${t.count.toLocaleString()})`).join(', ')}
           {report.times.length > 4 ? ', …' : ''}.

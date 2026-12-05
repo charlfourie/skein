@@ -264,8 +264,9 @@ export function buildExport(project: Project, options: ExportOptions = {}): Expo
     }
   }
 
+  // With time off, rules never run (nothing makes time pass), so none are exported.
   const rules: ExportRule[] = Object.values(project.state.rules)
-    .filter((r) => r.enabled)
+    .filter((r) => r.enabled && project.state.time.enabled !== false)
     .sort((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1))
     .map((r) => {
       const ctx = { selfTemplateId: r.forEachTemplateId, allowAdvance: false }

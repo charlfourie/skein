@@ -1,5 +1,5 @@
 import { ExprText } from '../defs/ExprText'
-import { formatDuration } from '@shared/time'
+import { formatDuration, timeEnabled } from '@shared/time'
 import { motion } from 'framer-motion'
 import { AlertTriangle, ArrowRightCircle, Clock, Crosshair, FileText, Flag, FlaskConical, Lock, Play, RotateCcw, SkipForward, Undo2, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -330,10 +330,14 @@ function PlayTab({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-1">
-        <span className="flex items-center gap-1.5 rounded-md bg-raised px-2 py-1 text-xs tabular-nums text-fg" title="Time in the story">
-          <Clock size={12} className="text-muted" /> {time}
-        </span>
-        <IconButton size="sm" icon={ArrowRightCircle} label="Advance time one phase (as a game clock would)" onClick={() => act((s) => s.advance(1))} />
+        {timeEnabled(project) && (
+          <>
+            <span className="flex items-center gap-1.5 rounded-md bg-raised px-2 py-1 text-xs tabular-nums text-fg" title="Time in the story">
+              <Clock size={12} className="text-muted" /> {time}
+            </span>
+            <IconButton size="sm" icon={ArrowRightCircle} label="Advance time one phase (as a game clock would)" onClick={() => act((s) => s.advance(1))} />
+          </>
+        )}
         <div className="flex-1" />
         <IconButton size="sm" icon={Undo2} label="Step back (Backspace)" disabled={!session.canStepBack} onClick={() => replace(session.stepBack())} />
         <IconButton size="sm" icon={SkipForward} label="Skip to the next choice (Shift+Enter)" disabled={session.ended} onClick={() => act((s) => s.skipToChoice())} />

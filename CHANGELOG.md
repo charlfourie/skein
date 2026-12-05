@@ -7,6 +7,13 @@ What's new in Skein, newest first. Dates are when the work landed on `main`.
 In progress on `next`. Project format 9 (see [VERSIONING.md](docs/VERSIONING.md)).
 
 ### Added
+- **Story time on or off.** A **Story time** switch in the project's settings. Off,
+  nothing takes time, rules don't run, `Time` can't be used in expressions (Problems says
+  so if a line still does), no rules are exported, and the editor hides everything about
+  time: the Time & rules page, the clock and time in Play and Start state, and the time
+  settings on nodes. Settings and rules are kept for when it's turned back on. New
+  projects start with it off; existing projects keep it on (`state.time.enabled`, part of
+  format 9). The Coffee Order demo now shows a project without time.
 - **Word and line counts.** The project inspector has a **Words** section: lines, words
   in lines, choice words, and roughly how long it all takes to read aloud, then each
   character's share (click one to open them) and **Download counts (.csv)**, a row per

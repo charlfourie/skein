@@ -50,7 +50,10 @@ export async function guardUnsaved(): Promise<boolean> {
 
 export async function newProject(): Promise<void> {
   if (!(await guardUnsaved())) return
-  store().loadProject(createEmptyProject('Untitled Project'), null)
+  const project = createEmptyProject('Untitled Project')
+  // Most stories don't need story time: new projects start with it off (one switch in the project's settings turns it on).
+  project.state.time.enabled = false
+  store().loadProject(project, null)
 }
 
 /** Open a project: a known path (Recent), or pick one — a folder where the browser supports it, else a file. */

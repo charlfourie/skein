@@ -28,8 +28,7 @@ import {
   updateActivity,
   updateDef,
   updateRule,
-  type DefScope
-} from '../../store/ops'
+  type DefScope, setTimeEnabled } from '../../store/ops'
 import { useProjectStore, type StateDocId } from '../../store/projectStore'
 import { DefCard } from '../defs/DefCard'
 import { ExpressionField } from '../defs/ExpressionField'
@@ -77,7 +76,17 @@ export function StateDoc({ id }: { id: StateDocId }) {
         <p className="mt-3 text-sm leading-relaxed text-muted">{meta.blurb}</p>
         {id === 'world' && <WorldVariables project={project} />}
         {id === 'relationships' && <Relationships project={project} />}
-        {id === 'time' && <TimeAndRules project={project} />}
+        {id === 'time' && (
+          <>
+            <div className="mt-4 flex items-center justify-between gap-3 rounded-lg border border-line bg-panel/50 px-3 py-2">
+              <p className="text-xs text-muted">Don’t need time in this story? Turning it off hides this page and everything about time. Your settings are kept.</p>
+              <Button variant="ghost" onClick={() => setTimeEnabled(false)}>
+                Turn off story time
+              </Button>
+            </div>
+            <TimeAndRules project={project} />
+          </>
+        )}
         {id === 'tags' && <TagsPage project={project} />}
       </div>
     </div>

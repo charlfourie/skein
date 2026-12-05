@@ -25,6 +25,7 @@ describe('problems', () => {
       line.data.requires = 'Player.Coin > 1'
       flow.nodes.lonely = { id: 'lonely', type: 'dialogue', position: { x: 0, y: 9999 }, data: { text: 'Hello?', lineId: 'ORDER_lonely' } }
       d.state.rules.r1 = { id: 'r1', name: 'Broken', order: 0, enabled: true, trigger: 'day', phaseId: null, forEachTemplateId: null, condition: 'Nope.Nothing', effects: '' }
+      delete d.state.time.enabled // the café demo has story time off; rules only matter with it on
     })
     const tests = Object.fromEntries(runStoryTests(p).map((r) => [r.testId, r]))
     const list = collectProblems(p, { tests })

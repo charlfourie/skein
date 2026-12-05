@@ -269,6 +269,10 @@ export function validateProject(project: Project): IssueMap {
     }
   }
 
+  // Time switched off: its settings and rules are kept but unused, so they have nothing to report.
+  if (project.state.time.enabled === false) {
+    for (const id of ['state:time', ...Object.keys(project.state.rules), ...Object.keys(project.state.time.phases)]) issues.delete(id)
+  }
   cache.set(project, issues)
   return issues
 }

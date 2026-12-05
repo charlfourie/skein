@@ -151,6 +151,7 @@ function coffeeOrder(): Project {
     'Demo · The Coffee Order',
     `A tiny branching conversation about spending coins. You start with 5 coins (shown at the top of the Play panel). Order anything on the menu: a condition checks you can pay, and if you can't, Pip tells you what it costs and how much you have, and you pick again. Water is always free. After each order Pip asks "anything else?" and the jump loops back to the menu. On the way out there's a tip jar, with the same check if you offer more than you have.`
   )
+  project.state.time.enabled = false // the café needs no clock: shows a project with story time off
   const character = createTemplate(newId(), 'Character', 'Character', null, 0, '#818cf8', 'user')
   const bio = prop('Bio', 'longText', 0)
   character.properties[bio.id] = bio

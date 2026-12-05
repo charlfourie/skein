@@ -12,7 +12,8 @@ import { useIssuesFor } from '../../hooks/useIssues'
 import { cx } from '../../lib/cx'
 import { TEMPLATE_ICONS, templateIcon } from '../../lib/meta'
 import { folderPath } from '../../lib/tree'
-import { renameItem, setLinePrefix, updateEntityTechnicalName, updateMeta, updateTemplate } from '../../store/ops'
+import { renameItem, setLinePrefix, setTimeEnabled, updateEntityTechnicalName, updateMeta, updateTemplate } from '../../store/ops'
+import { timeEnabled } from '@shared/time'
 import { cleanLinePrefix, defaultLinePrefix, isDialogue, lineIdOf, linePrefixOf } from '@shared/lineIds'
 import { stateUsage } from '@shared/expr/usage'
 import { useProjectStore, type Selection, type StateDocId } from '../../store/projectStore'
@@ -107,6 +108,17 @@ function ProjectInspector({ project }: { project: Project }) {
           onCommit={(description) => updateMeta({ description })}
         />
       </FieldLabel>
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-xs text-fg">Story time</p>
+          <p className="text-2xs leading-snug text-faint">
+            {timeEnabled(project)
+              ? 'Days, phases and a clock that lines and actions move on, and rules that run as time passes. Turn off to hide all of it.'
+              : 'Off: nothing takes time and the editor leaves time out. Turn on for days, phases, a clock and rules.'}
+          </p>
+        </div>
+        <Toggle checked={timeEnabled(project)} onChange={(on) => setTimeEnabled(on)} label="Story time" />
+      </div>
       <Group title="Identity">
         <ReadOnly label="Project ID" value={meta.id} mono copyable />
         <ReadOnly label="Created" value={formatDate(meta.createdAt)} />
@@ -121,7 +133,7 @@ function ProjectInspector({ project }: { project: Project }) {
             ['Entities', Object.keys(project.entities).length],
             ['World variables', Object.keys(project.state.variables).length],
             ['Relationships', Object.keys(project.state.relationships).length],
-            ['Rules', Object.keys(project.state.rules).length]
+            ...(timeEnabled(project) ? ([['Rules', Object.keys(project.state.rules).length]] as Array<[string, number]>) : [])
           ]}
         />
       </Group>

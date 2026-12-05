@@ -855,6 +855,7 @@
     "rules": {},
     "time": {
       "dayStart": 300,
+      "enabled": false,
       "phases": {
         "30dd1741-0af0-46d6-9cc7-4b7c97843499": {
           "id": "30dd1741-0af0-46d6-9cc7-4b7c97843499",

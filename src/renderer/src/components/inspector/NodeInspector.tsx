@@ -1,5 +1,5 @@
 import { CONDITION_NODE_CTX } from '@shared/expr/sites'
-import { formatDuration, nodeTakes } from '@shared/time'
+import { formatDuration, nodeTakes, timeEnabled } from '@shared/time'
 import { motion } from 'framer-motion'
 import { ArrowRight, ChevronDown, ChevronUp, Crosshair, SlidersHorizontal, Trash2 } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
@@ -142,7 +142,7 @@ export function NodeInspector({ project, flowId, nodeId }: { project: Project; f
                 project={project}
                 value={dataString(node, 'requires')}
                 mode="condition"
-                placeholder="e.g. Time.Phase is Night"
+                placeholder={timeEnabled(project) ? 'e.g. Time.Phase is Night' : 'e.g. Player.Coins >= 3'}
                 onCommit={(requires) => patch({ requires })}
               />
             </FieldLabel>
@@ -497,7 +497,7 @@ function NodeLink({ label, onClick }: { label: string; onClick(): void }) {
 /** How long the story spends here: an activity, an own length, or (lines) the time to say it. */
 function TimeTaken({ project, flowId, nodeId }: { project: Project; flowId: string; nodeId: string }) {
   const node = project.flows[flowId]?.nodes[nodeId]
-  if (!node) return null
+  if (!node || !timeEnabled(project)) return null
   const patch = (p: Record<string, unknown>) => updateNodeData(flowId, nodeId, p)
   const activities = Object.values(project.state.time.activities ?? {}).sort((a, b) => a.order - b.order)
   const takes = nodeTakes(project, node)

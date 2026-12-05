@@ -22,6 +22,11 @@ export interface ClockSettings {
   dayStart: number
 }
 
+/** Whether the project uses story time (days, phases, the clock, rules). Absent means on, as it always was. */
+export function timeEnabled(project: Pick<Project, 'state'>): boolean {
+  return project.state.time.enabled !== false
+}
+
 /** The project's clock: lengths of phases that don't set one split what's left of the day evenly. */
 export function clockOf(project: Project): ClockSettings {
   const phases = Object.values(project.state.time.phases).sort((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1))
@@ -92,6 +97,7 @@ export type TakesSource = 'override' | 'activity' | 'speech'
  * project's speaking rate. Null when it takes no time.
  */
 export function nodeTakes(project: Project, node: FlowNode): { minutes: number; source: TakesSource; activity?: string } | null {
+  if (!timeEnabled(project)) return null
   const own = node.data.takes
   if (typeof own === 'number' && own >= 0) return own > 0 ? { minutes: wholeSeconds(own), source: 'override' } : null
   const activityId = dataRef(node, 'activityId')

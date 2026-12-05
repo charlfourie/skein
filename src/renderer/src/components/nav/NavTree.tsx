@@ -448,7 +448,7 @@ function StateSection() {
         </button>
       </div>
       <Collapse open={open}>
-        {(Object.keys(STATE_DOCS) as StateDocId[]).filter((doc) => doc !== 'tags').map((doc) => {
+        {(Object.keys(STATE_DOCS) as StateDocId[]).filter((doc) => doc !== 'tags' && (doc !== 'time' || project.state.time.enabled !== false)).map((doc) => {
           const meta = STATE_DOCS[doc]
           const Icon = meta.icon
           const isSelected = selection?.kind === 'state' && selection.id === doc

@@ -1,3 +1,4 @@
+import { timeEnabled } from '@shared/time'
 import { Bookmark, Dices, RotateCcw, Save, Trash2 } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import type { ExportResult } from '@shared/export/build'
@@ -54,6 +55,7 @@ export function StartStateTab({ project, build }: { project: Project; build: Exp
 
       <ScenarioBar project={project} build={build} changed={changed} />
 
+      {timeEnabled(project) && (
       <section className="rounded-lg border border-line bg-bg/40 p-2.5">
         <h3 className="mb-2 text-2xs font-semibold uppercase tracking-wider text-faint">Time</h3>
         <div className="flex items-center gap-2">
@@ -72,6 +74,7 @@ export function StartStateTab({ project, build }: { project: Project; build: Exp
           )}
         </div>
       </section>
+      )}
 
       {dice && (
         <section className="rounded-lg border border-line bg-bg/40 p-2.5">

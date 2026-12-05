@@ -82,6 +82,8 @@ export interface Env {
   phaseType: VType
   /** Node tags (for Seen.Tag / Visits.Tag): tag → the node carrying it. The first one wins if a tag is reused. */
   tags: Map<string, { flowId: string; nodeId: string }>
+  /** The project has story time switched off: Time can't be read or advanced. */
+  timeOff: boolean
   cache: Map<string, CompileResult>
 }
 
@@ -92,6 +94,8 @@ export function nodeTag(data: Record<string, unknown>): string | null {
 }
 
 const envCache = new WeakMap<Project, Env>()
+
+const TIME_OFF = 'Time is switched off for this project. Turn on “Story time” in the project’s settings to use it.'
 
 export function getEnv(project: Project): Env {
   const cached = envCache.get(project)
@@ -123,6 +127,7 @@ export function getEnv(project: Project): Env {
       options: phases.map((p) => ({ id: p.id, label: p.label, technicalName: p.technicalName || toTechnicalName(p.label) }))
     },
     tags,
+    timeOff: project.state.time.enabled === false,
     cache: new Map()
   }
   envCache.set(project, env)
@@ -297,6 +302,7 @@ class Checker {
 
     // Time
     if (head.name === 'Time') {
+      if (this.env.timeOff) throw new CheckError(TIME_OFF, head.start, member.end)
       if (member.name === 'Day') return { ref: { kind: 'time', field: 'day' }, type: { t: 'number', integer: true }, writable: false, readonlyReason: 'time', label: 'Time.Day' }
       if (member.name === 'Phase') return { ref: { kind: 'time', field: 'phase' }, type: this.env.phaseType, writable: false, readonlyReason: 'time', label: 'Time.Phase' }
       if (member.name === 'Hour') return { ref: { kind: 'time', field: 'hour' }, type: { t: 'number', integer: true }, writable: false, readonlyReason: 'time', label: 'Time.Hour' }
@@ -476,6 +482,7 @@ class Checker {
   }
 
   statement(s: Statement): BoundStatement {
+    if ((s.kind === 'pass' || s.kind === 'advance') && this.env.timeOff) throw new CheckError(TIME_OFF, s.start, s.end)
     if (s.kind === 'pass') {
       if (this.ctx.allowAdvance === false) throw new CheckError('Rules can’t pass time (that would trigger more rules).', s.start, s.end)
       this.refs.push({ kind: 'time', field: 'phase' })

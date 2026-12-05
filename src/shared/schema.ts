@@ -340,7 +340,13 @@ export const StateSchema = z
         dayStart: z.number().finite().min(0).max(1439).optional(),
         /** Dialogue lines take time to speak: words per minute. Absent or 0: lines take no time. */
         speakingRate: z.number().finite().min(0).optional(),
-        activities: z.record(ActivitySchema).optional()
+        activities: z.record(ActivitySchema).optional(),
+        /**
+         * Format 9: whether story time is used at all. Off: nothing takes time, rules never
+         * run, Time can't be read or advanced, and the editor hides everything about time.
+         * The settings are kept, so switching it back on restores them. Absent = on.
+         */
+        enabled: z.boolean().optional()
       })
       .passthrough()
       .default({}),

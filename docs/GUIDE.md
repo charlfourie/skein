@@ -335,6 +335,14 @@ Time.Hour >= 22                     # the time of day: Time.Hour, Time.Minute
 
 ## Time
 
+**Story time is a switch.** Many stories don't need a clock, so a new project starts with
+**Story time** off (in the project's settings: click its name at the top of the explorer).
+Off, nothing takes time, rules don't run, `Time` can't be used in conditions or actions,
+and the editor leaves time out everywhere: no Time & rules page, no clock in Play, no
+"takes" on nodes. Your phases, activities and rules are kept, so turning it back on brings
+them all back. Projects made before the switch existed keep time on. The Coffee Order demo
+has it off; the Museum Heist has it on.
+
 **Time passes by itself.** Each phase has a length (Night = 9h) and the day starts at a
 time you set. Activities take time: name them in **Time & rules** ("Repair the radio:
 2h") and give a node an activity, or type how long it takes. Spoken lines take as long

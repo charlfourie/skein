@@ -564,6 +564,19 @@ export function setPhaseMinutes(id: string, minutes: number | null): void {
   })
 }
 
+/**
+ * Story time on or off. Off keeps every time setting and rule, but nothing takes
+ * time, rules don't run, Time can't be used in expressions, and the editor hides
+ * it all; on brings it back as it was.
+ */
+export function setTimeEnabled(on: boolean): void {
+  edit(on ? 'Turn on story time' : 'Turn off story time', (p) => {
+    if (on) delete p.state.time.enabled
+    else p.state.time.enabled = false
+  })
+  if (!on && store().selection?.kind === 'state' && (store().selection as { id: string }).id === 'time') store().select({ kind: 'project' })
+}
+
 export function setClock(patch: { dayStart?: number | null; startMinute?: number | null; speakingRate?: number | null }): void {
   edit('Edit clock', (p) => {
     const t = p.state.time as Record<string, unknown>
