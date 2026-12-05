@@ -182,8 +182,8 @@ read which files, so a game never breaks when the editor updates.
 
 ## 🗺️ Roadmap
 
-Skein is built in reviewed phases. Phases 1 to 9 and the 9.x tester-feedback release built the editor, its first
-runtimes, the tools to play and test a story, a format ready for teams, voice and translation, and a comfortable way to write in it. The next ones add media, localisation and structure, then take it to every engine.
+Skein is built in reviewed phases. Phases 1 to 10 and the 9.x tester-feedback release built the editor, its first
+runtimes, the tools to play and test a story, a format ready for teams, voice and translation, a comfortable way to write in it, and pictures, counts and review scripts. The next ones add localisation and structure, then take it to every engine.
 
 | | Phase | Status |
 | --- | --- | --- |
@@ -193,7 +193,8 @@ runtimes, the tools to play and test a story, a format ready for teams, voice an
 | ✅ | **8 · Format foundations:** one file per flow, line IDs, variables inside lines, comments on nodes, a versioning policy, a published JSON Schema and a shared conformance kit for every runtime | Done |
 | ✅ | **9 · Writer's workflow:** project-wide search with find and replace, a Problems panel listing every error, warning and failing test, copy and paste of nodes between flows and projects, autosave with recovery after a crash, quick line entry (Enter adds the next line, alternating speakers), a script view that reads and edits a flow as a screenplay, and pasting screenplay text to create nodes | Done |
 | ✅ | **9.x · Tester feedback:** fixes and improvements from Skein's first outside testers: each choice with its own text, Only once and requirement; tags for entities; hubs that keep asking and fall back when choices run out; step back, skip, Start at and log downloads in Play; right-click copy and paste, select before/after and align on the canvas (see the [changelog](CHANGELOG.md)) | Done |
-| 🟡 | **10 · Media and voice (in progress on `next`):** done: portraits and images on entities (on nodes, in Play, in Problems and in the export), word and line counts per character and flow, a review script for table reads and recording (print it, or type notes and send them back), and a story time switch. Still to come: voice preview with the browser's built-in speech | Now |
+| ✅ | **10 · Pictures, counts and review scripts:** portraits and images on entities (on nodes, in Play, in Problems and in the export, with the image files beside it), word and line counts per character and flow, a review script for table reads and recording (print it, or type notes and send them back), a story time switch, and a front page for the site | Done |
+| 🟡 | **10.x · Voice preview:** hear lines read aloud with the browser's built-in speech, in Play and the script view | Next |
 | ⬜ | **11 · Localisation:** translator export and import keyed by line ID, translation states that mark a line outdated when its source changes, and proofreading in the same language | Planned |
 | ⬜ | **12 · Structure and navigation:** nested flows you open by double-clicking, a 2D location map editor, favourites, a list of what jumps or calls into each flow, and a light theme | Planned |
 | ⬜ | **13 · Unity, production-ready:** an installable Unity package, an importer that checks exports, configurable components, a sample scene and Unity Localization support | Planned |

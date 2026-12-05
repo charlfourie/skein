@@ -5,13 +5,13 @@ promise about what keeps working.
 
 | Editor | Project format | Export format | Notes |
 | --- | --- | --- | --- |
-| 0.10.0-dev | 9 | 5 | Phase 10, in progress on `next`: a media library, portraits and images on entities (stored in `media/` in a project folder, inside the file otherwise); exports name each entity's pictures, an optional extra that doesn't raise the export version |
+| 0.10.0 | 9 | 5 | Phase 10: portraits and images on entities (a media library, stored in `media/` in a project folder, inside the file otherwise; exports name each entity's pictures, an optional extra that doesn't raise the export version), the story time switch (`state.time.enabled`) and template portrait switch (`portraits`), word counts and review scripts |
 | 0.9.1 | 8 | 5 | Tester feedback: choices belong to connections (own text, Only once, Requires), tags for entities, hubs keep asking and fall back, Start at in Play, Play panel and inspector fixes |
 | 0.9.0 | 7 | 4 | Phase 9: search and replace, Problems, copy and paste, recovery, quick line entry, script view, scene paste |
 | 0.8.0 | 7 | 4 | Phase 8: project folders, line IDs, variables inside lines, comments |
 | 0.1.0 | 6 | 3 | Phases 1 to 7 (before the editor version was kept up to date) |
 
-## The editor (`0.10.0-dev`)
+## The editor (`0.10.0`)
 
 The app itself, shown in the status bar. Until 1.0 the minor number is the last
 finished phase of the [roadmap](../README.md#%EF%B8%8F-roadmap), and the patch

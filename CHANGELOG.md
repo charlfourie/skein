@@ -2,9 +2,12 @@
 
 What's new in Skein, newest first. Dates are when the work landed on `main`.
 
-## Unreleased · 0.10.0 · Phase 10: media and voice
+## 2026-12-05 · 0.10.0 · Phase 10: pictures, counts and review scripts
 
-In progress on `next`. Project format 9 (see [VERSIONING.md](docs/VERSIONING.md)).
+Project format 9; the export stays at version 5, so games don't need a new runtime (see
+[VERSIONING.md](docs/VERSIONING.md)). Projects saved by this version can't be opened by
+0.9.x; opening an older project offers a backup first, as before. Voice preview, the last
+Phase 10 item, follows in a small update; recorded voice is parked for later.
 
 ### Added
 - **A script for review.** The export dialog (Ctrl+E) has a second tab, **Script for
