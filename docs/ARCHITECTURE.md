@@ -27,14 +27,16 @@ src/
     expr/usage.ts      Where each piece of state is used
     expr/template.ts   Variables inside lines ({Player.Coins})
     search.ts      Project-wide search, and replace plans that refuse to break expressions
-    problems.ts    Every error, warning and failing test, for the Problems panel
+    problems.ts    Every error, warning, note and failing test, for the Problems panel
+    media.ts       The media library: file names from content hashes, base64, unused images
+    entityMedia.ts Portraits and images on entities: attach, focus, reorder, which to show
     clipboard.ts   Copy and paste of nodes as JSON (new ids, names matched across projects)
     quickEntry.ts  Quick line entry: next line, choice beside, speakers, free-space placement
     script.ts      A flow read as a script (reading order, branches), and its printable page
     screenplay.ts  Reading a pasted scene (NAME: text, cues, > choices) and adding it as lines
     play/explore.ts    Path explorer: every sequence of choices and dice through a flow
     play/storyTests.ts Story tests: scenarios, recorded routes, every-path checks
-    export/            Game export: format types, builder, reference runtime
+    export/            Game export: format types, builder, reference runtime, the media an export names
     factory.ts     Constructors for new projects, flows and folders
     bridge.ts      The typed `window.api` contract: picking, reading and writing files
   node/          File access for the command-line tools (export, test:story)
@@ -51,6 +53,8 @@ src/
     components/defs/        Shared definition cards and the live-checked expression field
     lib/projectIO.ts        New / Open / Save / Save As / Reload flows
     lib/recovery.ts         Recovery copies of unsaved changes (IndexedDB), and restoring them
+    lib/imageImport.ts      Dropped and pasted files → media entries (scaled down for single files)
+    lib/mediaUrls.ts        Object URLs for showing images, cached by hash, released on close
     components/script/      Script view and the Paste a scene preview
     components/search/, problems/  The Search and Problems tabs of the left panel
     components/             Shell, NavTree, Workspace (React Flow), Inspector, Welcome
@@ -88,8 +92,10 @@ exactly the same object in one file.
 **Images** (format 9) go in `media/<name>.<hash>.<ext>`, where the hash is the start of
 the image's sha-256. The same image added twice is one file, two people adding
 different images never clash, and renaming an image in Skein never renames its file. A
-media file that's already on disk is never rewritten, and Skein never deletes one: a
-file nothing uses any more is left for you to remove. If an image's file is missing (it
+media file that's already on disk is never rewritten, and Skein never deletes one on its
+own. **Delete unused** in Problems takes unused entries out of the project and hands their
+file names to the next save (`planWrite`'s `pruneMedia`), which deletes exactly those
+files, and only if nothing uses them by then. If an image's file is missing (it
 wasn't committed, say), the project still opens and that image shows as missing. In a
 single `.skein.json` the bytes are kept inside the media entry, as base64. In memory
 they always are, so undo, recovery and copy and paste need nothing special.
@@ -218,3 +224,7 @@ Add to the repository that holds your `.skein.json` files:
 *.skein.json text eol=lf
 *.skein/media/** binary
 ```
+
+Image files are binary, so git can't merge two different edits to the same one. Because
+each file is named after its content, that only happens if two people commit different
+bytes under the same name, which in practice means never.

@@ -37,6 +37,8 @@ In progress on `next`. Project format 9 (see [VERSIONING.md](docs/VERSIONING.md)
   heist crew, Vex and Gustav) and pictures of items and places, and the Things to try
   lists point them out. The heist also carries one unused sketch, so Problems' **Delete
   unused** has something to tidy.
+- **Docs for pictures.** The user guide has a *Portraits and images* section, and
+  ARCHITECTURE, WEB and EXPORT cover how images are stored, shown and exported.
 - **A media library, in the project format.** Projects can now hold images for
   portraits and images on entities. In a project folder
   each image is a file in `media/`, named after its content, so the same image is stored

@@ -14,6 +14,8 @@ uploaded anywhere.
 | Save | Writes the real files in place (the browser asks once per visit) | Downloads the file |
 | Recent projects | Remembered across visits | Not available |
 | Changed on disk (a `git pull`) | Noticed within a couple of seconds | No |
+| Images | Kept as files in the project's `media/` folder, as they were added | Kept inside the `.skein.json`, scaled down to 1024 px and saved as WebP |
+| Export with **Include media** | Writes the export and a `media/` folder into a folder you pick | Downloads a `.zip` holding both |
 
 Chromium browsers use the [File System Access API](https://developer.mozilla.org/docs/Web/API/File_System_API).
 Firefox and Safari don't offer it, so Skein falls back to uploads and downloads there.
@@ -36,8 +38,10 @@ The page warns before the tab closes while there are unsaved changes. If it clos
 (or the browser crashes), the copy Skein keeps in browser storage is offered back on the
 Welcome screen next time; see [Unsaved changes are kept](GUIDE.md#unsaved-changes-are-kept).
 
-Copy and paste of nodes uses the normal clipboard events, so the browser never asks for
-clipboard permission.
+Copy and paste of nodes, and pasting an image into a portrait or image slot, use the
+normal clipboard events, so the browser never asks for clipboard permission. Images are
+shown from memory (`blob:` URLs), which the Content-Security-Policy allows; nothing is
+fetched from anywhere.
 
 ## Run your own copy
 

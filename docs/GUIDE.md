@@ -4,7 +4,7 @@ The full reference for working in Skein. New here? Start with the
 [README](../README.md) and the two demos on the Welcome screen, then come back
 for the details.
 
-**Contents:** [Templates](#templates) · [Entities](#entities) · [Flows](#flows) ·
+**Contents:** [Templates](#templates) · [Entities](#entities) · [Images](#portraits-and-images) · [Flows](#flows) ·
 [Writing](#writing) · [State](#state) · [Expression language](#expression-language) ·
 [Time](#time) · [Saving](#saving-project-folders) · [Export](#export-for-game-engines) ·
 [Play and Explore](#play-and-explore) · [Undo](#undo-and-redo) · [Shortcuts](#keyboard-shortcuts)
@@ -36,7 +36,7 @@ own section in the explorer: click one to open the **Tags** page (rename it, pic
 note what it means, and see every entity that carries it), or its funnel to show only those
 entities in the explorer. Games get each entity's tags in the export.
 
-Duplicate an entity with Ctrl+D (tags come along). At the bottom of its sheet: the lines it speaks, **Used in
+Duplicate an entity with Ctrl+D (tags and pictures come along). At the bottom of its sheet: the lines it speaks, **Used in
 logic** (every condition, effect, requirement, line and rule that reads or changes its
 state or relationships, each a link) and the entities that link to it. A template's page
 lists the entities made from it, each a link to its sheet.
@@ -44,6 +44,51 @@ lists the entities made from it, each a link to its sheet.
 **Technical names** (e.g. `IsAlive`) are the identifiers scripts and game engines will use. They
 are derived from the display name and follow renames, until you edit one by hand. Duplicates and
 invalid identifiers are flagged in red.
+
+## Portraits and images
+
+Any entity can have a **portrait** and a strip of **images** (concept art, references,
+mood boards). Both sit near the top of the entity sheet.
+
+- **Add one:** drop an image on the portrait or the strip, click a slot and paste
+  (Ctrl/⌘+V), or click it to browse. The strip takes several at once. Skein accepts PNG,
+  JPEG, WebP and GIF (a GIF shows its first frame). SVG isn't accepted, because it can
+  carry scripts.
+- **Choose what shows:** drag inside the portrait. Wherever it's cropped (round avatars,
+  node headers) it stays centred on that spot. The image itself is never cropped or
+  changed.
+- **On the strip,** give each image a caption, drag them into order, remove one, or make
+  one the portrait (the old portrait moves onto the strip).
+
+Portraits show wherever a character appears:
+
+| Where | What you see |
+| --- | --- |
+| Explorer | The entity's portrait in place of its template icon |
+| Dialogue nodes | The speaker's portrait in the node header |
+| Play | The speaker's portrait beside the current line, and small in the transcript |
+| Script view | A small avatar by each speaker's name |
+
+Each template has a **Portraits on nodes** switch in the inspector. It's on for the person
+icons and off for everything else, so a character's portrait shows on their lines while an
+item's or a place's stays in the explorer and on its sheet. For a busy flow, the person
+button in the canvas toolbar hides portraits on nodes (a setting on this computer only).
+
+**Where images are kept.** In a project folder each image is a file in `media/`, named
+after its content (`media/pip-smiling.3f9a2c71.webp`): adding the same image twice
+stores it once, and two people adding different images never clash. A single
+`.skein.json` keeps its images inside the file; there, new images are scaled down to
+1024 px and saved as WebP to keep the file small. Images never leave your computer.
+
+**Problems** watches them for you. An image whose file is missing (say, someone forgot to
+commit it) is a warning on its entity, and the sheet shows **File missing** in its place.
+Very large images get a warning too. Images nothing uses are listed as notes, and
+**Delete unused** clears them out in one step you can undo; in a project folder their
+files are deleted from `media/` when you next save. Skein never deletes an image file any
+other way.
+
+Games get each entity's portrait and images in the export; see
+[Export for game engines](#export-for-game-engines).
 
 ## Flows
 
@@ -202,7 +247,8 @@ replacement is the first group.
 
 The **Problems** tab (next to Search, with a count) lists every error and warning in the
 project, and every failing story test, grouped by flow. Click one to go to it. The counts
-in the status bar open it too.
+in the status bar open it too. **Notes** (an image nothing uses, for example) are listed
+with their own filter but don't count: there's nothing to fix.
 
 ### Unsaved changes are kept
 
@@ -318,6 +364,8 @@ Atlantic Frequency.skein/
   project.json                         templates, entities, state, scenarios
   flows/
     distribution-rack.3f9a2c.json      one flow, with its comments and story tests
+  media/
+    keeper.8d41f0c2.webp               portraits and images, named after their content
 ```
 
 People editing different flows never touch the same file, so merges stay simple.
@@ -345,7 +393,11 @@ Exports are deterministic, so they diff cleanly. The dialog:
 - lists any broken expressions and links to each one;
 - exports them safely if you choose to export anyway (a broken condition becomes
   "always false", a broken action becomes "no change");
-- offers compact output and stripping the expression text.
+- offers compact output and stripping the expression text;
+- with **Include media** (shown when entities have pictures), writes the portraits and
+  images too, at the paths the export names: Chrome, Edge and Arc ask for a folder and
+  put the export there with a `media/` folder beside it; Firefox and Safari download a
+  `.zip` of both. From the command line: `npm run export -- … --include-media`.
 
 ## Play and Explore
 
