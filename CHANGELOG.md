@@ -7,8 +7,17 @@ What's new in Skein, newest first. Dates are when the work landed on `main`.
 In progress on `next`. Project format 9 (see [VERSIONING.md](docs/VERSIONING.md)).
 
 ### Added
-- **A media library, in the project format.** Projects can now hold images, ready for
-  portraits and images on entities (the editor for them comes next). In a project folder
+- **Portraits and images on entities.** Every entity sheet has a portrait slot and a strip
+  of images for concept art and references. Drop images on them, paste one into a
+  selected slot, or browse for files (PNG, JPEG, WebP or GIF). Drag inside the portrait to
+  choose what stays in view when it's cropped; the image itself is never cropped. Give
+  strip images captions, drag them into order, or swap one into the portrait. In a single
+  `.skein.json` new images are scaled down to 1024 px and saved as WebP to keep the file
+  small. Duplicating an entity keeps its pictures. Showing portraits on nodes, in Play and
+  in the explorer comes next; templates already have the **Portraits on nodes** switch for
+  it (on by default for character icons).
+- **A media library, in the project format.** Projects can now hold images for
+  portraits and images on entities. In a project folder
   each image is a file in `media/`, named after its content, so the same image is stored
   once and two people adding images never clash. A single `.skein.json` keeps them
   inside the file. Skein never deletes an image file, and a project whose image file is

@@ -3,6 +3,7 @@ import { MousePointer2 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { TEMPLATE_COLORS } from '@shared/factory'
 import { findEntityReferences, instancesOf } from '@shared/mutations'
+import { templateShowsPortraits } from '@shared/entityMedia'
 import { SCHEMA_VERSION, type Project } from '@shared/schema'
 import { useIssuesFor } from '../../hooks/useIssues'
 import { cx } from '../../lib/cx'
@@ -13,7 +14,7 @@ import { cleanLinePrefix, defaultLinePrefix, isDialogue, lineIdOf, linePrefixOf 
 import { stateUsage } from '@shared/expr/usage'
 import { useProjectStore, type Selection, type StateDocId } from '../../store/projectStore'
 import { STATE_DOCS } from '../state/StateDocs'
-import { FieldLabel, IssueList, TextArea, TextInput } from '../ui/fields'
+import { FieldLabel, IssueList, TextArea, TextInput, Toggle } from '../ui/fields'
 import { EdgeInspector, NodeInspector } from './NodeInspector'
 import { ReadOnly } from '../ui/ReadOnly'
 
@@ -241,6 +242,18 @@ function TemplateInspector({ project, id }: { project: Project; id: string }) {
             )
           })}
         </div>
+      </div>
+
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <p className="text-xs text-fg">Portraits on nodes</p>
+          <p className="text-2xs text-faint">show each entity&apos;s portrait on its lines and in Play</p>
+        </div>
+        <Toggle
+          checked={templateShowsPortraits(template)}
+          onChange={(portraits) => updateTemplate(id, { portraits })}
+          label="Portraits on nodes"
+        />
       </div>
 
       <FieldLabel label="Description">

@@ -17,6 +17,7 @@ import { useProjectStore } from '../../store/projectStore'
 import { Button } from '../ui/Button'
 import { IssueList } from '../ui/fields'
 import { DocHeader } from '../workspace/DocHeader'
+import { EntityImages } from './EntityImages'
 import { ValueEditor } from './ValueEditor'
 
 export function EntitySheet({ entity }: { entity: Entity }) {
@@ -77,6 +78,7 @@ export function EntitySheet({ entity }: { entity: Entity }) {
         />
         <TagChips project={project} entity={entity} />
         <IssueList issues={generalIssues} />
+        <EntityImages project={project} entity={entity} />
 
         <div className="mt-8">
           {props.length === 0 ? (

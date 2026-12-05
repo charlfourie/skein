@@ -12,6 +12,7 @@ import {
   TEMPLATE_COLORS
 } from '@shared/factory'
 import { applyRename } from '@shared/expr/sites'
+import * as media from '@shared/entityMedia'
 import { reprefixLines } from '@shared/lineIds'
 import { newId } from '@shared/ids'
 import {
@@ -27,6 +28,7 @@ import {
   removeProperty as removePropertyMutation
 } from '@shared/mutations'
 import type {
+  MediaItem,
   Project,
   ProjectMeta,
   PropertyDef,
@@ -136,7 +138,10 @@ export function duplicateEntity(sourceId: string): string | null {
     p.entities[id] = {
       ...makeEntity(id, name, technicalName, source.templateId, source.folderId, source.order + 1),
       values: { ...source.values },
-      ...(source.tagIds?.length ? { tagIds: [...source.tagIds] } : {})
+      ...(source.tagIds?.length ? { tagIds: [...source.tagIds] } : {}),
+      ...(source.portraitId ? { portraitId: source.portraitId } : {}),
+      ...(source.portraitFocus ? { portraitFocus: { ...source.portraitFocus } } : {}),
+      ...(source.imageIds?.length ? { imageIds: [...source.imageIds] } : {})
     }
   })
   if (!ok) return null
@@ -206,13 +211,13 @@ export function updateMeta(patch: Partial<Pick<ProjectMeta, 'name' | 'descriptio
 // ---------------------------------------------------------------------------
 // Templates
 
-type TemplatePatch = Partial<Pick<Template, 'technicalName' | 'description' | 'color' | 'icon'>>
+type TemplatePatch = Partial<Pick<Template, 'technicalName' | 'description' | 'color' | 'icon' | 'portraits'>>
 
 export function updateTemplate(id: string, patch: TemplatePatch): void {
   edit('Edit template', (p) => {
     const t = p.templates[id]
     if (!t) return
-    for (const [k, v] of Object.entries(patch) as Array<[keyof TemplatePatch, string]>) {
+    for (const [k, v] of Object.entries(patch) as Array<[keyof TemplatePatch, never]>) {
       if (t[k] !== v) t[k] = v
     }
   })
@@ -662,6 +667,40 @@ export function resetEntityValue(entityId: string, propertyId: string): void {
     const e = p.entities[entityId]
     if (e && propertyId in e.values) delete e.values[propertyId]
   })
+}
+
+// ---------------------------------------------------------------------------
+// Portraits and images
+
+/** Put new images on an entity: as its portrait, or on the end of its image strip. */
+export function addEntityImages(entityId: string, items: MediaItem[], slot: media.ImageSlot): boolean {
+  if (!items.length) return false
+  const label = slot === 'portrait' ? 'Set portrait' : items.length === 1 ? 'Add image' : `Add ${items.length} images`
+  return edit(label, (p) => void media.attachImages(p as Project, entityId, items, slot))
+}
+
+export function clearPortrait(entityId: string): void {
+  edit('Remove portrait', (p) => media.clearPortrait(p as Project, entityId))
+}
+
+export function setPortraitFocus(entityId: string, focus: { x: number; y: number }): void {
+  edit('Move portrait focus', (p) => media.setPortraitFocus(p as Project, entityId, focus))
+}
+
+export function removeEntityImage(entityId: string, mediaId: string): void {
+  edit('Remove image', (p) => media.removeImage(p as Project, entityId, mediaId))
+}
+
+export function reorderEntityImages(entityId: string, orderedIds: string[]): void {
+  edit('Reorder images', (p) => media.reorderImages(p as Project, entityId, orderedIds))
+}
+
+export function makeEntityPortrait(entityId: string, mediaId: string): void {
+  edit('Use as portrait', (p) => media.makePortrait(p as Project, entityId, mediaId))
+}
+
+export function renameMedia(mediaId: string, name: string): void {
+  edit('Rename image', (p) => media.renameMedia(p as Project, mediaId, name))
 }
 
 // ---------------------------------------------------------------------------

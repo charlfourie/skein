@@ -835,6 +835,9 @@
           "order": {
             "$ref": "#/properties/flows/additionalProperties/properties/order"
           },
+          "portraits": {
+            "type": "boolean"
+          },
           "properties": {
             "additionalProperties": {
               "additionalProperties": true,

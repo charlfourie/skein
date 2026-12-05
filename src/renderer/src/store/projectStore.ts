@@ -4,6 +4,7 @@ import { produce, type Draft } from 'immer'
 import { create } from 'zustand'
 import type { ExternalChange } from '@shared/bridge'
 import type { Project } from '@shared/schema'
+import { releaseMediaUrls } from '../lib/mediaUrls'
 import { compareOrder } from '../lib/tree'
 import { usePlay } from './play'
 
@@ -144,6 +145,7 @@ export const useProjectStore = create<ProjectStore>()((set, get) => ({
 
   loadProject: (project, filePath, options) => {
     usePlay.getState().reset()
+    releaseMediaUrls()
     useUi.getState().setTryList(null) // a demo's list goes with the demo (openDemo sets it again)
     const frozen = produce(project, () => undefined) // freeze, so later edits share structure safely
     set({
@@ -158,6 +160,7 @@ export const useProjectStore = create<ProjectStore>()((set, get) => ({
 
   closeProject: () => {
     usePlay.getState().reset()
+    releaseMediaUrls()
     useUi.getState().setTryList(null)
     set({ ...initialState })
   },

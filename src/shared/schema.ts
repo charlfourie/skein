@@ -193,7 +193,9 @@ export const TemplateSchema = z
     description: z.string().default(''),
     color: z.string().default('#818cf8'),
     icon: z.string().default('box'),
-    properties: z.record(PropertyDefSchema).default({})
+    properties: z.record(PropertyDefSchema).default({}),
+    /** Format 9: show entities' portraits on dialogue nodes and in Play. Absent = on for character icons (user, users). */
+    portraits: z.boolean().optional()
   })
   .passthrough()
 
