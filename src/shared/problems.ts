@@ -6,6 +6,7 @@
  */
 import { buildExport, type ExportProblem } from './export/build'
 import type { TestResult } from './play/storyTests'
+import { base64Size, formatBytes, LARGE_EMBEDDED_BYTES, LARGE_IMAGE_BYTES, unusedMedia } from './media'
 import type { Project } from './schema'
 import { validateProject, type IssueLevel } from './validate'
 
@@ -17,10 +18,17 @@ export type ProblemPlace =
   | { kind: 'template'; templateId: string }
   | { kind: 'state'; doc: 'world' | 'relationships' | 'time' | 'tags' }
   | { kind: 'test'; flowId: string; testId: string }
+  | { kind: 'media'; mediaId: string }
   | { kind: 'project' }
 
+/** Problems add 'info' to validation's levels: worth knowing, nothing to fix (an image nothing uses). */
+export type ProblemLevel = IssueLevel | 'info'
+
+/** The group media problems are listed under. */
+export const IMAGES_GROUP = 'Images'
+
 export interface Problem {
-  level: IssueLevel
+  level: ProblemLevel
   message: string
   place: ProblemPlace
   /** Where, for people: a flow's name, "Entities", "State"… (problems are grouped by it). */
@@ -35,6 +43,8 @@ export interface ProblemsOptions {
   tests?: Record<string, TestResult>
   /** Reuse an export already built from this project. */
   build?: { problems: ExportProblem[] }
+  /** How the project is stored, for the size warnings: a folder (each image a file) or one file (images inside it). */
+  layout?: 'folder' | 'file'
 }
 
 const short = (t: string, n = 48) => {
@@ -105,6 +115,50 @@ export function collectProblems(project: Project, opts: ProblemsOptions = {}): P
     }
   }
 
+  // Images: large ones, and ones nothing uses. (Missing files are validation warnings on the entity.)
+  const media = Object.values(project.media ?? {}).sort((a, b) => a.name.localeCompare(b.name) || (a.id < b.id ? -1 : 1))
+  const users = new Map<string, string>()
+  for (const e of Object.values(project.entities)) {
+    for (const id of [e.portraitId, ...(e.imageIds ?? [])]) if (id && !users.has(id)) users.set(id, e.id)
+  }
+  if (opts.layout === 'file') {
+    const total = media.reduce((n, m) => n + (m.data ? base64Size(m.data) : 0), 0)
+    if (total > LARGE_EMBEDDED_BYTES) {
+      out.push({
+        level: 'warning',
+        message: `This project file carries ${formatBytes(total)} of images, which makes it slow to open and save. Saving it as a project folder keeps each image as its own file.`,
+        place: { kind: 'project' },
+        group: IMAGES_GROUP,
+        label: 'Images in this file',
+        order: -1
+      })
+    }
+  } else {
+    for (const m of media) {
+      const size = m.data ? base64Size(m.data) : 0
+      if (size <= LARGE_IMAGE_BYTES) continue
+      const user = users.get(m.id)
+      out.push({
+        level: 'warning',
+        message: `A large image (${formatBytes(size)}). Every copy of the project carries it, and so does the game; a smaller version would do.`,
+        place: user ? { kind: 'entity', entityId: user } : { kind: 'media', mediaId: m.id },
+        group: IMAGES_GROUP,
+        label: m.name,
+        order: 0
+      })
+    }
+  }
+  for (const m of unusedMedia(project)) {
+    out.push({
+      level: 'info',
+      message: m.data === undefined ? 'Not used by any entity, and its file is missing.' : 'Not used by any entity.',
+      place: { kind: 'media', mediaId: m.id },
+      group: IMAGES_GROUP,
+      label: m.name,
+      order: 1
+    })
+  }
+
   // Story tests.
   for (const r of Object.values(opts.tests ?? {})) {
     if (r.status === 'pass') continue
@@ -122,6 +176,6 @@ export function collectProblems(project: Project, opts: ProblemsOptions = {}): P
   // Flows first (in the explorer's order), then everything else; errors before warnings within each.
   const flowRank = new Map(Object.values(project.flows).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name)).map((f, i) => [f.name, i]))
   const rank = (g: string) => flowRank.get(g) ?? 1e6
-  const lvl = (l: IssueLevel) => (l === 'error' ? 0 : 1)
+  const lvl = (l: ProblemLevel) => (l === 'error' ? 0 : l === 'warning' ? 1 : 2)
   return out.sort((a, b) => rank(a.group) - rank(b.group) || a.group.localeCompare(b.group) || lvl(a.level) - lvl(b.level) || a.order - b.order || a.label.localeCompare(b.label))
 }

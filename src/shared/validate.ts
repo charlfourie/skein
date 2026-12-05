@@ -4,6 +4,7 @@ import { FIELD_LABELS, forEachSite, siteOwnerId, TEXT_FIELDS } from './expr/site
 import { parseTemplate } from './expr/template'
 import { analyzeFlow } from './flowAnalysis'
 import { dataRef, dataString } from './nodes'
+import { entityMediaIds } from './media'
 import type { Project } from './schema'
 import { TECHNICAL_NAME_RE } from './technicalName'
 import { clockOf, formatDuration, MINUTES_PER_DAY } from './time'
@@ -84,6 +85,12 @@ export function validateProject(project: Project): IssueMap {
       if (!prop) continue
       const problem = ruleValueProblem(project, prop, value)
       if (problem) add(entity.id, { level: 'warning', propertyId, message: `“${prop.name}” ${problem}.` })
+    }
+    for (const id of entityMediaIds(entity)) {
+      const item = project.media?.[id]
+      if (!item || item.data !== undefined) continue
+      const what = id === entity.portraitId ? 'Its portrait' : `Its image “${item.name}”`
+      add(entity.id, { level: 'warning', message: `${what} is missing its file (${item.file}). Was it left out of a commit?` })
     }
   }
 

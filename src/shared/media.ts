@@ -112,3 +112,35 @@ export function findMediaByHash(project: Pick<Project, 'media'>, hash: string): 
 export function entityMediaIds(entity: { portraitId?: string; imageIds?: string[] }): string[] {
   return [...(entity.portraitId ? [entity.portraitId] : []), ...(entity.imageIds ?? [])]
 }
+
+/** A single image this big (in a project folder) is worth a warning. */
+export const LARGE_IMAGE_BYTES = 2 * 1024 * 1024
+/** Images embedded in one .skein.json, together, past this are worth a warning. */
+export const LARGE_EMBEDDED_BYTES = 5 * 1024 * 1024
+
+/** Media entries no entity points at, in name order. */
+export function unusedMedia(project: Pick<Project, 'media' | 'entities'>): MediaItem[] {
+  const used = new Set(Object.values(project.entities).flatMap(entityMediaIds))
+  return Object.values(project.media ?? {})
+    .filter((m) => !used.has(m.id))
+    .sort((a, b) => a.name.localeCompare(b.name) || (a.id < b.id ? -1 : 1))
+}
+
+/**
+ * Take the unused entries out of the library (works on Immer drafts). Returns
+ * their files, so a project folder can delete them on its next save, unless an
+ * entry still using the same file remains.
+ */
+export function removeUnusedMedia(project: Project): string[] {
+  const doomed = unusedMedia(project)
+  for (const m of doomed) delete project.media![m.id]
+  const kept = new Set(Object.values(project.media ?? {}).map((m) => m.file))
+  if (project.media && Object.keys(project.media).length === 0) delete project.media
+  return [...new Set(doomed.map((m) => m.file))].filter((f) => !kept.has(f)).sort()
+}
+
+/** "3.4 MB", "820 KB" */
+export function formatBytes(bytes: number): string {
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
+  return `${Math.max(1, Math.round(bytes / 1024))} KB`
+}

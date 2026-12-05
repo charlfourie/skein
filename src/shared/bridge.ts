@@ -46,7 +46,8 @@ export interface SkeinApi {
   /** Choose where to save. A folder's path is its project.json. Where folders can't be written (some browsers), a file path comes back instead. */
   saveProjectDialog(suggestedName: string, layout: ProjectLayout): Promise<string | null>
   readProject(path: string): Promise<ReadResult>
-  writeProject(path: string, project: Project): Promise<WriteResult>
+  /** Save. `pruneMedia`: media files to delete from a project folder (only ones the project no longer uses). */
+  writeProject(path: string, project: Project, options?: { pruneMedia?: readonly string[] }): Promise<WriteResult>
   listRecent(): Promise<RecentProject[]>
   touchRecent(path: string, name: string): Promise<void>
   removeRecent(path: string): Promise<void>

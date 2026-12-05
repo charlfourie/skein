@@ -62,6 +62,8 @@ interface ProjectState {
   externalChange: ExternalChange | null
   /** A node the canvas should scroll to and select (e.g. after "show in flow"). */
   focusRequest: { flowId: string; nodeId: string; nonce: number } | null
+  /** Media files to delete from the project folder on the next save (Delete unused). */
+  mediaToPrune: string[]
 }
 
 interface ProjectActions {
@@ -98,7 +100,8 @@ const initialState: ProjectState = {
   activeDoc: null,
   renamingId: null,
   externalChange: null,
-  focusRequest: null
+  focusRequest: null,
+  mediaToPrune: []
 }
 
 function collectionFor(kind: TreeKind) {

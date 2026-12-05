@@ -171,15 +171,21 @@ export function parseProjectFiles(files: ProjectFiles): ParseResult {
 /**
  * Which files to write and which old flow files to delete, given what's on disk
  * now. A media file that's already there is never rewritten (its name comes from
- * its content, so it holds the same bytes), and media files are never deleted:
- * ones nothing uses any more are listed in Problems instead. So `existing` only
+ * its content, so it holds the same bytes), and media files are only deleted
+ * when the person asked (Delete unused in Problems): `pruneMedia`. So `existing` only
  * needs media paths, not their contents.
  */
-export function planWrite(next: ProjectFiles, existing: ProjectFiles): { write: ProjectFiles; remove: string[] } {
+export function planWrite(
+  next: ProjectFiles,
+  existing: ProjectFiles,
+  /** Media files the person chose to delete (Delete unused in Problems). Only these are ever removed, and only when unused. */
+  pruneMedia: readonly string[] = []
+): { write: ProjectFiles; remove: string[] } {
   const write: ProjectFiles = {}
   for (const [path, text] of Object.entries(next)) {
     if (isMediaPath(path) ? !(path in existing) : existing[path] !== text) write[path] = text
   }
   const remove = Object.keys(existing).filter((p) => p.startsWith(`${FLOWS_DIR}/`) && p.toLowerCase().endsWith('.json') && !(p in next))
+  for (const p of [...new Set(pruneMedia)].sort()) if (MEDIA_FILE_PATTERN.test(p) && p in existing && !(p in next)) remove.push(p)
   return { write, remove }
 }

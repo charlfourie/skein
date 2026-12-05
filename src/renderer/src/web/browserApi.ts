@@ -209,7 +209,7 @@ async function readFolder(dir: FsDirHandle, options: { media?: 'contents' | 'nam
   return { files, stamp: stamp.join('|') }
 }
 
-async function writeFolder(key: string, dir: FsDirHandle, files: ProjectFiles): Promise<WriteResult> {
+async function writeFolder(key: string, dir: FsDirHandle, files: ProjectFiles, pruneMedia: readonly string[] = []): Promise<WriteResult> {
   try {
     if (!(await ensurePermission(dir, 'readwrite'))) return { ok: false, error: 'Permission to save into this folder was not granted.' }
     let existing: ProjectFiles = {}
@@ -218,7 +218,7 @@ async function writeFolder(key: string, dir: FsDirHandle, files: ProjectFiles): 
     } catch {
       existing = {}
     }
-    const { write, remove } = planWrite(files, existing)
+    const { write, remove } = planWrite(files, existing, pruneMedia)
     const flows = await dir.getDirectoryHandle(FLOWS_DIR, { create: true })
     const media = Object.keys(write).some(isMediaPath) ? await dir.getDirectoryHandle(MEDIA_DIR, { create: true }) : null
     // project.json last, so a save that stops part-way never points at flows or images it doesn't have.
@@ -231,7 +231,15 @@ async function writeFolder(key: string, dir: FsDirHandle, files: ProjectFiles): 
       await writable.write(inMedia ? base64ToBytes(write[path]) : write[path])
       await writable.close()
     }
-    for (const path of remove) await flows.removeEntry(path.slice(FLOWS_DIR.length + 1)).catch(() => undefined)
+    for (const path of remove) {
+      if (isMediaPath(path)) {
+        await dir
+          .getDirectoryHandle(MEDIA_DIR)
+          .then((m) => m.removeEntry(path.slice(MEDIA_DIR.length + 1)))
+          .catch(() => undefined)
+      }
+      else await flows.removeEntry(path.slice(FLOWS_DIR.length + 1)).catch(() => undefined)
+    }
     folderStamps.set(key, (await readFolder(dir, { media: 'names' })).stamp)
     const bytes = Object.entries(files).reduce((n, [path, t]) => n + (isMediaPath(path) ? base64Size(t) : byteLength(t)), 0)
     return { ok: true, path: key, bytes }
@@ -524,7 +532,7 @@ export const browserApi: SkeinApi = {
     return { ok: false, error: 'Open the file again with Open project.' }
   },
 
-  async writeProject(path, project) {
+  async writeProject(path, project, options) {
     const dir = folders.get(path)
     if (dir || isFolderProjectPath(path)) {
       if (!dir) return { ok: false, error: 'Choose where to save with Save As first.' }
@@ -534,7 +542,7 @@ export const browserApi: SkeinApi = {
       } catch (err) {
         return { ok: false, error: describe(err) }
       }
-      const res = await writeFolder(path, dir, files)
+      const res = await writeFolder(path, dir, files, options?.pruneMedia)
       if (res.ok) watchedKey = path
       return res
     }

@@ -1,5 +1,5 @@
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'fs'
-import { base64ToBytes, createImageItem } from '../shared/media'
+import { base64ToBytes, createImageItem, removeUnusedMedia } from '../shared/media'
 import { tmpdir } from 'os'
 import { join } from 'path'
 import { produce } from 'immer'
@@ -73,5 +73,21 @@ describe('project folders on disk', () => {
     const dir = mkdtempSync(join(tmpdir(), 'skein-'))
     writeFileSync(join(dir, 'notes.txt'), 'mine')
     expect(await folderIsUsable(dir)).toBe(false)
+  })
+
+  it('deletes unused media files only when asked, on save', async () => {
+    const dir = join(mkdtempSync(join(tmpdir(), 'skein-')), 'Coffee.skein')
+    const png = base64ToBytes('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==')
+    const item = await createImageItem({ id: 'm1', name: 'Spare', type: 'image/png', width: 1, height: 1, bytes: png })
+    const withImage = produce(coffee(), (d) => void (d.media = { m1: item }))
+    await writeProjectFolder(dir, withImage)
+    expect(readdirSync(join(dir, 'media'))).toEqual([item.file.slice('media/'.length)])
+
+    let prune: string[] = []
+    const cleaned = produce(withImage, (d) => void (prune = removeUnusedMedia(d)))
+    await writeProjectFolder(dir, cleaned) // not asked: the file stays
+    expect(readdirSync(join(dir, 'media'))).toHaveLength(1)
+    await writeProjectFolder(dir, cleaned, { pruneMedia: prune })
+    expect(readdirSync(join(dir, 'media'))).toEqual([])
   })
 })

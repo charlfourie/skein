@@ -13,6 +13,7 @@ import {
 } from '@shared/factory'
 import { applyRename } from '@shared/expr/sites'
 import * as media from '@shared/entityMedia'
+import { removeUnusedMedia, unusedMedia } from '@shared/media'
 import { reprefixLines } from '@shared/lineIds'
 import { newId } from '@shared/ids'
 import {
@@ -701,6 +702,33 @@ export function makeEntityPortrait(entityId: string, mediaId: string): void {
 
 export function renameMedia(mediaId: string, name: string): void {
   edit('Rename image', (p) => media.renameMedia(p as Project, mediaId, name))
+}
+
+/**
+ * Take every image no entity uses out of the project (one undo step). In a
+ * project folder their files are deleted on the next save, unless an undo
+ * brings them back first.
+ */
+export async function deleteUnusedMedia(): Promise<void> {
+  const project = store().project
+  if (!project) return
+  const unused = unusedMedia(project)
+  if (!unused.length) return
+  const n = unused.length
+  const ok = await window.api.confirm({
+    message: `Delete ${n} unused image${n === 1 ? '' : 's'}?`,
+    detail:
+      'No entity uses them. They come out of the project now, and in a project folder their files are deleted from media/ when you next save. ' +
+      'Until then, Ctrl+Z brings them back.',
+    confirmLabel: 'Delete',
+    danger: true
+  })
+  if (!ok) return
+  let files: string[] = []
+  const changed = edit(n === 1 ? 'Delete unused image' : `Delete ${n} unused images`, (p) => {
+    files = removeUnusedMedia(p as Project)
+  })
+  if (changed && files.length) useProjectStore.setState((s) => ({ mediaToPrune: [...new Set([...s.mediaToPrune, ...files])] }))
 }
 
 // ---------------------------------------------------------------------------

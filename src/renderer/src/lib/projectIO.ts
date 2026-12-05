@@ -256,14 +256,15 @@ async function writeTo(path: string): Promise<boolean> {
   return exclusive(false, async () => {
     // Snapshot the exact (immutable) project being saved: edits made while the
     // write is in flight produce a new object, so they keep the project dirty.
-    const { project } = store()
+    const { project, mediaToPrune } = store()
     if (!project) return false
-    const res = await window.api.writeProject(path, project)
+    const res = await window.api.writeProject(path, project, mediaToPrune.length ? { pruneMedia: mediaToPrune } : undefined)
     if (!res.ok) {
       toast.error('Save failed', res.error)
       return false
     }
     store().markSaved(res.path, project)
+    if (mediaToPrune.length) useProjectStore.setState((s) => ({ mediaToPrune: s.mediaToPrune.filter((f) => !mediaToPrune.includes(f)) }))
     void window.api.touchRecent(res.path, project.meta.name)
     toast.success('Saved', displayName(res.path))
     return true

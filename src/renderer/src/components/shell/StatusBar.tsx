@@ -10,7 +10,7 @@ import { selectDirty, useProjectStore } from '../../store/projectStore'
 import { useTests } from '../../store/tests'
 import { useUi } from '../../store/ui'
 import { TestStatusIcon } from '../play/TestStatus'
-import { useProblems } from '../problems/ProblemsPanel'
+import { needsAttention, useProblems } from '../problems/ProblemsPanel'
 
 /** A new GitHub issue, with the version filled in. Only the version goes along: no project content. */
 const FEEDBACK_URL = `https://github.com/charlfourie/skein/issues/new?body=${encodeURIComponent(
@@ -120,7 +120,7 @@ function TestSummary({ project }: { project: Project }) {
 /** Errors and warnings across the project; click to list them. */
 function ProblemsSummary({ project }: { project: Project }) {
   const tests = useTests((s) => s.results)
-  const problems = useProblems(project, tests)
+  const problems = needsAttention(useProblems(project, tests))
   if (problems.length === 0) return null
   const errors = problems.filter((p) => p.level === 'error').length
   const warnings = problems.length - errors

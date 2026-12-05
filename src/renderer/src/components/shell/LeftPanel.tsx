@@ -6,7 +6,7 @@ import { useProjectStore } from '../../store/projectStore'
 import { useTests } from '../../store/tests'
 import { useUi, type LeftTab } from '../../store/ui'
 import { NavTree } from '../nav/NavTree'
-import { ProblemsPanel, useProblems } from '../problems/ProblemsPanel'
+import { needsAttention, ProblemsPanel, useProblems } from '../problems/ProblemsPanel'
 import { SearchPanel } from '../search/SearchPanel'
 
 /** The left panel: the explorer, project-wide search, or the problems list. */
@@ -15,7 +15,7 @@ export function LeftPanel() {
   const tab = useUi((s) => s.leftTab)
   const setTab = useUi((s) => s.setLeftTab)
   const tests = useTests((s) => s.results)
-  const problems = useProblems(project, tests)
+  const problems = needsAttention(useProblems(project, tests))
   const errors = problems.some((p) => p.level === 'error')
 
   const tabs: { id: LeftTab; label: string; icon: typeof Search; badge?: number }[] = [

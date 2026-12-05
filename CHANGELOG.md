@@ -19,6 +19,13 @@ In progress on `next`. Project format 9 (see [VERSIONING.md](docs/VERSIONING.md)
   and by their name in the script view. Entities show it in the explorer in place of the
   template icon. Each template has a **Portraits on nodes** switch (on by default for the
   person icons), and the canvas toolbar has a toggle to hide portraits in dense flows.
+- **Image checks in Problems.** An entity whose image file is missing (say, left out of a
+  commit) gets a warning that takes you to it. Very large images get a warning too: any
+  image over 2 MB in a project folder, or more than 5 MB of images inside a single
+  `.skein.json`. Images no entity uses are listed as notes, which don't count towards the
+  problem badge, and **Delete unused** removes them in one undoable step; in a project
+  folder their files are deleted from `media/` on the next save. Problems has a new filter
+  for notes.
 - **A media library, in the project format.** Projects can now hold images for
   portraits and images on entities. In a project folder
   each image is a file in `media/`, named after its content, so the same image is stored

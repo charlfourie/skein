@@ -49,7 +49,11 @@ export function folderHash(files: ProjectFiles): string {
  * deleted flow) are removed. project.json is written last, so a save that
  * fails part-way never leaves a project.json pointing at flows it doesn't have.
  */
-export async function writeProjectFolder(dir: string, project: Project): Promise<{ files: ProjectFiles; bytes: number }> {
+export async function writeProjectFolder(
+  dir: string,
+  project: Project,
+  options: { pruneMedia?: readonly string[] } = {}
+): Promise<{ files: ProjectFiles; bytes: number }> {
   const next = splitProject(project)
   await fs.mkdir(join(dir, FLOWS_DIR), { recursive: true })
   let existing: ProjectFiles = {}
@@ -58,7 +62,7 @@ export async function writeProjectFolder(dir: string, project: Project): Promise
   } catch (err) {
     if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err
   }
-  const { write, remove } = planWrite(next, existing)
+  const { write, remove } = planWrite(next, existing, options.pruneMedia)
   if (Object.keys(write).some(isMediaPath)) await fs.mkdir(join(dir, MEDIA_DIR), { recursive: true })
   // Flows and media first, project.json last.
   const order = Object.keys(write).sort((a, b) => (a === PROJECT_FILE ? 1 : b === PROJECT_FILE ? -1 : a < b ? -1 : 1))
