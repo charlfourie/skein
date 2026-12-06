@@ -26,6 +26,14 @@ In progress on `next`. Project format 10 (see [VERSIONING.md](docs/VERSIONING.md
   ID like a line (shown in the inspector when the hub has a label) and is translated
   with the rest. The game export carries it as `line` on the hub, and both runtimes
   return it as the choice's line ID.
+- **A language switch.** Once there's a language to translate into, pick it above the
+  flow: the canvas shows lines, hub labels and choices in it (untranslated ones dimmed in
+  the source language, drafts and outdated ones marked), and the inspector and script
+  view edit the translation with the source above it, read-only. Placeholders are chips
+  you can click to insert, with a warning when a translation drops or adds one. **Mark
+  final** and **Back to draft** set where a translation stands.
+- **Character limits.** A flow can set the most characters a line or choice may have, and
+  a line its own. Lengths show against the limit; translations over it are flagged.
 - **The demos are written in US English** (`en-US`), ready for a UK English translation.
 
 ## 2026-12-06 · 0.10.2 · Demo fix
