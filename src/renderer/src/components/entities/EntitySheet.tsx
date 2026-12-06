@@ -20,6 +20,7 @@ import { IssueList } from '../ui/fields'
 import { DocHeader } from '../workspace/DocHeader'
 import { EntityImages } from './EntityImages'
 import { ValueEditor } from './ValueEditor'
+import { VoicePicker } from '../ui/VoicePicker'
 
 export function EntitySheet({ entity }: { entity: Entity }) {
   const project = useProjectStore((s) => s.project) as Project
@@ -162,6 +163,17 @@ export function EntitySheet({ entity }: { entity: Entity }) {
 
         <RelationshipsSection project={project} entity={entity} />
 
+        {lines.length > 0 && (
+          <section className="mt-8 max-w-sm">
+            <h2 className="mb-2 text-2xs font-semibold uppercase tracking-wider text-faint">Voice preview</h2>
+            <VoicePicker
+              projectId={project.meta.id}
+              characterId={entity.id}
+              sample={dataString(project.flows[lines[0].flowId].nodes[lines[0].nodeId], 'text') || entity.name}
+            />
+            <p className="mt-1.5 text-2xs text-faint">The browser’s own voices, for hearing lines in Play and the script view. Set on this computer only.</p>
+          </section>
+        )}
         {lines.length > 0 && (
           <section className="mt-8">
             <h2 className="mb-2 text-2xs font-semibold uppercase tracking-wider text-faint">

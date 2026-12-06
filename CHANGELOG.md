@@ -2,6 +2,18 @@
 
 What's new in Skein, newest first. Dates are when the work landed on `main`.
 
+## Unreleased · 0.10.1 · Voice preview
+
+On `next`. No format changes.
+
+### Added
+- **Voice preview.** Hear lines read aloud with your browser's own voices. Each
+  character's sheet has a **Voice preview** section (pick a voice, its speed and pitch, and
+  hear a sample), and the project's settings have one for narration. In Play, the speaker
+  button reads each line as it appears, and every line has a button to hear it once; the
+  script view has the same button on each line. Voices differ between computers and
+  browsers, so these choices are kept on this computer, never in the project.
+
 ## 2026-12-05 · 0.10.0 · Phase 10: pictures, counts and review scripts
 
 Project format 9; the export stays at version 5, so games don't need a new runtime (see

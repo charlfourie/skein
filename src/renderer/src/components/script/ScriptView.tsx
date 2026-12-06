@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, ClipboardPaste, Crosshair, CornerDownRight, Flag, Play, Plus, Printer } from 'lucide-react'
+import { ArrowDown, ArrowUp, ClipboardPaste, Crosshair, CornerDownRight, Flag, Play, Plus, Printer, Volume2 } from 'lucide-react'
 import { useEffect, useMemo, useRef, type ClipboardEvent, type ReactNode } from 'react'
 import { dataString, isEndNode } from '@shared/nodes'
 import { parseScreenplay } from '@shared/screenplay'
@@ -7,6 +7,8 @@ import type { Flow, Project } from '@shared/schema'
 import { speakerOrder } from '@shared/quickEntry'
 import { countProject, formatCount, readAloud } from '@shared/counts'
 import { speakerPortrait } from '@shared/entityMedia'
+import { canSpeak, speak } from '../../store/voices'
+import { IconButton } from '../ui/IconButton'
 import { Avatar } from '../ui/Avatar'
 import { cx } from '../../lib/cx'
 import { quickEntryKey } from '../../lib/quickKeys'
@@ -225,6 +227,15 @@ function LineBody({ project, flow, nodeId, chosenAs, ending }: { project: Projec
           ))}
         </select>
         {(chosenAs || menuText) && <span className="truncate text-2xs text-faint">choice: “{chosenAs || menuText}”</span>}
+        {canSpeak() && text.trim() && (
+          <IconButton
+            size="sm"
+            icon={Volume2}
+            label="Hear this line"
+            onClick={() => speak(project.meta.id, project.entities[speakerId] ? speakerId : null, text)}
+            className="ml-auto"
+          />
+        )}
         {isEndNode(node) && (
           <span className="flex items-center gap-0.5 rounded bg-end/15 px-1 py-px text-[10px] font-semibold text-end">
             <Flag size={9} fill="currentColor" /> END{ending ? ` ${ending}` : ''}

@@ -1,7 +1,7 @@
 import { ExprText } from '../defs/ExprText'
 import { formatDuration, timeEnabled } from '@shared/time'
 import { motion } from 'framer-motion'
-import { AlertTriangle, ArrowRightCircle, Clock, Crosshair, FileText, Flag, FlaskConical, Lock, Play, RotateCcw, SkipForward, Undo2, X } from 'lucide-react'
+import { AlertTriangle, ArrowRightCircle, Clock, Crosshair, FileText, Flag, FlaskConical, Lock, Play, RotateCcw, SkipForward, Undo2, Volume2, VolumeX, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { buildExport, type ExportResult } from '@shared/export/build'
 import type { ExportFile } from '@shared/export/types'
@@ -25,6 +25,7 @@ import { runTestsNow, useTests } from '../../store/tests'
 import { TextArea, TextInput } from '../ui/fields'
 import { currentStart } from './startState'
 import { speakerPortrait } from '@shared/entityMedia'
+import { canSpeak, speak, stopSpeaking, useVoices } from '../../store/voices'
 import { Avatar } from '../ui/Avatar'
 
 /** One export per project version, shared by every panel, so a play-through only reads as stale after a real edit. */
@@ -269,6 +270,16 @@ function PlayTab({
   const changed = session.changed()
   const endEntry = session.ended ? [...session.entries].reverse().find((e): e is Extract<PlayEntry, { kind: 'end' }> => e.kind === 'end') : undefined
   const transcriptEnd = useRef<HTMLDivElement>(null)
+  const readAloudOn = useVoices((s) => s.readAloud)
+  const setReadAloud = useVoices((s) => s.setReadAloud)
+  const lineKey = beat.kind === 'line' ? `${session.entries.length}:${beat.node.id}` : ''
+
+  // Voice preview: read each new line as it appears, and stop when Play closes.
+  useEffect(() => {
+    if (readAloudOn && beat.kind === 'line') speak(project.meta.id, session.speakerEntityId(beat.speaker), beat.text)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lineKey, readAloudOn])
+  useEffect(() => () => stopSpeaking(), [])
 
   // Keep the newest transcript line in view, scrolling only the transcript box (never the panel,
   // which would push the current line and its choices out of sight).
@@ -339,6 +350,15 @@ function PlayTab({
           </>
         )}
         <div className="flex-1" />
+        {canSpeak() && (
+          <IconButton
+            size="sm"
+            icon={readAloudOn ? Volume2 : VolumeX}
+            label={readAloudOn ? 'Stop reading lines aloud' : 'Read lines aloud (voices are set on each character)'}
+            active={readAloudOn}
+            onClick={() => setReadAloud(!readAloudOn)}
+          />
+        )}
         <IconButton size="sm" icon={Undo2} label="Step back (Backspace)" disabled={!session.canStepBack} onClick={() => replace(session.stepBack())} />
         <IconButton size="sm" icon={SkipForward} label="Skip to the next choice (Shift+Enter)" disabled={session.ended} onClick={() => act((s) => s.skipToChoice())} />
         <IconButton
@@ -383,9 +403,19 @@ function PlayTab({
         <div className="flex gap-3 rounded-lg border border-line bg-bg/60 p-3">
           {speaking && <Avatar portrait={speaking} size={56} className="mt-0.5" />}
           <div className="min-w-0 flex-1">
-            <p className={cx('text-2xs font-semibold uppercase tracking-wider', beat.speaker ? 'text-accent' : 'text-faint')}>
-              {session.speakerName(beat.speaker) ?? 'Narration'}
-            </p>
+            <div className="flex items-center gap-1">
+              <p className={cx('min-w-0 flex-1 text-2xs font-semibold uppercase tracking-wider', beat.speaker ? 'text-accent' : 'text-faint')}>
+                {session.speakerName(beat.speaker) ?? 'Narration'}
+              </p>
+              {canSpeak() && (
+                <IconButton
+                  size="sm"
+                  icon={Volume2}
+                  label="Hear this line"
+                  onClick={() => speak(project.meta.id, session.speakerEntityId(beat.speaker), beat.text)}
+                />
+              )}
+            </div>
             <p className={cx('mt-1 whitespace-pre-wrap text-sm leading-relaxed', beat.speaker ? 'text-fg' : 'italic text-muted')}>{beat.text}</p>
           </div>
         </div>

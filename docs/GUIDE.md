@@ -421,6 +421,22 @@ Exports are deterministic, so they diff cleanly. The dialog:
   put the export there with a `media/` folder beside it; Firefox and Safari download a
   `.zip` of both. From the command line: `npm run export -- … --include-media`.
 
+### Voice preview
+
+Hear lines read aloud with your browser's own voices, a quick way to check how dialogue
+sounds before anyone records it.
+
+- **Pick a voice per character** in the **Voice preview** section of their sheet: the
+  voice, its speed and pitch, and a button to hear a sample. Narration (lines with no
+  speaker) has its own in the project's settings, under Words.
+- **In Play,** the speaker button at the top reads each line as it appears. Each line also
+  has a button to hear it once.
+- **In the script view,** every line has a button to hear it.
+
+Voices depend on your computer and browser (Edge and Chrome on Windows have more than most),
+so these choices stay on this computer and aren't saved in the project. Placeholders like
+`{Player.Coins}` are read by their last word outside Play; in Play you hear the real value.
+
 ### A script for review
 
 The export dialog's second tab, **Script for review**, makes the story into one web page to

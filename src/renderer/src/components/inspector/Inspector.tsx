@@ -7,6 +7,7 @@ import { templateShowsPortraits, entityPortrait } from '@shared/entityMedia'
 import { countProject, countsCsv, formatCount, readAloud } from '@shared/counts'
 import { downloadText } from '../../lib/playLog'
 import { Avatar } from '../ui/Avatar'
+import { VoicePicker } from '../ui/VoicePicker'
 import { SCHEMA_VERSION, type Project } from '@shared/schema'
 import { useIssuesFor } from '../../hooks/useIssues'
 import { cx } from '../../lib/cx'
@@ -142,6 +143,17 @@ function ProjectInspector({ project }: { project: Project }) {
   )
 }
 
+/** The first narration line (no speaker) in the project, for hearing the narration voice. */
+function firstNarration(project: Project): string {
+  for (const flow of Object.values(project.flows)) {
+    for (const node of Object.values(flow.nodes)) {
+      if (node.type === 'dialogue' && !(typeof node.data.speakerId === 'string' && project.entities[node.data.speakerId]) && typeof node.data.text === 'string' && node.data.text.trim())
+        return node.data.text
+    }
+  }
+  return ''
+}
+
 /** How much there is to write, read and record: totals, then each character's share. */
 function WordCounts({ project }: { project: Project }) {
   const select = useProjectStore((s) => s.select)
@@ -191,6 +203,12 @@ function WordCounts({ project }: { project: Project }) {
           )
         })}
       </ul>
+      {counts.bySpeaker.has(null) && (
+        <>
+          <p className="mt-1 text-2xs font-semibold uppercase tracking-wider text-faint">Narration voice</p>
+          <VoicePicker projectId={project.meta.id} characterId={null} sample={firstNarration(project) || project.meta.name} />
+        </>
+      )}
       <button
         type="button"
         onClick={() => downloadText(`${project.meta.name.replace(/[\\/:*?"<>|]+/g, '-').trim() || 'Skein'} word counts.csv`, countsCsv(project))}
