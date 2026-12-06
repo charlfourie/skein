@@ -28,6 +28,11 @@ In progress on `next`. Project format 10 (see [VERSIONING.md](docs/VERSIONING.md
   return it as the choice's line ID.
 - **The demos are written in US English** (`en-US`), ready for a UK English translation.
 
+### Fixed
+- **The Coffee Order:** your first order could start with "And one of those ginger
+  biscuits." Now each order checks whether Pip has asked "Anything else?" yet (the line is
+  tagged `AnythingElse`): the first order is said plainly, and only later ones start with "And".
+
 ## 2026-12-06 · 0.10.1 · Voice preview and review notes
 
 No format changes: projects and exports are the same as 0.10.0.

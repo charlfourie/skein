@@ -39,6 +39,12 @@ You start with **5 coins**. After each order Pip asks "Anything else?" (and tell
 coins you have left, with `{Player.Coins}` in the line) and the flow loops back to the menu,
 so you can keep buying until the coins run out.
 
+**First order, then "And…".** Each choice on the menu leads to a condition, `Seen.AnythingElse`:
+Pip's "Anything else?" line carries the tag `AnythingElse`, so once she's asked it you say
+"And one of those ginger biscuits." Your first order is said plainly: "One of those ginger
+biscuits, please." The choice's text and settings sit on the connection from the menu, so
+a choice can lead to a condition as well as a line.
+
 **Ordering something you can't afford.** Each priced item goes through a condition,
 `Player.Coins >= price`. On **true**, Pip serves it and her line's effects spend the coins. On
 **false**, Pip tells you the price and how many coins you have (nothing is spent) and a jump
