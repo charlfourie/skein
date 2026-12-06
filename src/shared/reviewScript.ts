@@ -114,12 +114,13 @@ ${typed ? `<p class="how no-print">Type notes in the right-hand column. They sta
               .map(([k, v]) => `<span class="logic">${k} <code>${esc(v)}</code></span>`)
               .join('')
           : ''
+      const nodeKey = node?.id
       const note = (key: string | null) =>
         !opts.notes
           ? ''
           : !key
             ? '<div class="note-blank"></div>'
-            : `<div class="note"${opts.typedNotes !== false ? ` contenteditable="true" data-key="${esc(key)}" aria-label="Note"` : ''}></div>`
+            : `<div class="note"${opts.typedNotes !== false ? ` contenteditable="true" data-key="${esc(key)}" data-node="${esc(nodeKey ?? '')}" aria-label="Note"` : ''}></div>`
 
       switch (item.kind) {
         case 'start':
@@ -260,13 +261,13 @@ function notesScript(storeKey: string, projectName: string): string {
   });
   var cell = function (v) { v = String(v == null ? '' : v); return /[",\\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
   document.getElementById('download').addEventListener('click', function () {
-    var rows = [['Flow', 'Line ID', 'Character', 'Line', 'Note']];
+    var rows = [['Flow', 'Line ID', 'Character', 'Line', 'Note', 'Node ID']];
     notes.forEach(function (n) {
       var text = n.innerText.trim();
       if (!text) return;
       var row = n.closest('.row');
       var say = row.querySelector('.say');
-      rows.push([row.closest('.flow').dataset.flow || '', row.dataset.line || '', row.dataset.who || '', say ? say.innerText.trim() : row.querySelector('.cell').innerText.trim(), text]);
+      rows.push([row.closest('.flow').dataset.flow || '', row.dataset.line || '', row.dataset.who || '', say ? say.innerText.trim() : row.querySelector('.cell').innerText.trim(), text, n.dataset.node || '']);
     });
     if (rows.length === 1) { alert('No notes yet: type in the right-hand column first.'); return; }
     var blob = new Blob([rows.map(function (r) { return r.map(cell).join(','); }).join('\\n') + '\\n'], { type: 'text/csv;charset=utf-8' });

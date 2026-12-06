@@ -775,6 +775,23 @@ export function addComment(flowId: string, nodeId: string, text: string, author:
   return ok ? id : null
 }
 
+/** Add review notes as comment threads, one per note, in one undo step. Returns how many were added. */
+export function addReviewNotes(notes: Array<{ flowId: string; targetNodeId: string; note: string }>, author: string): number {
+  let added = 0
+  const now = new Date().toISOString()
+  edit(notes.length === 1 ? 'Import a review note' : `Import ${notes.length} review notes`, (p) => {
+    for (const n of notes) {
+      const flow = p.flows[n.flowId]
+      if (!flow?.nodes[n.targetNodeId]) continue
+      const id = newId()
+      flow.comments = flow.comments ?? {}
+      flow.comments[id] = { id, nodeId: n.targetNodeId, author, text: n.note, createdAt: now }
+      added++
+    }
+  })
+  return added
+}
+
 export function editComment(flowId: string, commentId: string, text: string): void {
   const body = text.trim()
   if (!body) return

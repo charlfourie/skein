@@ -13,6 +13,12 @@ On `next`. No format changes.
   button reads each line as it appears, and every line has a button to hear it once; the
   script view has the same button on each line. Voices differ between computers and
   browsers, so these choices are kept on this computer, never in the project.
+- **Review notes come back as comments.** In the export dialog's **Script for review**
+  tab, **Import notes…** reads the notes spreadsheet a reviewer downloaded from their
+  review script and adds each note as a comment on the line it was written beside, in one
+  step you can undo. Notes find their line even if it moved to another flow; notes already
+  there are skipped, and any whose line was deleted are listed before you import. The
+  notes spreadsheet gains a Node ID column so notes on stage directions find their place too.
 
 ## 2026-12-05 · 0.10.0 · Phase 10: pictures, counts and review scripts
 

@@ -457,6 +457,12 @@ table read. It opens in any browser, with nothing to install.
 
 **Print…** opens the same script ready to print or save as a PDF.
 
+When the notes come back, **Import notes…** in the same tab adds each one as a comment on
+the line it was written beside, named after the file (so "Sam's notes.csv" shows as from
+Sam's notes). A note still finds its line if the line has moved to another flow. Importing
+the same file twice adds nothing new, and notes whose line has since been deleted are
+listed first so nothing disappears quietly.
+
 ## Play and Explore
 
 **Play and Explore:** press **Play** on any flow to click through it exactly as a game

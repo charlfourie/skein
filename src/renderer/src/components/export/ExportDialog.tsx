@@ -1,10 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { AlertTriangle, ChevronRight, Download, FileJson, FileText, PackageOpen, Printer, XCircle } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { AlertTriangle, ChevronRight, Download, FileJson, FileText, MessageSquarePlus, PackageOpen, Printer, XCircle } from 'lucide-react'
+import { useMemo, useRef, useState } from 'react'
+import { addReviewNotes } from '../../store/ops'
 import { buildExport, serializeExport, type ExportProblem } from '@shared/export/build'
 import { exportMedia } from '@shared/export/media'
 import { countProject, formatCount, readAloud } from '@shared/counts'
 import { reviewFlows, reviewScriptHtml } from '@shared/reviewScript'
+import { planReviewNotes, readReviewNotes } from '@shared/reviewNotes'
 import { speakerOrder } from '@shared/quickEntry'
 import { downloadText } from '../../lib/playLog'
 import { Select } from '../ui/fields'
@@ -342,6 +344,39 @@ function ReviewModal({
     downloadText(fileName(), html(true))
     toast.success('Review script downloaded', fileName())
   }
+  const notesInput = useRef<HTMLInputElement>(null)
+  const importNotes = async (file: File) => {
+    const read = readReviewNotes(await file.text())
+    if (!read.ok) return void toast.error('Couldn’t read those notes', read.error)
+    const plan = planReviewNotes(project, read.notes)
+    if (!plan.add.length) {
+      return void toast.warn(
+        'No new notes to add',
+        plan.duplicates.length ? 'Every note in that file is already on its line.' : 'None of the notes match a line in this project.'
+      )
+    }
+    const n = plan.add.length
+    const skipped = [
+      plan.duplicates.length ? `${plan.duplicates.length} already on their line` : '',
+      plan.unmatched.length ? `${plan.unmatched.length} whose line isn’t in this project any more` : ''
+    ].filter(Boolean)
+    const missing = plan.unmatched
+      .slice(0, 5)
+      .map((u) => `• ${u.lineId || u.flow || 'a line'}: “${u.note.length > 60 ? `${u.note.slice(0, 60)}…` : u.note}”`)
+      .join('\n')
+    const ok = await window.api.confirm({
+      message: `Add ${n} note${n === 1 ? '' : 's'} as comments?`,
+      detail:
+        `Each note becomes a comment on the line it was written beside, from “${author(file.name)}”.` +
+        (skipped.length ? ` Skipping ${skipped.join(' and ')}.` : '') +
+        (missing ? `\n\n${missing}${plan.unmatched.length > 5 ? '\n…' : ''}` : ''),
+      confirmLabel: 'Add comments'
+    })
+    if (!ok) return
+    const added = addReviewNotes(plan.add, author(file.name))
+    toast.success(`Added ${added} comment${added === 1 ? '' : 's'}`, 'The canvas’s open comments button takes you to each one.')
+    onClose()
+  }
   const print = () => {
     const w = window.open('', '_blank')
     if (!w) return void toast.warn("Couldn't open the print view", 'Allow pop-ups for this site, then try again.')
@@ -368,6 +403,20 @@ function ReviewModal({
           <span className="min-w-0 flex-1 truncate text-2xs text-faint">
             {formatCount(lines)} lines · {formatCount(words)} words · {readAloud(words)} read aloud
           </span>
+          <Button variant="ghost" icon={MessageSquarePlus} onClick={() => notesInput.current?.click()}>
+            Import notes…
+          </Button>
+          <input
+            ref={notesInput}
+            type="file"
+            accept=".csv,text/csv"
+            hidden
+            onChange={(e) => {
+              const f = e.target.files?.[0]
+              e.target.value = ''
+              if (f) void importNotes(f)
+            }}
+          />
           <Button variant="ghost" icon={Printer} onClick={print}>
             Print…
           </Button>
@@ -421,4 +470,9 @@ function ReviewModal({
       </div>
     </Modal>
   )
+}
+
+/** Who imported notes are from: the file's name, tidied ("Heist review notes"). */
+function author(fileName: string): string {
+  return fileName.replace(/\.csv$/i, '').replace(/[_]+/g, ' ').trim() || 'Review notes'
 }
