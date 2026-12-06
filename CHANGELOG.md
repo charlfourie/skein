@@ -2,6 +2,13 @@
 
 What's new in Skein, newest first. Dates are when the work landed on `main`.
 
+## 2026-12-06 · 0.10.2 · Demo fix
+
+### Fixed
+- **The Coffee Order:** your first order could start with "And one of those ginger
+  biscuits." Now each order checks whether Pip has asked "Anything else?" yet (the line is
+  tagged `AnythingElse`): the first order is said plainly, and only later ones start with "And".
+
 ## 2026-12-06 · 0.10.1 · Voice preview and review notes
 
 No format changes: projects and exports are the same as 0.10.0.

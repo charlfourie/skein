@@ -179,21 +179,35 @@ function coffeeOrder(): Project {
   const again = n('dialogue', {
     speakerId: pip.id,
     text: 'Anything else? You’ve got {Player.Coins} left.',
+    tag: 'AnythingElse',
     note: 'Braces show a value in the line as it plays: {Player.Coins} becomes the coins you have now. Try it in Play.'
   })
   const loop = n('jump', { targetId: menu, note: 'A jump continues the flow somewhere else: here, back to the menu, so you can keep ordering until the coins run out.' })
   const retry = n('jump', { targetId: menu, note: 'Not enough coins: back to the menu to pick something else. Nothing was spent.' })
 
-  /** A priced order: pick it, check the coins, then Pip serves it (and takes the coins) or says you're short. */
-  const buy = (tag: string, menuText: string, text: string, price: number, reply: string, short: string) => {
-    const pick = n('dialogue', {
-      speakerId: you.id,
-      menuText: `${menuText} (${coins(price)})`,
-      text,
-      requires: `not Seen.${tag}`,
-      note: `Offered until Pip has told you it's too dear: coins only go down, so asking again wouldn't change her answer (and Explore can see every path ends).`
+  /** The menu's choices: their text and settings live on the connection from the menu (set once the edges exist). */
+  const menuChoices = new Map<string, { choiceText: string; requires?: string; once?: true }>()
+  /**
+   * What you say depends on whether it's your first order: "A flat white, please." first,
+   * "And a flat white, please." once Pip has asked "Anything else?". Returns the node the menu leads to.
+   */
+  const say = (choiceText: string, first: string, more: string, extra: { requires?: string; once?: true } = {}) => {
+    const which = n('condition', {
+      expression: 'Seen.AnythingElse',
+      note: 'Have you ordered already? Pip\'s "Anything else?" line is tagged AnythingElse, so after it you say "And…" (true); the first order is said plainly (false).'
     })
-    const check = n('condition', { expression: `Player.Coins >= ${price}`, note: `Can you pay ${coins(price)}? True serves it, false sends you back to the menu.` })
+    const firstLine = n('dialogue', { speakerId: you.id, text: first })
+    const moreLine = n('dialogue', { speakerId: you.id, text: more })
+    e(which, moreLine, 'true')
+    e(which, firstLine, 'false')
+    menuChoices.set(which, { choiceText, ...extra })
+    return { which, firstLine, moreLine }
+  }
+
+  /** A priced order: pick it, check the coins, then Pip serves it (and takes the coins) or says you're short. */
+  const buy = (tag: string, menuText: string, text: string, moreText: string, price: number, reply: string, short: string) => {
+    const { which: pick, firstLine, moreLine } = say(`${menuText} (${coins(price)})`, text, moreText, { requires: `not Seen.${tag}` })
+    const check = n('condition', { expression: `Player.Coins >= ${price}`, note: `Can you pay ${coins(price)}? True serves it, false sends you back to the menu. Each order is offered until Pip has told you it's too dear: coins only go down, so asking again wouldn't change her answer (and Explore can see every path ends).` })
     const answer = n('dialogue', {
       speakerId: pip.id,
       text: reply,
@@ -201,17 +215,20 @@ function coffeeOrder(): Project {
       note: 'Effects spend the coins as the story passes through, so only once the check has passed.'
     })
     const tooDear = n('dialogue', { speakerId: pip.id, text: short, tag })
-    chain(pick, check)
+    chain(firstLine, check)
+    chain(moreLine, check)
     e(check, answer, 'true')
     e(check, tooDear, 'false')
     chain(answer, again)
     chain(tooDear, retry)
     return pick
   }
-  const flat = buy('FlatWhiteTooDear', 'A flat white', 'A flat white, please.', p.flatWhite, 'One flat white, with a fern on top.', `A flat white's ${coins(p.flatWhite)}, and you've got {Player.Coins}. Something a bit cheaper?`)
-  const cocoa = buy('CocoaTooDear', 'Hot chocolate', 'Hot chocolate. Extra marshmallows.', p.hotChocolate, 'Marshmallow tower, coming right up.', `Hot chocolate's ${coins(p.hotChocolate)}. You've only got {Player.Coins}, love. Anything else take your fancy?`)
-  const biscuit = buy('BiscuitTooDear', 'A ginger biscuit', 'And one of those ginger biscuits.', p.biscuit, 'Fresh from the jar. Lucky you.', "Biscuits are a coin each, and your pockets are empty. Water's free, though.")
-  const water = n('dialogue', { speakerId: you.id, menuText: 'Just water (free)', text: 'Just water, thanks.', once: true, note: 'Free, so you are never stuck with nothing to pick. Only once: after a glass it leaves the menu, so every path ends (Explore checks this).' })
+  const flat = buy('FlatWhiteTooDear', 'A flat white', 'A flat white, please.', 'And a flat white, please.', p.flatWhite, 'One flat white, with a fern on top.', `A flat white's ${coins(p.flatWhite)}, and you've got {Player.Coins}. Something a bit cheaper?`)
+  const cocoa = buy('CocoaTooDear', 'Hot chocolate', 'Hot chocolate. Extra marshmallows.', 'And a hot chocolate. Extra marshmallows.', p.hotChocolate, 'Marshmallow tower, coming right up.', `Hot chocolate's ${coins(p.hotChocolate)}. You've only got {Player.Coins}, love. Anything else take your fancy?`)
+  const biscuit = buy('BiscuitTooDear', 'A ginger biscuit', 'One of those ginger biscuits, please.', 'And one of those ginger biscuits.', p.biscuit, 'Fresh from the jar. Lucky you.', "Biscuits are a coin each, and your pockets are empty. Water's free, though.")
+  // Free, so you are never stuck with nothing to pick. Only once: after a glass it leaves the menu, so every path ends (Explore checks this).
+  const waterSay = say('Just water (free)', 'Just water, thanks.', 'And a glass of water, thanks.', { once: true })
+  const water = waterSay.which
   const waterYes = n('dialogue', { speakerId: pip.id, text: 'On the house!' })
   const done = n('dialogue', { speakerId: you.id, menuText: "That's everything", text: "That's everything, thanks." })
 
@@ -232,7 +249,13 @@ function coffeeOrder(): Project {
 
   chain(hello, menu)
   for (const option of [flat, cocoa, biscuit, water, done]) e(menu, option)
-  chain(water, waterYes, again)
+  for (const edge of Object.values(flow.edges)) {
+    const choice = edge.source === menu ? menuChoices.get(edge.target) : undefined
+    if (choice) Object.assign(edge, choice)
+  }
+  chain(waterSay.firstLine, waterYes)
+  chain(waterSay.moreLine, waterYes)
+  chain(waterYes, again)
   chain(again, loop)
   chain(done, canTip)
   e(canTip, tipAsk, 'true')

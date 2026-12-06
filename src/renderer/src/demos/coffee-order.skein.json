@@ -5,7 +5,7 @@
       "id": "0a1943b8-de62-44b6-b829-ef96c400b453",
       "name": "You",
       "order": 1,
-      "portraitId": "bf396810-53ab-4e12-97f5-5556a4a9cddf",
+      "portraitId": "beb4ddf5-9be7-4ad4-9444-570c0e454e23",
       "technicalName": "You",
       "templateId": "26ef41ca-b9e2-4938-b43c-0c7924179f49",
       "values": {}
@@ -14,11 +14,11 @@
       "folderId": null,
       "id": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
       "imageIds": [
-        "582344cc-8656-4b56-ba6e-e815c31ec0b8"
+        "42ec8730-f53f-46aa-84a8-cd46c9c376c6"
       ],
       "name": "Pip the Barista",
       "order": 0,
-      "portraitId": "898bcf78-90b0-4980-85cb-aa85b0fbb062",
+      "portraitId": "59419459-5f80-4bfd-a8c5-b7e447bafe2e",
       "technicalName": "Pip",
       "templateId": "26ef41ca-b9e2-4938-b43c-0c7924179f49",
       "values": {
@@ -29,174 +29,285 @@
   "flows": {
     "ced87b88-daaf-445d-b4da-e4db7d994a39": {
       "edges": {
-        "0c30d301-3a52-40b9-a12d-e3fff5a132de": {
-          "choiceLineId": "ORDER_e806b5_M",
-          "choiceText": "Drop a coin in the jar (1 coin)",
-          "id": "0c30d301-3a52-40b9-a12d-e3fff5a132de",
+        "01d9c28a-c954-4c7c-951a-bee15e2e08bc": {
+          "id": "01d9c28a-c954-4c7c-951a-bee15e2e08bc",
           "order": 0,
-          "source": "3e3ed6f2-037a-480e-8cbb-4ecca714cf14",
-          "sourceHandle": "out",
-          "target": "e806b5f5-6c94-42ff-b89f-5fc62100f61c",
-          "targetHandle": "in"
-        },
-        "1567adc0-af36-4602-8819-8cf8352fafa9": {
-          "id": "1567adc0-af36-4602-8819-8cf8352fafa9",
-          "order": 0,
-          "source": "9b82776d-8628-4627-b226-48c27269f744",
-          "sourceHandle": "out",
-          "target": "cacd8530-4099-4fdd-9deb-00f2f5862ed7",
-          "targetHandle": "in"
-        },
-        "15cd4677-e05a-48c5-bdff-82f3fed5599e": {
-          "choiceLineId": "ORDER_8ae4d8_M",
-          "choiceText": "A flat white (4 coins)",
-          "id": "15cd4677-e05a-48c5-bdff-82f3fed5599e",
-          "order": 0,
-          "source": "4d02fe43-acf4-4a6c-9821-85f2d7c2363b",
-          "sourceHandle": "out",
-          "target": "8ae4d8b2-498c-4e27-ae8b-dc9c1250a20a",
-          "targetHandle": "in"
-        },
-        "3370cb69-5821-400c-9f5c-f903a1ff3b0c": {
-          "id": "3370cb69-5821-400c-9f5c-f903a1ff3b0c",
-          "order": 0,
-          "source": "4e618761-4a7b-4a10-8141-63b7b3572b86",
-          "sourceHandle": "false",
-          "target": "95c68fc0-fab0-4604-a848-676b8cae6457",
-          "targetHandle": "in"
-        },
-        "356894d9-a1b8-4a55-b538-6dde078edf22": {
-          "id": "356894d9-a1b8-4a55-b538-6dde078edf22",
-          "order": 0,
-          "source": "ab47bb16-3c0b-4623-8346-43d31c58ee54",
-          "sourceHandle": "true",
-          "target": "f75bfe35-28ec-4546-b095-c89c5619631c",
-          "targetHandle": "in"
-        },
-        "3a6fbf56-0b22-4a7c-afa0-cd4a16836351": {
-          "id": "3a6fbf56-0b22-4a7c-afa0-cd4a16836351",
-          "order": 0,
-          "source": "cacd8530-4099-4fdd-9deb-00f2f5862ed7",
-          "sourceHandle": "out",
-          "target": "0741fc17-fbf7-4546-9dd8-1806b89c4027",
-          "targetHandle": "in"
-        },
-        "3fdd7395-d6bb-4a02-9016-a40751959458": {
-          "id": "3fdd7395-d6bb-4a02-9016-a40751959458",
-          "order": 0,
-          "source": "9eb24ac3-9831-4e87-ae9e-0c4e6270731e",
-          "sourceHandle": "out",
-          "target": "3e3ed6f2-037a-480e-8cbb-4ecca714cf14",
-          "targetHandle": "in"
-        },
-        "46c3984d-a437-44b2-becf-1277d4851c32": {
-          "id": "46c3984d-a437-44b2-becf-1277d4851c32",
-          "order": 0,
-          "source": "3e650e41-25fe-4d23-8e47-869ff26e6d86",
+          "source": "976020b0-2819-4274-b45d-0332a1ee7eb5",
           "sourceHandle": "out",
           "target": "dea9307f-cb93-4cab-a18a-262ddf21689e",
           "targetHandle": "in"
         },
-        "4acd6309-191c-4638-b623-87b69c345d46": {
-          "choiceLineId": "ORDER_24f4f7_M",
-          "choiceText": "That's everything",
-          "id": "4acd6309-191c-4638-b623-87b69c345d46",
-          "order": 4,
-          "source": "4d02fe43-acf4-4a6c-9821-85f2d7c2363b",
-          "sourceHandle": "out",
-          "target": "24f4f7b2-a4e3-4cb6-8786-1a02a45e688d",
-          "targetHandle": "in"
-        },
-        "53f27cf1-f9f8-4a16-b00b-a217009d0854": {
-          "id": "53f27cf1-f9f8-4a16-b00b-a217009d0854",
+        "104ee675-9c9f-41fe-b572-72147d1a4554": {
+          "id": "104ee675-9c9f-41fe-b572-72147d1a4554",
           "order": 0,
-          "source": "dffcc3a7-c7e0-418a-9b3d-08a2b203cd52",
+          "source": "7bf7c155-82db-4741-ba0e-c676145dd176",
           "sourceHandle": "out",
-          "target": "f5137258-5626-4e91-9a0c-77e10ede9939",
+          "target": "783b52f7-564c-4b58-afb5-12afa186f9b8",
           "targetHandle": "in"
         },
-        "5c5ca517-d325-490a-a385-e48fdbb16a2b": {
-          "choiceLineId": "ORDER_2c5fa1_M",
-          "choiceText": "Hot chocolate (3 coins)",
-          "id": "5c5ca517-d325-490a-a385-e48fdbb16a2b",
-          "order": 1,
-          "source": "4d02fe43-acf4-4a6c-9821-85f2d7c2363b",
-          "sourceHandle": "out",
-          "target": "2c5fa18f-ae51-40ba-a613-c71cdd3e4354",
-          "targetHandle": "in"
-        },
-        "62413dd9-0b3a-4a0b-9dd9-ec127f1812ae": {
-          "choiceLineId": "ORDER_0998f5_M",
-          "choiceText": "Drop in a handful (3 coins)",
-          "id": "62413dd9-0b3a-4a0b-9dd9-ec127f1812ae",
-          "order": 1,
-          "source": "3e3ed6f2-037a-480e-8cbb-4ecca714cf14",
-          "sourceHandle": "out",
+        "1169b66a-9af9-4a68-9084-50078bb7155b": {
+          "id": "1169b66a-9af9-4a68-9084-50078bb7155b",
+          "order": 0,
+          "source": "e806b5f5-6c94-42ff-b89f-5fc62100f61c",
+          "sourceHandle": "false",
           "target": "0998f58f-8eb4-4574-83a1-238d25a04648",
           "targetHandle": "in"
         },
-        "664b6fc6-d3e3-4a95-85c3-7293076f624b": {
-          "id": "664b6fc6-d3e3-4a95-85c3-7293076f624b",
+        "15635f8a-ff9c-4fa4-adc5-1cc0a51e6436": {
+          "id": "15635f8a-ff9c-4fa4-adc5-1cc0a51e6436",
           "order": 0,
-          "source": "a215bbd7-fce7-4eae-bcc9-7e2763140510",
-          "sourceHandle": "out",
-          "target": "42292677-ed92-40ca-8d6b-dc4910ee64fd",
-          "targetHandle": "in"
-        },
-        "67cfbaeb-9d6d-4917-8df3-64638a14c260": {
-          "id": "67cfbaeb-9d6d-4917-8df3-64638a14c260",
-          "order": 0,
-          "source": "f5137258-5626-4e91-9a0c-77e10ede9939",
-          "sourceHandle": "false",
-          "target": "976020b0-2819-4274-b45d-0332a1ee7eb5",
-          "targetHandle": "in"
-        },
-        "68096816-8e6f-4234-b543-0ce8c8587104": {
-          "id": "68096816-8e6f-4234-b543-0ce8c8587104",
-          "order": 0,
-          "source": "4e618761-4a7b-4a10-8141-63b7b3572b86",
+          "source": "356894d9-a1b8-4a55-b538-6dde078edf22",
           "sourceHandle": "true",
-          "target": "c811c3ba-8a09-4348-a013-254891dd5abf",
+          "target": "a618af6a-5bd7-45ac-9037-ec7684c68a42",
           "targetHandle": "in"
         },
-        "783b52f7-564c-4b58-afb5-12afa186f9b8": {
-          "choiceLineId": "ORDER_01d9c2_M",
-          "choiceText": "Just water (free)",
-          "id": "783b52f7-564c-4b58-afb5-12afa186f9b8",
-          "order": 3,
-          "source": "4d02fe43-acf4-4a6c-9821-85f2d7c2363b",
+        "1e87e0fe-46a4-490c-a259-3c206efc9c1b": {
+          "id": "1e87e0fe-46a4-490c-a259-3c206efc9c1b",
+          "order": 0,
+          "source": "3fdd7395-d6bb-4a02-9016-a40751959458",
+          "sourceHandle": "false",
+          "target": "62413dd9-0b3a-4a0b-9dd9-ec127f1812ae",
+          "targetHandle": "in"
+        },
+        "22ced109-bd84-495c-a391-ae6f004458ed": {
+          "id": "22ced109-bd84-495c-a391-ae6f004458ed",
+          "order": 0,
+          "source": "aebe05d8-e4d7-44a6-9f3d-df8fe152202b",
           "sourceHandle": "out",
-          "target": "01d9c28a-c954-4c7c-951a-bee15e2e08bc",
+          "target": "c6cedecd-171b-48e8-a2a3-18e4391a311a",
           "targetHandle": "in"
         },
-        "7bf7c155-82db-4741-ba0e-c676145dd176": {
-          "id": "7bf7c155-82db-4741-ba0e-c676145dd176",
+        "2a8f7e26-4c25-4735-88d1-f62700d95ee6": {
+          "id": "2a8f7e26-4c25-4735-88d1-f62700d95ee6",
+          "order": 0,
+          "source": "d335eedf-70b2-46a9-be5d-bc6d5bbe0c60",
+          "sourceHandle": "out",
+          "target": "3fdd7395-d6bb-4a02-9016-a40751959458",
+          "targetHandle": "in"
+        },
+        "2c5fa18f-ae51-40ba-a613-c71cdd3e4354": {
+          "id": "2c5fa18f-ae51-40ba-a613-c71cdd3e4354",
+          "order": 0,
+          "source": "f75bfe35-28ec-4546-b095-c89c5619631c",
+          "sourceHandle": "out",
+          "target": "356894d9-a1b8-4a55-b538-6dde078edf22",
+          "targetHandle": "in"
+        },
+        "33418534-6251-41a2-967e-0ff02b5ca29b": {
+          "id": "33418534-6251-41a2-967e-0ff02b5ca29b",
+          "order": 0,
+          "source": "7ca98785-9555-4a49-aa39-5cb739bd43c2",
+          "sourceHandle": "out",
+          "target": "c00b3f3d-e1de-4556-8e3f-fc777c46d890",
+          "targetHandle": "in"
+        },
+        "3370cb69-5821-400c-9f5c-f903a1ff3b0c": {
+          "id": "3370cb69-5821-400c-9f5c-f903a1ff3b0c",
           "order": 0,
           "source": "24cb6ec4-a792-48c8-81ec-242f19fc1142",
           "sourceHandle": "out",
           "target": "4d02fe43-acf4-4a6c-9821-85f2d7c2363b",
           "targetHandle": "in"
         },
-        "7ca98785-9555-4a49-aa39-5cb739bd43c2": {
-          "id": "7ca98785-9555-4a49-aa39-5cb739bd43c2",
+        "3e3ed6f2-037a-480e-8cbb-4ecca714cf14": {
+          "id": "3e3ed6f2-037a-480e-8cbb-4ecca714cf14",
+          "order": 0,
+          "source": "3c08f5af-0dbd-44e4-850e-685e3c11abd1",
+          "sourceHandle": "false",
+          "target": "24f4f7b2-a4e3-4cb6-8786-1a02a45e688d",
+          "targetHandle": "in"
+        },
+        "3e650e41-25fe-4d23-8e47-869ff26e6d86": {
+          "id": "3e650e41-25fe-4d23-8e47-869ff26e6d86",
+          "order": 0,
+          "source": "8ae4d8b2-498c-4e27-ae8b-dc9c1250a20a",
+          "sourceHandle": "true",
+          "target": "f75bfe35-28ec-4546-b095-c89c5619631c",
+          "targetHandle": "in"
+        },
+        "42292677-ed92-40ca-8d6b-dc4910ee64fd": {
+          "id": "42292677-ed92-40ca-8d6b-dc4910ee64fd",
+          "order": 0,
+          "source": "0998f58f-8eb4-4574-83a1-238d25a04648",
+          "sourceHandle": "out",
+          "target": "dea9307f-cb93-4cab-a18a-262ddf21689e",
+          "targetHandle": "in"
+        },
+        "46c3984d-a437-44b2-becf-1277d4851c32": {
+          "id": "46c3984d-a437-44b2-becf-1277d4851c32",
+          "order": 0,
+          "source": "ab47bb16-3c0b-4623-8346-43d31c58ee54",
+          "sourceHandle": "out",
+          "target": "356894d9-a1b8-4a55-b538-6dde078edf22",
+          "targetHandle": "in"
+        },
+        "4e618761-4a7b-4a10-8141-63b7b3572b86": {
+          "id": "4e618761-4a7b-4a10-8141-63b7b3572b86",
           "order": 0,
           "source": "24f4f7b2-a4e3-4cb6-8786-1a02a45e688d",
           "sourceHandle": "out",
-          "target": "ea73abc1-76c6-4e8e-99b8-32986498a381",
+          "target": "e806b5f5-6c94-42ff-b89f-5fc62100f61c",
           "targetHandle": "in"
         },
-        "881305df-0db4-4128-a69e-481e505eab3f": {
-          "id": "881305df-0db4-4128-a69e-481e505eab3f",
+        "53f27cf1-f9f8-4a16-b00b-a217009d0854": {
+          "id": "53f27cf1-f9f8-4a16-b00b-a217009d0854",
           "order": 0,
-          "source": "3c08f5af-0dbd-44e4-850e-685e3c11abd1",
+          "source": "eb600423-06c3-4d2d-b908-5ff1e7c41b7a",
+          "sourceHandle": "out",
+          "target": "f5137258-5626-4e91-9a0c-77e10ede9939",
+          "targetHandle": "in"
+        },
+        "582344cc-8656-4b56-ba6e-e815c31ec0b8": {
+          "id": "582344cc-8656-4b56-ba6e-e815c31ec0b8",
+          "order": 0,
+          "source": "4acd6309-191c-4638-b623-87b69c345d46",
+          "sourceHandle": "out",
+          "target": "b5387b48-ea62-4bee-a537-4a268f7e2cc6",
+          "targetHandle": "in"
+        },
+        "5bce0a00-0ccb-4ef4-a166-daf9f6c62e89": {
+          "id": "5bce0a00-0ccb-4ef4-a166-daf9f6c62e89",
+          "order": 0,
+          "source": "62413dd9-0b3a-4a0b-9dd9-ec127f1812ae",
+          "sourceHandle": "out",
+          "target": "e8b0585a-a64d-49dc-b0db-cf5b9c5d30a6",
+          "targetHandle": "in"
+        },
+        "5c5ca517-d325-490a-a385-e48fdbb16a2b": {
+          "id": "5c5ca517-d325-490a-a385-e48fdbb16a2b",
+          "order": 0,
+          "source": "c151a40b-d27e-49fd-90ef-2dda3b88a00c",
+          "sourceHandle": "true",
+          "target": "15cd4677-e05a-48c5-bdff-82f3fed5599e",
+          "targetHandle": "in"
+        },
+        "5f904c4d-811d-44cc-8957-72bd575e7ee4": {
+          "id": "5f904c4d-811d-44cc-8957-72bd575e7ee4",
+          "order": 0,
+          "source": "3fdd7395-d6bb-4a02-9016-a40751959458",
+          "sourceHandle": "true",
+          "target": "0c30d301-3a52-40b9-a12d-e3fff5a132de",
+          "targetHandle": "in"
+        },
+        "664b6fc6-d3e3-4a95-85c3-7293076f624b": {
+          "choiceLineId": "ORDER_664b6f_M",
+          "choiceText": "Hot chocolate (3 coins)",
+          "id": "664b6fc6-d3e3-4a95-85c3-7293076f624b",
+          "order": 1,
+          "requires": "not Seen.CocoaTooDear",
+          "source": "4d02fe43-acf4-4a6c-9821-85f2d7c2363b",
+          "sourceHandle": "out",
+          "target": "a7302af5-cc64-4a50-8f55-05c1e757de17",
+          "targetHandle": "in"
+        },
+        "67cfbaeb-9d6d-4917-8df3-64638a14c260": {
+          "id": "67cfbaeb-9d6d-4917-8df3-64638a14c260",
+          "order": 0,
+          "source": "f5137258-5626-4e91-9a0c-77e10ede9939",
+          "sourceHandle": "true",
+          "target": "6f9dfada-3480-4250-9a57-0bdfafc99925",
+          "targetHandle": "in"
+        },
+        "6b96227d-6c15-4da5-8367-f57cbd17b7c2": {
+          "choiceLineId": "ORDER_6b9622_M",
+          "choiceText": "Just water (free)",
+          "id": "6b96227d-6c15-4da5-8367-f57cbd17b7c2",
+          "once": true,
+          "order": 3,
+          "source": "4d02fe43-acf4-4a6c-9821-85f2d7c2363b",
+          "sourceHandle": "out",
+          "target": "c151a40b-d27e-49fd-90ef-2dda3b88a00c",
+          "targetHandle": "in"
+        },
+        "6ba47497-7491-439b-8fa6-8c24c3830a4f": {
+          "id": "6ba47497-7491-439b-8fa6-8c24c3830a4f",
+          "order": 0,
+          "source": "881305df-0db4-4128-a69e-481e505eab3f",
+          "sourceHandle": "out",
+          "target": "3a6fbf56-0b22-4a7c-afa0-cd4a16836351",
+          "targetHandle": "in"
+        },
+        "79ae52e0-fe81-4c1c-8f47-1e2344c23418": {
+          "id": "79ae52e0-fe81-4c1c-8f47-1e2344c23418",
+          "order": 0,
+          "source": "783b52f7-564c-4b58-afb5-12afa186f9b8",
           "sourceHandle": "out",
           "target": "cacd8530-4099-4fdd-9deb-00f2f5862ed7",
           "targetHandle": "in"
         },
-        "916ac652-a47d-41fd-9d07-24379b63b5e7": {
-          "id": "916ac652-a47d-41fd-9d07-24379b63b5e7",
+        "898bcf78-90b0-4980-85cb-aa85b0fbb062": {
+          "id": "898bcf78-90b0-4980-85cb-aa85b0fbb062",
           "order": 0,
-          "source": "f75bfe35-28ec-4546-b095-c89c5619631c",
+          "source": "cacd8530-4099-4fdd-9deb-00f2f5862ed7",
+          "sourceHandle": "out",
+          "target": "0741fc17-fbf7-4546-9dd8-1806b89c4027",
+          "targetHandle": "in"
+        },
+        "8e9372d9-9fe0-42c8-82e1-85824be0427e": {
+          "choiceLineId": "ORDER_aebe05_M",
+          "choiceText": "Not today",
+          "id": "8e9372d9-9fe0-42c8-82e1-85824be0427e",
+          "order": 2,
+          "source": "3a6fbf56-0b22-4a7c-afa0-cd4a16836351",
+          "sourceHandle": "out",
+          "target": "aebe05d8-e4d7-44a6-9f3d-df8fe152202b",
+          "targetHandle": "in"
+        },
+        "95c68fc0-fab0-4604-a848-676b8cae6457": {
+          "id": "95c68fc0-fab0-4604-a848-676b8cae6457",
+          "order": 0,
+          "source": "e806b5f5-6c94-42ff-b89f-5fc62100f61c",
+          "sourceHandle": "true",
+          "target": "a6b62ca1-83e6-47c0-966d-31c907a08d0a",
+          "targetHandle": "in"
+        },
+        "977d1dad-7990-4be2-ab65-0ee6735371dd": {
+          "choiceLineId": "ORDER_977d1d_M",
+          "choiceText": "A ginger biscuit (1 coin)",
+          "id": "977d1dad-7990-4be2-ab65-0ee6735371dd",
+          "order": 2,
+          "requires": "not Seen.BiscuitTooDear",
+          "source": "4d02fe43-acf4-4a6c-9821-85f2d7c2363b",
+          "sourceHandle": "out",
+          "target": "3c08f5af-0dbd-44e4-850e-685e3c11abd1",
+          "targetHandle": "in"
+        },
+        "9b82776d-8628-4627-b226-48c27269f744": {
+          "id": "9b82776d-8628-4627-b226-48c27269f744",
+          "order": 0,
+          "source": "356894d9-a1b8-4a55-b538-6dde078edf22",
+          "sourceHandle": "false",
+          "target": "916ac652-a47d-41fd-9d07-24379b63b5e7",
+          "targetHandle": "in"
+        },
+        "9e67e600-8a8f-40ad-a9fb-3cbf250027cf": {
+          "id": "9e67e600-8a8f-40ad-a9fb-3cbf250027cf",
+          "order": 0,
+          "source": "a618af6a-5bd7-45ac-9037-ec7684c68a42",
+          "sourceHandle": "out",
+          "target": "cacd8530-4099-4fdd-9deb-00f2f5862ed7",
+          "targetHandle": "in"
+        },
+        "9eb24ac3-9831-4e87-ae9e-0c4e6270731e": {
+          "id": "9eb24ac3-9831-4e87-ae9e-0c4e6270731e",
+          "order": 0,
+          "source": "3c08f5af-0dbd-44e4-850e-685e3c11abd1",
+          "sourceHandle": "true",
+          "target": "ea73abc1-76c6-4e8e-99b8-32986498a381",
+          "targetHandle": "in"
+        },
+        "9f6c9d19-17f0-4241-8b06-d155d4877ad0": {
+          "id": "9f6c9d19-17f0-4241-8b06-d155d4877ad0",
+          "order": 0,
+          "source": "15cd4677-e05a-48c5-bdff-82f3fed5599e",
+          "sourceHandle": "out",
+          "target": "783b52f7-564c-4b58-afb5-12afa186f9b8",
+          "targetHandle": "in"
+        },
+        "a215bbd7-fce7-4eae-bcc9-7e2763140510": {
+          "id": "a215bbd7-fce7-4eae-bcc9-7e2763140510",
+          "order": 0,
+          "source": "a6b62ca1-83e6-47c0-966d-31c907a08d0a",
           "sourceHandle": "out",
           "target": "cacd8530-4099-4fdd-9deb-00f2f5862ed7",
           "targetHandle": "in"
@@ -204,141 +315,130 @@
         "a3e0130b-9c9b-404e-a07f-66eb02ccad37": {
           "id": "a3e0130b-9c9b-404e-a07f-66eb02ccad37",
           "order": 0,
-          "source": "2c5fa18f-ae51-40ba-a613-c71cdd3e4354",
-          "sourceHandle": "out",
-          "target": "15635f8a-ff9c-4fa4-adc5-1cc0a51e6436",
-          "targetHandle": "in"
-        },
-        "a47cf1a8-6e09-41c7-ba0a-c5eb1d981fb0": {
-          "id": "a47cf1a8-6e09-41c7-ba0a-c5eb1d981fb0",
-          "order": 0,
-          "source": "976020b0-2819-4274-b45d-0332a1ee7eb5",
+          "source": "916ac652-a47d-41fd-9d07-24379b63b5e7",
           "sourceHandle": "out",
           "target": "dea9307f-cb93-4cab-a18a-262ddf21689e",
           "targetHandle": "in"
         },
-        "a618af6a-5bd7-45ac-9037-ec7684c68a42": {
-          "id": "a618af6a-5bd7-45ac-9037-ec7684c68a42",
-          "order": 0,
-          "source": "ab47bb16-3c0b-4623-8346-43d31c58ee54",
-          "sourceHandle": "false",
-          "target": "3e650e41-25fe-4d23-8e47-869ff26e6d86",
-          "targetHandle": "in"
-        },
-        "a7302af5-cc64-4a50-8f55-05c1e757de17": {
-          "id": "a7302af5-cc64-4a50-8f55-05c1e757de17",
-          "order": 0,
-          "source": "15635f8a-ff9c-4fa4-adc5-1cc0a51e6436",
-          "sourceHandle": "true",
-          "target": "9b82776d-8628-4627-b226-48c27269f744",
-          "targetHandle": "in"
-        },
-        "aebe05d8-e4d7-44a6-9f3d-df8fe152202b": {
-          "id": "aebe05d8-e4d7-44a6-9f3d-df8fe152202b",
-          "order": 0,
-          "source": "e806b5f5-6c94-42ff-b89f-5fc62100f61c",
-          "sourceHandle": "out",
-          "target": "a6b62ca1-83e6-47c0-966d-31c907a08d0a",
-          "targetHandle": "in"
-        },
-        "afb64551-5847-43ec-9c32-cb5984340cf2": {
-          "id": "afb64551-5847-43ec-9c32-cb5984340cf2",
-          "order": 0,
-          "source": "8ae4d8b2-498c-4e27-ae8b-dc9c1250a20a",
-          "sourceHandle": "out",
-          "target": "ab47bb16-3c0b-4623-8346-43d31c58ee54",
-          "targetHandle": "in"
-        },
-        "b5387b48-ea62-4bee-a537-4a268f7e2cc6": {
-          "id": "b5387b48-ea62-4bee-a537-4a268f7e2cc6",
-          "order": 0,
-          "source": "01d9c28a-c954-4c7c-951a-bee15e2e08bc",
-          "sourceHandle": "out",
-          "target": "3c08f5af-0dbd-44e4-850e-685e3c11abd1",
-          "targetHandle": "in"
-        },
-        "b72795a7-3df1-428c-8627-f40c02a981dc": {
-          "id": "b72795a7-3df1-428c-8627-f40c02a981dc",
+        "a47cf1a8-6e09-41c7-ba0a-c5eb1d981fb0": {
+          "id": "a47cf1a8-6e09-41c7-ba0a-c5eb1d981fb0",
           "order": 0,
           "source": "6f9dfada-3480-4250-9a57-0bdfafc99925",
           "sourceHandle": "out",
           "target": "cacd8530-4099-4fdd-9deb-00f2f5862ed7",
           "targetHandle": "in"
         },
-        "bf943a1a-221c-44ba-9b15-5e2677bd8148": {
-          "choiceLineId": "ORDER_dffcc3_M",
-          "choiceText": "A ginger biscuit (1 coin)",
-          "id": "bf943a1a-221c-44ba-9b15-5e2677bd8148",
-          "order": 2,
-          "source": "4d02fe43-acf4-4a6c-9821-85f2d7c2363b",
-          "sourceHandle": "out",
-          "target": "dffcc3a7-c7e0-418a-9b3d-08a2b203cd52",
+        "afb64551-5847-43ec-9c32-cb5984340cf2": {
+          "id": "afb64551-5847-43ec-9c32-cb5984340cf2",
+          "order": 0,
+          "source": "8ae4d8b2-498c-4e27-ae8b-dc9c1250a20a",
+          "sourceHandle": "false",
+          "target": "ab47bb16-3c0b-4623-8346-43d31c58ee54",
           "targetHandle": "in"
         },
-        "c00b3f3d-e1de-4556-8e3f-fc777c46d890": {
-          "id": "c00b3f3d-e1de-4556-8e3f-fc777c46d890",
+        "b72795a7-3df1-428c-8627-f40c02a981dc": {
+          "id": "b72795a7-3df1-428c-8627-f40c02a981dc",
+          "order": 0,
+          "source": "f5137258-5626-4e91-9a0c-77e10ede9939",
+          "sourceHandle": "false",
+          "target": "976020b0-2819-4274-b45d-0332a1ee7eb5",
+          "targetHandle": "in"
+        },
+        "bf396810-53ab-4e12-97f5-5556a4a9cddf": {
+          "id": "bf396810-53ab-4e12-97f5-5556a4a9cddf",
+          "order": 0,
+          "source": "b5387b48-ea62-4bee-a537-4a268f7e2cc6",
+          "sourceHandle": "true",
+          "target": "881305df-0db4-4128-a69e-481e505eab3f",
+          "targetHandle": "in"
+        },
+        "bf943a1a-221c-44ba-9b15-5e2677bd8148": {
+          "id": "bf943a1a-221c-44ba-9b15-5e2677bd8148",
+          "order": 0,
+          "source": "c151a40b-d27e-49fd-90ef-2dda3b88a00c",
+          "sourceHandle": "false",
+          "target": "7bf7c155-82db-4741-ba0e-c676145dd176",
+          "targetHandle": "in"
+        },
+        "c811c3ba-8a09-4348-a013-254891dd5abf": {
+          "id": "c811c3ba-8a09-4348-a013-254891dd5abf",
           "order": 0,
           "source": "ea73abc1-76c6-4e8e-99b8-32986498a381",
-          "sourceHandle": "true",
-          "target": "9eb24ac3-9831-4e87-ae9e-0c4e6270731e",
-          "targetHandle": "in"
-        },
-        "c6cedecd-171b-48e8-a2a3-18e4391a311a": {
-          "id": "c6cedecd-171b-48e8-a2a3-18e4391a311a",
-          "order": 0,
-          "source": "0998f58f-8eb4-4574-83a1-238d25a04648",
           "sourceHandle": "out",
-          "target": "4e618761-4a7b-4a10-8141-63b7b3572b86",
+          "target": "e806b5f5-6c94-42ff-b89f-5fc62100f61c",
           "targetHandle": "in"
         },
         "c92056a0-f8ff-42de-9e2c-96c4548095b6": {
           "id": "c92056a0-f8ff-42de-9e2c-96c4548095b6",
           "order": 0,
-          "source": "f5137258-5626-4e91-9a0c-77e10ede9939",
-          "sourceHandle": "true",
-          "target": "6f9dfada-3480-4250-9a57-0bdfafc99925",
+          "source": "1567adc0-af36-4602-8819-8cf8352fafa9",
+          "sourceHandle": "out",
+          "target": "f5137258-5626-4e91-9a0c-77e10ede9939",
           "targetHandle": "in"
         },
         "c9c1f187-8df9-43f5-b0e9-13eda44b0ff3": {
+          "choiceLineId": "ORDER_c9c1f1_M",
+          "choiceText": "A flat white (4 coins)",
           "id": "c9c1f187-8df9-43f5-b0e9-13eda44b0ff3",
           "order": 0,
-          "source": "95c68fc0-fab0-4604-a848-676b8cae6457",
+          "requires": "not Seen.FlatWhiteTooDear",
+          "source": "4d02fe43-acf4-4a6c-9821-85f2d7c2363b",
           "sourceHandle": "out",
-          "target": "1169b66a-9af9-4a68-9084-50078bb7155b",
-          "targetHandle": "in"
-        },
-        "d335eedf-70b2-46a9-be5d-bc6d5bbe0c60": {
-          "id": "d335eedf-70b2-46a9-be5d-bc6d5bbe0c60",
-          "order": 0,
-          "source": "ea73abc1-76c6-4e8e-99b8-32986498a381",
-          "sourceHandle": "false",
-          "target": "c151a40b-d27e-49fd-90ef-2dda3b88a00c",
+          "target": "8ae4d8b2-498c-4e27-ae8b-dc9c1250a20a",
           "targetHandle": "in"
         },
         "dc6e8651-7f34-4c45-8662-bc41389d3413": {
           "id": "dc6e8651-7f34-4c45-8662-bc41389d3413",
           "order": 0,
-          "source": "9e67e600-8a8f-40ad-a9fb-3cbf250027cf",
-          "sourceHandle": "out",
-          "target": "dea9307f-cb93-4cab-a18a-262ddf21689e",
+          "source": "a7302af5-cc64-4a50-8f55-05c1e757de17",
+          "sourceHandle": "true",
+          "target": "1567adc0-af36-4602-8819-8cf8352fafa9",
           "targetHandle": "in"
         },
-        "e8b0585a-a64d-49dc-b0db-cf5b9c5d30a6": {
-          "choiceLineId": "ORDER_a215bb_M",
-          "choiceText": "Not today",
-          "id": "e8b0585a-a64d-49dc-b0db-cf5b9c5d30a6",
-          "order": 2,
-          "source": "3e3ed6f2-037a-480e-8cbb-4ecca714cf14",
-          "sourceHandle": "out",
-          "target": "a215bbd7-fce7-4eae-bcc9-7e2763140510",
-          "targetHandle": "in"
-        },
-        "eb600423-06c3-4d2d-b908-5ff1e7c41b7a": {
-          "id": "eb600423-06c3-4d2d-b908-5ff1e7c41b7a",
+        "dffcc3a7-c7e0-418a-9b3d-08a2b203cd52": {
+          "id": "dffcc3a7-c7e0-418a-9b3d-08a2b203cd52",
           "order": 0,
-          "source": "15635f8a-ff9c-4fa4-adc5-1cc0a51e6436",
+          "source": "a7302af5-cc64-4a50-8f55-05c1e757de17",
           "sourceHandle": "false",
-          "target": "9e67e600-8a8f-40ad-a9fb-3cbf250027cf",
+          "target": "eb600423-06c3-4d2d-b908-5ff1e7c41b7a",
+          "targetHandle": "in"
+        },
+        "e8ec8ca3-2be3-4f98-877e-276580b09f16": {
+          "choiceLineId": "ORDER_4acd63_M",
+          "choiceText": "That's everything",
+          "id": "e8ec8ca3-2be3-4f98-877e-276580b09f16",
+          "order": 4,
+          "source": "4d02fe43-acf4-4a6c-9821-85f2d7c2363b",
+          "sourceHandle": "out",
+          "target": "4acd6309-191c-4638-b623-87b69c345d46",
+          "targetHandle": "in"
+        },
+        "ed3bc953-e660-4aa5-baf5-766f2ffdf67d": {
+          "choiceLineId": "ORDER_d335ee_M",
+          "choiceText": "Drop in a handful (3 coins)",
+          "id": "ed3bc953-e660-4aa5-baf5-766f2ffdf67d",
+          "order": 1,
+          "source": "3a6fbf56-0b22-4a7c-afa0-cd4a16836351",
+          "sourceHandle": "out",
+          "target": "d335eedf-70b2-46a9-be5d-bc6d5bbe0c60",
+          "targetHandle": "in"
+        },
+        "f037dc15-e97a-4105-a7c2-652db6ef2401": {
+          "id": "f037dc15-e97a-4105-a7c2-652db6ef2401",
+          "order": 0,
+          "source": "b5387b48-ea62-4bee-a537-4a268f7e2cc6",
+          "sourceHandle": "false",
+          "target": "68096816-8e6f-4234-b543-0ce8c8587104",
+          "targetHandle": "in"
+        },
+        "fe80a835-8922-4af3-8c7c-cfc930fcc7dc": {
+          "choiceLineId": "ORDER_7ca987_M",
+          "choiceText": "Drop a coin in the jar (1 coin)",
+          "id": "fe80a835-8922-4af3-8c7c-cfc930fcc7dc",
+          "order": 0,
+          "source": "3a6fbf56-0b22-4a7c-afa0-cd4a16836351",
+          "sourceHandle": "out",
+          "target": "7ca98785-9555-4a49-aa39-5cb739bd43c2",
           "targetHandle": "in"
         }
       },
@@ -346,21 +446,6 @@
       "id": "ced87b88-daaf-445d-b4da-e4db7d994a39",
       "name": "The Order",
       "nodes": {
-        "01d9c28a-c954-4c7c-951a-bee15e2e08bc": {
-          "data": {
-            "lineId": "ORDER_01d9c2",
-            "note": "Free, so you are never stuck with nothing to pick. Only once: after a glass it leaves the menu, so every path ends (Explore checks this).",
-            "once": true,
-            "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
-            "text": "Just water, thanks."
-          },
-          "id": "01d9c28a-c954-4c7c-951a-bee15e2e08bc",
-          "position": {
-            "x": 0,
-            "y": 632
-          },
-          "type": "dialogue"
-        },
         "0741fc17-fbf7-4546-9dd8-1806b89c4027": {
           "data": {
             "note": "A jump continues the flow somewhere else: here, back to the menu, so you can keep ordering until the coins run out.",
@@ -368,48 +453,65 @@
           },
           "id": "0741fc17-fbf7-4546-9dd8-1806b89c4027",
           "position": {
-            "x": 472,
-            "y": 1264
+            "x": 784,
+            "y": 1472
           },
           "type": "jump"
         },
         "0998f58f-8eb4-4574-83a1-238d25a04648": {
           "data": {
             "lineId": "ORDER_0998f5",
-            "requires": "not Seen.TipTooBig",
-            "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
-            "text": "Keep the change. All of it."
+            "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
+            "tag": "BiscuitTooDear",
+            "text": "Biscuits are a coin each, and your pockets are empty. Water's free, though."
           },
           "id": "0998f58f-8eb4-4574-83a1-238d25a04648",
           "position": {
-            "x": 2216,
-            "y": 1264
+            "x": 1896,
+            "y": 1048
           },
           "type": "dialogue"
         },
-        "1169b66a-9af9-4a68-9084-50078bb7155b": {
+        "0c30d301-3a52-40b9-a12d-e3fff5a132de": {
           "data": {
-            "note": "Back to the tip jar to choose again.",
-            "targetId": "3e3ed6f2-037a-480e-8cbb-4ecca714cf14"
+            "effects": "Player.Coins -= 3",
+            "isEnd": true,
+            "lineId": "ORDER_0c30d3",
+            "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
+            "text": "Three whole coins? Free refills for life."
           },
-          "id": "1169b66a-9af9-4a68-9084-50078bb7155b",
+          "id": "0c30d301-3a52-40b9-a12d-e3fff5a132de",
           "position": {
-            "x": 2368,
-            "y": 1888
+            "x": 3168,
+            "y": 1680
           },
-          "type": "jump"
+          "type": "dialogue"
         },
-        "15635f8a-ff9c-4fa4-adc5-1cc0a51e6436": {
+        "1567adc0-af36-4602-8819-8cf8352fafa9": {
           "data": {
-            "expression": "Player.Coins >= 3",
-            "note": "Can you pay 3 coins? True serves it, false sends you back to the menu."
+            "lineId": "ORDER_1567ad",
+            "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
+            "text": "And a hot chocolate. Extra marshmallows."
           },
-          "id": "15635f8a-ff9c-4fa4-adc5-1cc0a51e6436",
+          "id": "1567adc0-af36-4602-8819-8cf8352fafa9",
           "position": {
-            "x": 1104,
+            "x": 1568,
             "y": 632
           },
-          "type": "condition"
+          "type": "dialogue"
+        },
+        "15cd4677-e05a-48c5-bdff-82f3fed5599e": {
+          "data": {
+            "lineId": "ORDER_15cd46",
+            "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
+            "text": "And a glass of water, thanks."
+          },
+          "id": "15cd4677-e05a-48c5-bdff-82f3fed5599e",
+          "position": {
+            "x": 0,
+            "y": 840
+          },
+          "type": "dialogue"
         },
         "24cb6ec4-a792-48c8-81ec-242f19fc1142": {
           "data": {
@@ -421,7 +523,7 @@
           },
           "id": "24cb6ec4-a792-48c8-81ec-242f19fc1142",
           "position": {
-            "x": 1104,
+            "x": 1736,
             "y": 0
           },
           "type": "dialogue"
@@ -430,80 +532,73 @@
           "data": {
             "lineId": "ORDER_24f4f7",
             "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
-            "text": "That's everything, thanks."
+            "text": "One of those ginger biscuits, please."
           },
           "id": "24f4f7b2-a4e3-4cb6-8786-1a02a45e688d",
           "position": {
-            "x": 2368,
-            "y": 424
+            "x": 1256,
+            "y": 632
           },
           "type": "dialogue"
         },
-        "2c5fa18f-ae51-40ba-a613-c71cdd3e4354": {
+        "356894d9-a1b8-4a55-b538-6dde078edf22": {
           "data": {
-            "lineId": "ORDER_2c5fa1",
-            "note": "Offered until Pip has told you it's too dear: coins only go down, so asking again wouldn't change her answer (and Explore can see every path ends).",
-            "requires": "not Seen.CocoaTooDear",
-            "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
-            "text": "Hot chocolate. Extra marshmallows."
+            "expression": "Player.Coins >= 4",
+            "note": "Can you pay 4 coins? True serves it, false sends you back to the menu. Each order is offered until Pip has told you it's too dear: coins only go down, so asking again wouldn't change her answer (and Explore can see every path ends)."
           },
-          "id": "2c5fa18f-ae51-40ba-a613-c71cdd3e4354",
+          "id": "356894d9-a1b8-4a55-b538-6dde078edf22",
           "position": {
-            "x": 1104,
-            "y": 424
-          },
-          "type": "dialogue"
-        },
-        "3c08f5af-0dbd-44e4-850e-685e3c11abd1": {
-          "data": {
-            "lineId": "ORDER_3c08f5",
-            "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
-            "text": "On the house!"
-          },
-          "id": "3c08f5af-0dbd-44e4-850e-685e3c11abd1",
-          "position": {
-            "x": 0,
+            "x": 2360,
             "y": 840
           },
-          "type": "dialogue"
+          "type": "condition"
         },
-        "3e3ed6f2-037a-480e-8cbb-4ecca714cf14": {
+        "3a6fbf56-0b22-4a7c-afa0-cd4a16836351": {
           "data": {
             "label": "The tip jar",
             "note": "A hub of its own, so offering more than you have can come back here without Pip asking twice."
           },
-          "id": "3e3ed6f2-037a-480e-8cbb-4ecca714cf14",
+          "id": "3a6fbf56-0b22-4a7c-afa0-cd4a16836351",
           "position": {
-            "x": 2216,
+            "x": 3328,
             "y": 1048
           },
           "type": "hub"
         },
-        "3e650e41-25fe-4d23-8e47-869ff26e6d86": {
+        "3c08f5af-0dbd-44e4-850e-685e3c11abd1": {
           "data": {
-            "lineId": "ORDER_3e650e",
-            "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
-            "tag": "FlatWhiteTooDear",
-            "text": "A flat white's 4 coins, and you've got {Player.Coins}. Something a bit cheaper?"
+            "expression": "Seen.AnythingElse",
+            "note": "Have you ordered already? Pip's \"Anything else?\" line is tagged AnythingElse, so after it you say \"And…\" (true); the first order is said plainly (false)."
           },
-          "id": "3e650e41-25fe-4d23-8e47-869ff26e6d86",
+          "id": "3c08f5af-0dbd-44e4-850e-685e3c11abd1",
           "position": {
-            "x": 1896,
-            "y": 840
+            "x": 1096,
+            "y": 424
           },
-          "type": "dialogue"
+          "type": "condition"
         },
-        "42292677-ed92-40ca-8d6b-dc4910ee64fd": {
+        "3fdd7395-d6bb-4a02-9016-a40751959458": {
           "data": {
-            "isEnd": true,
-            "lineId": "ORDER_422926",
-            "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
-            "text": "Enjoy! See you tomorrow."
+            "expression": "Player.Coins >= 3",
+            "note": "Can you spare 3 coins? If not, Pip says so and you choose again."
           },
-          "id": "42292677-ed92-40ca-8d6b-dc4910ee64fd",
+          "id": "3fdd7395-d6bb-4a02-9016-a40751959458",
           "position": {
-            "x": 2528,
+            "x": 3328,
             "y": 1472
+          },
+          "type": "condition"
+        },
+        "4acd6309-191c-4638-b623-87b69c345d46": {
+          "data": {
+            "lineId": "ORDER_4acd63",
+            "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
+            "text": "That's everything, thanks."
+          },
+          "id": "4acd6309-191c-4638-b623-87b69c345d46",
+          "position": {
+            "x": 3488,
+            "y": 424
           },
           "type": "dialogue"
         },
@@ -514,64 +609,130 @@
           },
           "id": "4d02fe43-acf4-4a6c-9821-85f2d7c2363b",
           "position": {
-            "x": 1104,
+            "x": 1736,
             "y": 208
           },
           "type": "hub"
         },
-        "4e618761-4a7b-4a10-8141-63b7b3572b86": {
+        "62413dd9-0b3a-4a0b-9dd9-ec127f1812ae": {
           "data": {
-            "expression": "Player.Coins >= 3",
-            "note": "Can you spare 3 coins? If not, Pip says so and you choose again."
+            "lineId": "ORDER_62413d",
+            "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
+            "tag": "TipTooBig",
+            "text": "That's sweet, but you've only got {Player.Coins}. A coin's plenty, honestly."
           },
-          "id": "4e618761-4a7b-4a10-8141-63b7b3572b86",
+          "id": "62413dd9-0b3a-4a0b-9dd9-ec127f1812ae",
           "position": {
-            "x": 2216,
-            "y": 1472
+            "x": 3488,
+            "y": 1680
           },
-          "type": "condition"
+          "type": "dialogue"
+        },
+        "68096816-8e6f-4234-b543-0ce8c8587104": {
+          "data": {
+            "isEnd": true,
+            "lineId": "ORDER_680968",
+            "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
+            "text": "Pockets empty? Come back tomorrow, I'll save you a biscuit."
+          },
+          "id": "68096816-8e6f-4234-b543-0ce8c8587104",
+          "position": {
+            "x": 3648,
+            "y": 840
+          },
+          "type": "dialogue"
         },
         "6f9dfada-3480-4250-9a57-0bdfafc99925": {
           "data": {
-            "effects": "Player.Coins -= 1\nPlayer.ItemsBought += 1",
+            "effects": "Player.Coins -= 3\nPlayer.ItemsBought += 1",
             "lineId": "ORDER_6f9dfa",
             "note": "Effects spend the coins as the story passes through, so only once the check has passed.",
             "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
-            "text": "Fresh from the jar. Lucky you."
+            "text": "Marshmallow tower, coming right up."
           },
           "id": "6f9dfada-3480-4250-9a57-0bdfafc99925",
+          "position": {
+            "x": 1104,
+            "y": 1048
+          },
+          "type": "dialogue"
+        },
+        "783b52f7-564c-4b58-afb5-12afa186f9b8": {
+          "data": {
+            "lineId": "ORDER_783b52",
+            "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
+            "text": "On the house!"
+          },
+          "id": "783b52f7-564c-4b58-afb5-12afa186f9b8",
+          "position": {
+            "x": 152,
+            "y": 1048
+          },
+          "type": "dialogue"
+        },
+        "7bf7c155-82db-4741-ba0e-c676145dd176": {
+          "data": {
+            "lineId": "ORDER_7bf7c1",
+            "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
+            "text": "Just water, thanks."
+          },
+          "id": "7bf7c155-82db-4741-ba0e-c676145dd176",
           "position": {
             "x": 320,
             "y": 840
           },
           "type": "dialogue"
         },
-        "8ae4d8b2-498c-4e27-ae8b-dc9c1250a20a": {
+        "7ca98785-9555-4a49-aa39-5cb739bd43c2": {
           "data": {
-            "lineId": "ORDER_8ae4d8",
-            "note": "Offered until Pip has told you it's too dear: coins only go down, so asking again wouldn't change her answer (and Explore can see every path ends).",
-            "requires": "not Seen.FlatWhiteTooDear",
+            "lineId": "ORDER_7ca987",
+            "note": "You only get here with a coin or more, so this one needs no check.",
             "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
-            "text": "A flat white, please."
+            "text": "Here you go."
           },
-          "id": "8ae4d8b2-498c-4e27-ae8b-dc9c1250a20a",
+          "id": "7ca98785-9555-4a49-aa39-5cb739bd43c2",
           "position": {
-            "x": 1424,
-            "y": 424
+            "x": 3016,
+            "y": 1264
           },
           "type": "dialogue"
         },
-        "95c68fc0-fab0-4604-a848-676b8cae6457": {
+        "881305df-0db4-4128-a69e-481e505eab3f": {
           "data": {
-            "lineId": "ORDER_95c68f",
+            "lineId": "ORDER_881305",
             "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
-            "tag": "TipTooBig",
-            "text": "That's sweet, but you've only got {Player.Coins}. A coin's plenty, honestly."
+            "text": "There's a tip jar by the till, if you like."
           },
-          "id": "95c68fc0-fab0-4604-a848-676b8cae6457",
+          "id": "881305df-0db4-4128-a69e-481e505eab3f",
           "position": {
-            "x": 2368,
-            "y": 1680
+            "x": 3328,
+            "y": 840
+          },
+          "type": "dialogue"
+        },
+        "8ae4d8b2-498c-4e27-ae8b-dc9c1250a20a": {
+          "data": {
+            "expression": "Seen.AnythingElse",
+            "note": "Have you ordered already? Pip's \"Anything else?\" line is tagged AnythingElse, so after it you say \"And…\" (true); the first order is said plainly (false)."
+          },
+          "id": "8ae4d8b2-498c-4e27-ae8b-dc9c1250a20a",
+          "position": {
+            "x": 2360,
+            "y": 424
+          },
+          "type": "condition"
+        },
+        "916ac652-a47d-41fd-9d07-24379b63b5e7": {
+          "data": {
+            "lineId": "ORDER_916ac6",
+            "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
+            "tag": "FlatWhiteTooDear",
+            "text": "A flat white's 4 coins, and you've got {Player.Coins}. Something a bit cheaper?"
+          },
+          "id": "916ac652-a47d-41fd-9d07-24379b63b5e7",
+          "position": {
+            "x": 2848,
+            "y": 1048
           },
           "type": "dialogue"
         },
@@ -579,124 +740,134 @@
           "data": {
             "lineId": "ORDER_976020",
             "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
-            "tag": "BiscuitTooDear",
-            "text": "Biscuits are a coin each, and your pockets are empty. Water's free, though."
-          },
-          "id": "976020b0-2819-4274-b45d-0332a1ee7eb5",
-          "position": {
-            "x": 1264,
-            "y": 840
-          },
-          "type": "dialogue"
-        },
-        "9b82776d-8628-4627-b226-48c27269f744": {
-          "data": {
-            "effects": "Player.Coins -= 3\nPlayer.ItemsBought += 1",
-            "lineId": "ORDER_9b8277",
-            "note": "Effects spend the coins as the story passes through, so only once the check has passed.",
-            "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
-            "text": "Marshmallow tower, coming right up."
-          },
-          "id": "9b82776d-8628-4627-b226-48c27269f744",
-          "position": {
-            "x": 632,
-            "y": 840
-          },
-          "type": "dialogue"
-        },
-        "9e67e600-8a8f-40ad-a9fb-3cbf250027cf": {
-          "data": {
-            "lineId": "ORDER_9e67e6",
-            "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
             "tag": "CocoaTooDear",
             "text": "Hot chocolate's 3 coins. You've only got {Player.Coins}, love. Anything else take your fancy?"
           },
-          "id": "9e67e600-8a8f-40ad-a9fb-3cbf250027cf",
+          "id": "976020b0-2819-4274-b45d-0332a1ee7eb5",
+          "position": {
+            "x": 2368,
+            "y": 1048
+          },
+          "type": "dialogue"
+        },
+        "a618af6a-5bd7-45ac-9037-ec7684c68a42": {
+          "data": {
+            "effects": "Player.Coins -= 4\nPlayer.ItemsBought += 1",
+            "lineId": "ORDER_a618af",
+            "note": "Effects spend the coins as the story passes through, so only once the check has passed.",
+            "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
+            "text": "One flat white, with a fern on top."
+          },
+          "id": "a618af6a-5bd7-45ac-9037-ec7684c68a42",
           "position": {
             "x": 1584,
-            "y": 840
-          },
-          "type": "dialogue"
-        },
-        "9eb24ac3-9831-4e87-ae9e-0c4e6270731e": {
-          "data": {
-            "lineId": "ORDER_9eb24a",
-            "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
-            "text": "There's a tip jar by the till, if you like."
-          },
-          "id": "9eb24ac3-9831-4e87-ae9e-0c4e6270731e",
-          "position": {
-            "x": 2216,
-            "y": 840
-          },
-          "type": "dialogue"
-        },
-        "a215bbd7-fce7-4eae-bcc9-7e2763140510": {
-          "data": {
-            "lineId": "ORDER_a215bb",
-            "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
-            "text": "Not today, sorry."
-          },
-          "id": "a215bbd7-fce7-4eae-bcc9-7e2763140510",
-          "position": {
-            "x": 2528,
-            "y": 1264
+            "y": 1048
           },
           "type": "dialogue"
         },
         "a6b62ca1-83e6-47c0-966d-31c907a08d0a": {
           "data": {
-            "effects": "Player.Coins -= 1",
-            "isEnd": true,
+            "effects": "Player.Coins -= 1\nPlayer.ItemsBought += 1",
             "lineId": "ORDER_a6b62c",
+            "note": "Effects spend the coins as the story passes through, so only once the check has passed.",
             "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
-            "text": "You're a star. Next foam fern is extra leafy."
+            "text": "Fresh from the jar. Lucky you."
           },
           "id": "a6b62ca1-83e6-47c0-966d-31c907a08d0a",
           "position": {
-            "x": 1584,
-            "y": 1472
+            "x": 632,
+            "y": 1048
           },
           "type": "dialogue"
         },
+        "a7302af5-cc64-4a50-8f55-05c1e757de17": {
+          "data": {
+            "expression": "Seen.AnythingElse",
+            "note": "Have you ordered already? Pip's \"Anything else?\" line is tagged AnythingElse, so after it you say \"And…\" (true); the first order is said plainly (false)."
+          },
+          "id": "a7302af5-cc64-4a50-8f55-05c1e757de17",
+          "position": {
+            "x": 1728,
+            "y": 424
+          },
+          "type": "condition"
+        },
         "ab47bb16-3c0b-4623-8346-43d31c58ee54": {
           "data": {
-            "expression": "Player.Coins >= 4",
-            "note": "Can you pay 4 coins? True serves it, false sends you back to the menu."
+            "lineId": "ORDER_ab47bb",
+            "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
+            "text": "A flat white, please."
           },
           "id": "ab47bb16-3c0b-4623-8346-43d31c58ee54",
           "position": {
-            "x": 1424,
+            "x": 2848,
+            "y": 632
+          },
+          "type": "dialogue"
+        },
+        "aebe05d8-e4d7-44a6-9f3d-df8fe152202b": {
+          "data": {
+            "lineId": "ORDER_aebe05",
+            "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
+            "text": "Not today, sorry."
+          },
+          "id": "aebe05d8-e4d7-44a6-9f3d-df8fe152202b",
+          "position": {
+            "x": 3648,
+            "y": 1264
+          },
+          "type": "dialogue"
+        },
+        "b5387b48-ea62-4bee-a537-4a268f7e2cc6": {
+          "data": {
+            "expression": "Player.Coins >= 1",
+            "note": "Conditions branch automatically: green is true, red is false."
+          },
+          "id": "b5387b48-ea62-4bee-a537-4a268f7e2cc6",
+          "position": {
+            "x": 3488,
             "y": 632
           },
           "type": "condition"
         },
-        "c151a40b-d27e-49fd-90ef-2dda3b88a00c": {
+        "c00b3f3d-e1de-4556-8e3f-fc777c46d890": {
           "data": {
+            "effects": "Player.Coins -= 1",
             "isEnd": true,
-            "lineId": "ORDER_c151a4",
+            "lineId": "ORDER_c00b3f",
             "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
-            "text": "Pockets empty? Come back tomorrow, I'll save you a biscuit."
+            "text": "You're a star. Next foam fern is extra leafy."
           },
-          "id": "c151a40b-d27e-49fd-90ef-2dda3b88a00c",
+          "id": "c00b3f3d-e1de-4556-8e3f-fc777c46d890",
           "position": {
-            "x": 2528,
-            "y": 840
+            "x": 3016,
+            "y": 1472
           },
           "type": "dialogue"
         },
-        "c811c3ba-8a09-4348-a013-254891dd5abf": {
+        "c151a40b-d27e-49fd-90ef-2dda3b88a00c": {
           "data": {
-            "effects": "Player.Coins -= 3",
-            "isEnd": true,
-            "lineId": "ORDER_c811c3",
-            "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
-            "text": "Three whole coins? Free refills for life."
+            "expression": "Seen.AnythingElse",
+            "note": "Have you ordered already? Pip's \"Anything else?\" line is tagged AnythingElse, so after it you say \"And…\" (true); the first order is said plainly (false)."
           },
-          "id": "c811c3ba-8a09-4348-a013-254891dd5abf",
+          "id": "c151a40b-d27e-49fd-90ef-2dda3b88a00c",
           "position": {
-            "x": 2056,
-            "y": 1680
+            "x": 152,
+            "y": 632
+          },
+          "type": "condition"
+        },
+        "c6cedecd-171b-48e8-a2a3-18e4391a311a": {
+          "data": {
+            "isEnd": true,
+            "lineId": "ORDER_c6cede",
+            "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
+            "text": "Enjoy! See you tomorrow."
+          },
+          "id": "c6cedecd-171b-48e8-a2a3-18e4391a311a",
+          "position": {
+            "x": 3648,
+            "y": 1472
           },
           "type": "dialogue"
         },
@@ -705,12 +876,27 @@
             "lineId": "ORDER_cacd85",
             "note": "Braces show a value in the line as it plays: {Player.Coins} becomes the coins you have now. Try it in Play.",
             "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
+            "tag": "AnythingElse",
             "text": "Anything else? You’ve got {Player.Coins} left."
           },
           "id": "cacd8530-4099-4fdd-9deb-00f2f5862ed7",
           "position": {
-            "x": 472,
-            "y": 1048
+            "x": 784,
+            "y": 1264
+          },
+          "type": "dialogue"
+        },
+        "d335eedf-70b2-46a9-be5d-bc6d5bbe0c60": {
+          "data": {
+            "lineId": "ORDER_d335ee",
+            "requires": "not Seen.TipTooBig",
+            "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
+            "text": "Keep the change. All of it."
+          },
+          "id": "d335eedf-70b2-46a9-be5d-bc6d5bbe0c60",
+          "position": {
+            "x": 3328,
+            "y": 1264
           },
           "type": "dialogue"
         },
@@ -721,76 +907,83 @@
           },
           "id": "dea9307f-cb93-4cab-a18a-262ddf21689e",
           "position": {
-            "x": 1584,
-            "y": 1048
+            "x": 2520,
+            "y": 1264
           },
           "type": "jump"
         },
-        "dffcc3a7-c7e0-418a-9b3d-08a2b203cd52": {
-          "data": {
-            "lineId": "ORDER_dffcc3",
-            "note": "Offered until Pip has told you it's too dear: coins only go down, so asking again wouldn't change her answer (and Explore can see every path ends).",
-            "requires": "not Seen.BiscuitTooDear",
-            "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
-            "text": "And one of those ginger biscuits."
-          },
-          "id": "dffcc3a7-c7e0-418a-9b3d-08a2b203cd52",
-          "position": {
-            "x": 792,
-            "y": 424
-          },
-          "type": "dialogue"
-        },
         "e806b5f5-6c94-42ff-b89f-5fc62100f61c": {
           "data": {
-            "lineId": "ORDER_e806b5",
-            "note": "You only get here with a coin or more, so this one needs no check.",
-            "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
-            "text": "Here you go."
+            "expression": "Player.Coins >= 1",
+            "note": "Can you pay 1 coin? True serves it, false sends you back to the menu. Each order is offered until Pip has told you it's too dear: coins only go down, so asking again wouldn't change her answer (and Explore can see every path ends)."
           },
           "id": "e806b5f5-6c94-42ff-b89f-5fc62100f61c",
           "position": {
-            "x": 1584,
-            "y": 1264
-          },
-          "type": "dialogue"
-        },
-        "ea73abc1-76c6-4e8e-99b8-32986498a381": {
-          "data": {
-            "expression": "Player.Coins >= 1",
-            "note": "Conditions branch automatically: green is true, red is false."
-          },
-          "id": "ea73abc1-76c6-4e8e-99b8-32986498a381",
-          "position": {
-            "x": 2368,
-            "y": 632
+            "x": 1096,
+            "y": 840
           },
           "type": "condition"
         },
+        "e8b0585a-a64d-49dc-b0db-cf5b9c5d30a6": {
+          "data": {
+            "note": "Back to the tip jar to choose again.",
+            "targetId": "3a6fbf56-0b22-4a7c-afa0-cd4a16836351"
+          },
+          "id": "e8b0585a-a64d-49dc-b0db-cf5b9c5d30a6",
+          "position": {
+            "x": 3488,
+            "y": 1888
+          },
+          "type": "jump"
+        },
+        "ea73abc1-76c6-4e8e-99b8-32986498a381": {
+          "data": {
+            "lineId": "ORDER_ea73ab",
+            "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
+            "text": "And one of those ginger biscuits."
+          },
+          "id": "ea73abc1-76c6-4e8e-99b8-32986498a381",
+          "position": {
+            "x": 632,
+            "y": 632
+          },
+          "type": "dialogue"
+        },
+        "eb600423-06c3-4d2d-b908-5ff1e7c41b7a": {
+          "data": {
+            "lineId": "ORDER_eb6004",
+            "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
+            "text": "Hot chocolate. Extra marshmallows."
+          },
+          "id": "eb600423-06c3-4d2d-b908-5ff1e7c41b7a",
+          "position": {
+            "x": 1888,
+            "y": 632
+          },
+          "type": "dialogue"
+        },
         "f5137258-5626-4e91-9a0c-77e10ede9939": {
           "data": {
-            "expression": "Player.Coins >= 1",
-            "note": "Can you pay 1 coin? True serves it, false sends you back to the menu."
+            "expression": "Player.Coins >= 3",
+            "note": "Can you pay 3 coins? True serves it, false sends you back to the menu. Each order is offered until Pip has told you it's too dear: coins only go down, so asking again wouldn't change her answer (and Explore can see every path ends)."
           },
           "id": "f5137258-5626-4e91-9a0c-77e10ede9939",
           "position": {
-            "x": 792,
-            "y": 632
+            "x": 1728,
+            "y": 840
           },
           "type": "condition"
         },
         "f75bfe35-28ec-4546-b095-c89c5619631c": {
           "data": {
-            "effects": "Player.Coins -= 4\nPlayer.ItemsBought += 1",
             "lineId": "ORDER_f75bfe",
-            "note": "Effects spend the coins as the story passes through, so only once the check has passed.",
-            "speakerId": "f3dfa76d-ec5f-4b15-9d59-ef1006a91d63",
-            "text": "One flat white, with a fern on top."
+            "speakerId": "0a1943b8-de62-44b6-b829-ef96c400b453",
+            "text": "And a flat white, please."
           },
           "id": "f75bfe35-28ec-4546-b095-c89c5619631c",
           "position": {
-            "x": 952,
-            "y": 840
+            "x": 2200,
+            "y": 632
           },
           "type": "dialogue"
         }
@@ -801,34 +994,34 @@
   "folders": {},
   "format": "skein.project",
   "media": {
-    "582344cc-8656-4b56-ba6e-e815c31ec0b8": {
+    "42ec8730-f53f-46aa-84a8-cd46c9c376c6": {
       "data": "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",
       "file": "media/the-cafe-counter.fc2f1e45.webp",
       "hash": "fc2f1e45a6d7ff5be2fb99daac923ede363034bab26bdcc040122f8eae8f4765",
       "height": 256,
-      "id": "582344cc-8656-4b56-ba6e-e815c31ec0b8",
+      "id": "42ec8730-f53f-46aa-84a8-cd46c9c376c6",
       "kind": "image",
       "name": "The café counter",
       "type": "image/webp",
       "width": 256
     },
-    "898bcf78-90b0-4980-85cb-aa85b0fbb062": {
+    "59419459-5f80-4bfd-a8c5-b7e447bafe2e": {
       "data": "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",
       "file": "media/pip-behind-the-counter.f6219afb.webp",
       "hash": "f6219afb2caae6696c26a5956f7e38399b5d40b9347ab3a3c9cbd0b3d2065a2c",
       "height": 256,
-      "id": "898bcf78-90b0-4980-85cb-aa85b0fbb062",
+      "id": "59419459-5f80-4bfd-a8c5-b7e447bafe2e",
       "kind": "image",
       "name": "Pip, behind the counter",
       "type": "image/webp",
       "width": 256
     },
-    "bf396810-53ab-4e12-97f5-5556a4a9cddf": {
+    "beb4ddf5-9be7-4ad4-9444-570c0e454e23": {
       "data": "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",
       "file": "media/you-in-your-best-scarf.89728c30.webp",
       "hash": "89728c30c89dae9a5973f116444235cccf97a9abb1c3ab78023677f07277ad8e",
       "height": 256,
-      "id": "bf396810-53ab-4e12-97f5-5556a4a9cddf",
+      "id": "beb4ddf5-9be7-4ad4-9444-570c0e454e23",
       "kind": "image",
       "name": "You, in your best scarf",
       "type": "image/webp",
@@ -842,8 +1035,8 @@
     "name": "Demo · The Coffee Order"
   },
   "scenarios": {
-    "977d1dad-7990-4be2-ab65-0ee6735371dd": {
-      "id": "977d1dad-7990-4be2-ab65-0ee6735371dd",
+    "f4e44be0-c20d-43dd-a552-458b22dea9d2": {
+      "id": "f4e44be0-c20d-43dd-a552-458b22dea9d2",
       "name": "Only 1 coin",
       "order": 0,
       "setup": "Player.Coins = 1"
@@ -943,24 +1136,11 @@
     }
   },
   "tests": {
-    "104ee675-9c9f-41fe-b572-72147d1a4554": {
-      "allEnd": true,
-      "checks": "Player.ItemsBought <= 1",
-      "flowId": "ced87b88-daaf-445d-b4da-e4db7d994a39",
-      "id": "104ee675-9c9f-41fe-b572-72147d1a4554",
-      "kind": "explore",
-      "name": "With 1 coin you can still tip",
-      "order": 2,
-      "reach": [
-        "a6b62ca1-83e6-47c0-966d-31c907a08d0a"
-      ],
-      "scenarioId": "977d1dad-7990-4be2-ab65-0ee6735371dd"
-    },
-    "6b96227d-6c15-4da5-8367-f57cbd17b7c2": {
+    "00c3e737-411c-4fee-84dc-ac843da8bee1": {
       "checks": "Player.Coins == 1\nPlayer.ItemsBought == 1",
       "ends": true,
       "flowId": "ced87b88-daaf-445d-b4da-e4db7d994a39",
-      "id": "6b96227d-6c15-4da5-8367-f57cbd17b7c2",
+      "id": "00c3e737-411c-4fee-84dc-ac843da8bee1",
       "kind": "play",
       "name": "A flat white, no tip",
       "order": 0,
@@ -969,20 +1149,20 @@
           "choose": "8ae4d8b2-498c-4e27-ae8b-dc9c1250a20a"
         },
         {
-          "choose": "24f4f7b2-a4e3-4cb6-8786-1a02a45e688d"
+          "choose": "4acd6309-191c-4638-b623-87b69c345d46"
         },
         {
-          "choose": "a215bbd7-fce7-4eae-bcc9-7e2763140510"
+          "choose": "aebe05d8-e4d7-44a6-9f3d-df8fe152202b"
         }
       ],
       "scenarioId": null,
-      "stopsAt": "42292677-ed92-40ca-8d6b-dc4910ee64fd"
+      "stopsAt": "c6cedecd-171b-48e8-a2a3-18e4391a311a"
     },
-    "79ae52e0-fe81-4c1c-8f47-1e2344c23418": {
+    "20c17a37-13dc-495a-9aaa-4e9d56f506ab": {
       "checks": "Player.Coins == 0",
       "ends": true,
       "flowId": "ced87b88-daaf-445d-b4da-e4db7d994a39",
-      "id": "79ae52e0-fe81-4c1c-8f47-1e2344c23418",
+      "id": "20c17a37-13dc-495a-9aaa-4e9d56f506ab",
       "kind": "play",
       "name": "Offering more tip than you have: back to the jar",
       "order": 4,
@@ -991,23 +1171,34 @@
           "choose": "8ae4d8b2-498c-4e27-ae8b-dc9c1250a20a"
         },
         {
-          "choose": "24f4f7b2-a4e3-4cb6-8786-1a02a45e688d"
+          "choose": "4acd6309-191c-4638-b623-87b69c345d46"
         },
         {
-          "choose": "0998f58f-8eb4-4574-83a1-238d25a04648"
+          "choose": "d335eedf-70b2-46a9-be5d-bc6d5bbe0c60"
         },
         {
-          "choose": "e806b5f5-6c94-42ff-b89f-5fc62100f61c"
+          "choose": "7ca98785-9555-4a49-aa39-5cb739bd43c2"
         }
       ],
       "scenarioId": null,
-      "stopsAt": "a6b62ca1-83e6-47c0-966d-31c907a08d0a"
+      "stopsAt": "c00b3f3d-e1de-4556-8e3f-fc777c46d890"
     },
-    "9f6c9d19-17f0-4241-8b06-d155d4877ad0": {
+    "4d886df9-b3ba-4fd6-8142-a8a29b1d4462": {
+      "allEnd": true,
+      "allReached": true,
+      "checks": "Player.Coins >= 0",
+      "flowId": "ced87b88-daaf-445d-b4da-e4db7d994a39",
+      "id": "4d886df9-b3ba-4fd6-8142-a8a29b1d4462",
+      "kind": "explore",
+      "name": "Every order ends, nothing is unreachable",
+      "order": 1,
+      "scenarioId": null
+    },
+    "6784ac4b-cd31-4f42-aa29-4374afe3f54d": {
       "checks": "Player.Coins == 0\nPlayer.ItemsBought == 1",
       "ends": true,
       "flowId": "ced87b88-daaf-445d-b4da-e4db7d994a39",
-      "id": "9f6c9d19-17f0-4241-8b06-d155d4877ad0",
+      "id": "6784ac4b-cd31-4f42-aa29-4374afe3f54d",
       "kind": "play",
       "name": "Too short for a flat white: Pip says so, nothing is spent",
       "order": 3,
@@ -1016,25 +1207,27 @@
           "choose": "8ae4d8b2-498c-4e27-ae8b-dc9c1250a20a"
         },
         {
-          "choose": "dffcc3a7-c7e0-418a-9b3d-08a2b203cd52"
+          "choose": "3c08f5af-0dbd-44e4-850e-685e3c11abd1"
         },
         {
-          "choose": "24f4f7b2-a4e3-4cb6-8786-1a02a45e688d"
+          "choose": "4acd6309-191c-4638-b623-87b69c345d46"
         }
       ],
-      "scenarioId": "977d1dad-7990-4be2-ab65-0ee6735371dd",
-      "stopsAt": "c151a40b-d27e-49fd-90ef-2dda3b88a00c"
+      "scenarioId": "f4e44be0-c20d-43dd-a552-458b22dea9d2",
+      "stopsAt": "68096816-8e6f-4234-b543-0ce8c8587104"
     },
-    "e8ec8ca3-2be3-4f98-877e-276580b09f16": {
+    "7934f75e-62b6-4fc2-968f-f3815cd2131b": {
       "allEnd": true,
-      "allReached": true,
-      "checks": "Player.Coins >= 0",
+      "checks": "Player.ItemsBought <= 1",
       "flowId": "ced87b88-daaf-445d-b4da-e4db7d994a39",
-      "id": "e8ec8ca3-2be3-4f98-877e-276580b09f16",
+      "id": "7934f75e-62b6-4fc2-968f-f3815cd2131b",
       "kind": "explore",
-      "name": "Every order ends, nothing is unreachable",
-      "order": 1,
-      "scenarioId": null
+      "name": "With 1 coin you can still tip",
+      "order": 2,
+      "reach": [
+        "c00b3f3d-e1de-4556-8e3f-fc777c46d890"
+      ],
+      "scenarioId": "f4e44be0-c20d-43dd-a552-458b22dea9d2"
     }
   }
 }

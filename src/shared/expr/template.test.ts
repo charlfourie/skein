@@ -76,9 +76,9 @@ describe('variables inside lines', () => {
     expect(file.version).toBe(bare.file.version)
     // Choice text lives on the choice (v5), and keeps the `_M` ID it had on the line before it moved.
     const nodes = Object.values(Object.values(file.flows)[0].nodes)
-    const hub = nodes.find((n) => 'choices' in n && n.choices?.some((c) => c?.text?.startsWith('A flat white')))!
+    const hub = nodes.find((n) => 'choices' in n && n.choices?.some((c) => c?.text?.startsWith("That's everything")))!
     if (!('choices' in hub) || !hub.choices) throw new Error()
-    const i = hub.choices.findIndex((c) => c?.text?.startsWith('A flat white'))
+    const i = hub.choices.findIndex((c) => c?.text?.startsWith("That's everything"))
     const target = Object.values(file.flows)[0].nodes[hub.next[i]]
     if (target.type !== 'dialogue') throw new Error()
     expect(hub.choices[i]?.line).toBe(`${target.line}_M`)
@@ -86,6 +86,6 @@ describe('variables inside lines', () => {
     story.start()
     const menu = story.choose(0)
     expect(menu.kind).toBe('choice')
-    if (menu.kind === 'choice') expect(menu.choices.find((c) => c.text.startsWith('A flat white'))?.lineId).toBe(hub.choices[i]?.line)
+    if (menu.kind === 'choice') expect(menu.choices.find((c) => c.text.startsWith("That's everything"))?.lineId).toBe(hub.choices[i]?.line)
   })
 })
