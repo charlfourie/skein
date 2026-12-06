@@ -300,6 +300,18 @@ export class PlaySession {
     return s
   }
 
+  /**
+   * The same play-through, at the same point, on another copy of the export:
+   * the same story in another language (Play in a language). Every action is
+   * replayed, so dice come out as they did.
+   */
+  withFile(file: ExportFile): PlaySession {
+    const [, ...rest] = this.args
+    const s = new PlaySession(file, ...rest)
+    for (const input of this.inputs) s.apply(input)
+    return s
+  }
+
   /** Redo one recorded action exactly as it happened (including the recorded picks and route steps it used). */
   private apply(input: Input): void {
     this.inputs.push(input)

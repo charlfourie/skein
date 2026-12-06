@@ -17,6 +17,7 @@ import { moveChoice, quickLine, updateNodeData } from '../../store/flowOps'
 import { useProjectStore } from '../../store/projectStore'
 import { useUi, useViewLanguage } from '../../store/ui'
 import { lineIdOf } from '@shared/lineIds'
+import { textIn } from '@shared/localize'
 import { TranslationField } from '../ui/TranslationField'
 import { Button } from '../ui/Button'
 import { TextArea } from '../ui/fields'
@@ -235,7 +236,7 @@ function LineBody({ project, flow, nodeId, chosenAs, ending }: { project: Projec
             size="sm"
             icon={Volume2}
             label="Hear this line"
-            onClick={() => speak(project.meta.id, project.entities[speakerId] ? speakerId : null, text)}
+            onClick={() => speak(project.meta.id, project.entities[speakerId] ? speakerId : null, textIn(project, lang, lineIdOf(node) ?? undefined, text), lang)}
             className="ml-auto"
           />
         )}

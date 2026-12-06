@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { PSEUDO } from '@shared/localize'
 import type { Position } from '@shared/schema'
 
 export type LeftTab = 'explorer' | 'search' | 'problems'
@@ -80,8 +81,8 @@ export const useUi = create<UiState>((set) => ({
   setViewLanguage: (viewLanguage) => set({ viewLanguage })
 }))
 
-/** The language being shown, if the project still translates into it (null: the source). */
+/** The language being shown, if the project still translates into it, or the pseudo-language (null: the source). */
 export function useViewLanguage(project: { languages: { targets: string[] } } | null): string | null {
   const tag = useUi((s) => s.viewLanguage)
-  return tag && project?.languages.targets.includes(tag) ? tag : null
+  return tag && (tag === PSEUDO || project?.languages.targets.includes(tag)) ? tag : null
 }

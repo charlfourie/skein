@@ -89,15 +89,47 @@ export function spokenText(text: string): string {
     .trim()
 }
 
-/** Read a line aloud in a character's voice, stopping whatever was being read. */
-export function speak(projectId: string, characterId: string | null, text: string): void {
+/** How well a voice's language fits a tag: 2 the same (en-GB, en-GB), 1 the same language (en-US for en-GB), 0 not at all. */
+export function languageFit(voiceLang: string, tag: string): number {
+  const a = voiceLang.replace(/_/g, '-').toLowerCase()
+  const b = tag.toLowerCase()
+  if (a === b) return 2
+  return a.split('-')[0] === b.split('-')[0] ? 1 : 0
+}
+
+/** The voice that best fits a language: same tag first, then same language; the browser's default voice for it wins ties. */
+export function voiceForLanguage(voices: readonly SpeechSynthesisVoice[], tag: string): SpeechSynthesisVoice | undefined {
+  let best: SpeechSynthesisVoice | undefined
+  let score = 0
+  for (const v of voices) {
+    const s = languageFit(v.lang, tag) * 2 + (v.default ? 1 : 0)
+    if (s > score && languageFit(v.lang, tag) > 0) {
+      best = v
+      score = s
+    }
+  }
+  return best
+}
+
+/**
+ * Read a line aloud in a character's voice, stopping whatever was being read.
+ * With a language (Play in a language), a chosen voice that doesn't speak it
+ * gives way to one that does; the character's speed and pitch are kept.
+ */
+export function speak(projectId: string, characterId: string | null, text: string, language?: string | null): void {
   if (!canSpeak()) return
   const words = spokenText(text)
   speechSynthesis.cancel()
   if (!words) return
   const choice = voiceFor(projectId, characterId)
   const utterance = new SpeechSynthesisUtterance(words)
-  const voice = choice.voice ? speechSynthesis.getVoices().find((v) => v.voiceURI === choice.voice) : undefined
+  const voices = speechSynthesis.getVoices()
+  let voice = choice.voice ? voices.find((v) => v.voiceURI === choice.voice) : undefined
+  if (language && language !== 'qps-ploc' && (!voice || languageFit(voice.lang, language) < 2)) {
+    const fit = voiceForLanguage(voices, language)
+    if (fit && (!voice || languageFit(fit.lang, language) > languageFit(voice.lang, language))) voice = fit
+    utterance.lang = language
+  }
   if (voice) {
     utterance.voice = voice
     utterance.lang = voice.lang

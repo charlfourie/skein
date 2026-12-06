@@ -129,6 +129,7 @@ export function unusedTranslationKeys(project: Project): Array<{ language: strin
 
 /** A friendly name for a language tag in the reader's own language ("English (United Kingdom)"), or the tag itself. */
 export function languageName(tag: string, displayIn = 'en'): string {
+  if (tag === 'qps-ploc') return 'Pseudo-language'
   try {
     const names = new Intl.DisplayNames([displayIn], { type: 'language' })
     return names.of(tag) ?? tag

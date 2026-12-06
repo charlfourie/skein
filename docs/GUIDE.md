@@ -312,7 +312,9 @@ meant to be shown. Both demos use it for `Player.Coins`.
 
 ## Languages
 
-*Translating inside Skein is being built (Phase 11). What's here so far:*
+Translate the story inside Skein, see where every translation stands, and play it in any
+language. (Files for translators who work outside Skein, and translations in the game
+export, come in the next release.)
 
 Select the project (its name at the top of the explorer) to see **Languages**:
 
@@ -352,6 +354,18 @@ there (it changes the line, choice or name everywhere), and **Proofread** marks 
 checked. Edit a proofread text later and it shows as *Changed since* until someone checks
 it again. Proofreading marks are kept in the source language's own file in
 `translations/`.
+
+**Play in a language.** Play uses the language picked in the switch: lines, choices, hub
+labels, character names and Translatable properties, with placeholders filled in after
+translating, exactly as a game would. Anything not translated yet plays in the source
+language. Switch language mid-play and you stay where you are. **Hear it** buttons use a
+voice that speaks the language when the character's own voice doesn't.
+
+**The pseudo-language.** The last entry in the switch, *Pseudo-language (a test)*, needs no
+translation: every text is accented and about 40% longer (`Morning!` becomes
+`[Ḿöŕñîñĝ!···]`), placeholders untouched. Play in it to catch text the game shows from
+somewhere other than Skein (it won't be accented) and boxes too small for longer languages,
+before paying a translator.
 
 **Character limits.** A flow's inspector has a **Character limit**: the most characters a
 line or choice may have, for a text box in the game. A line can set its own under its text

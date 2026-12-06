@@ -4,6 +4,8 @@ import { motion } from 'framer-motion'
 import { AlertTriangle, ArrowRightCircle, Clock, Crosshair, FileText, Flag, FlaskConical, Lock, Play, RotateCcw, SkipForward, Undo2, Volume2, VolumeX, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { buildExport, type ExportResult } from '@shared/export/build'
+import { localizeExport, PSEUDO } from '@shared/localize'
+import { languageName } from '@shared/translations'
 import type { ExportFile } from '@shared/export/types'
 import type { PathExample } from '@shared/play/explore'
 import type { Project, RouteStep } from '@shared/schema'
@@ -13,6 +15,7 @@ import { downloadText, playLog, playLogName } from '../../lib/playLog'
 import { formatValue, PlaySession, type PlayEntry, clockText } from '../../lib/playSession'
 import { usePlay } from '../../store/play'
 import { useProjectStore } from '../../store/projectStore'
+import { useViewLanguage } from '../../store/ui'
 import { Button } from '../ui/Button'
 import { IconButton } from '../ui/IconButton'
 import { Select } from '../ui/fields'
@@ -28,13 +31,18 @@ import { speakerPortrait } from '@shared/entityMedia'
 import { canSpeak, speak, stopSpeaking, useVoices } from '../../store/voices'
 import { Avatar } from '../ui/Avatar'
 
-/** One export per project version, shared by every panel, so a play-through only reads as stale after a real edit. */
-const exports = new WeakMap<Project, ReturnType<typeof buildExport>>()
-function exportFor(project: Project): ReturnType<typeof buildExport> {
-  let build = exports.get(project)
+/** One export per project version and language, shared by every panel, so a play-through only reads as stale after a real edit. */
+const exports = new WeakMap<Project, Map<string, ReturnType<typeof buildExport>>>()
+function exportFor(project: Project, lang: string | null): ReturnType<typeof buildExport> {
+  let byLang = exports.get(project)
+  if (!byLang) exports.set(project, (byLang = new Map()))
+  const key = lang ?? ''
+  let build = byLang.get(key)
   if (!build) {
-    build = buildExport(project)
-    exports.set(project, build)
+    const source = byLang.get('') ?? buildExport(project)
+    byLang.set('', source)
+    build = lang ? { ...source, file: localizeExport(source.file, project, lang) } : source
+    byLang.set(key, build)
   }
   return build
 }
@@ -48,7 +56,8 @@ export function PlayPanel({ project, flowId }: { project: Project; flowId: strin
   const session = usePlay((s) => s.session)
   usePlay((s) => s.version) // re-render when the session advances
   const { setTab, close } = usePlay.getState()
-  const build = exportFor(project)
+  const lang = useViewLanguage(project)
+  const build = exportFor(project, lang)
 
   const follow = useCallback((s: PlaySession | null) => {
     const id = s?.currentNodeId
@@ -84,6 +93,17 @@ export function PlayPanel({ project, flowId }: { project: Project; flowId: strin
     },
     [build, follow, project]
   )
+
+  // Switching language mid-play: the same play-through, at the same point, in the new language.
+  // (Only a language change: after an edit the play-through shows as stale, as before.)
+  const shownLang = useRef(lang)
+  useEffect(() => {
+    if (shownLang.current === lang) return
+    const before = exportFor(project, shownLang.current).file
+    shownLang.current = lang
+    const s = usePlay.getState().session
+    if (s && s.file === before) usePlay.getState().setSession(s.withFile(build.file))
+  }, [lang, build.file, project])
 
   // Start playing when the panel opens on a flow with no play-through yet.
   useEffect(() => {
@@ -260,6 +280,7 @@ function PlayTab({
 }) {
   const follow = usePlay((s) => s.follow)
   const focusNode = useProjectStore((s) => s.focusNode)
+  const viewLang = useViewLanguage(project)
   const [nextFlow, setNextFlow] = useState<string | null>(null)
   const beat = session.beat
   const speaking = beat.kind === 'line' ? speakerPortrait(project, session.speakerEntityId(beat.speaker)) : null
@@ -276,7 +297,7 @@ function PlayTab({
 
   // Voice preview: read each new line as it appears, and stop when Play closes.
   useEffect(() => {
-    if (readAloudOn && beat.kind === 'line') speak(project.meta.id, session.speakerEntityId(beat.speaker), beat.text)
+    if (readAloudOn && beat.kind === 'line') speak(project.meta.id, session.speakerEntityId(beat.speaker), beat.text, viewLang)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lineKey, readAloudOn])
   useEffect(() => () => stopSpeaking(), [])
@@ -378,6 +399,13 @@ function PlayTab({
 
       <StartPicker build={build} flowId={session.startFlowId} restart={restart} />
 
+      {viewLang && (
+        <p className="mb-2 rounded-md bg-accent/10 px-2 py-1 text-2xs text-accent" title="Change it with the language switch above the flow">
+          Playing in {languageName(viewLang)}
+          {viewLang === PSEUDO ? ': every text accented and stretched, to find text the game hard-codes or boxes too small.' : '. Texts not translated yet show in the source language.'}
+        </p>
+      )}
+
       <Hud project={project} session={session} />
 
       {stale && (
@@ -412,7 +440,7 @@ function PlayTab({
                   size="sm"
                   icon={Volume2}
                   label="Hear this line"
-                  onClick={() => speak(project.meta.id, session.speakerEntityId(beat.speaker), beat.text)}
+                  onClick={() => speak(project.meta.id, session.speakerEntityId(beat.speaker), beat.text, viewLang)}
                 />
               )}
             </div>

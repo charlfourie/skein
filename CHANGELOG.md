@@ -38,6 +38,14 @@ In progress on `next`. Project format 10 (see [VERSIONING.md](docs/VERSIONING.md
   text or ID), editing in place, and Mark final for one text or a selection. The source
   language's tab is for **proofreading**: edit the text in place and mark it proofread;
   editing it later un-marks it.
+- **Play in a language.** Play follows the language switch: lines, choices, hub labels,
+  names and Translatable properties in that language, placeholders filled in after
+  translating, untranslated texts in the source. Switching mid-play keeps your place.
+  Voice preview picks a voice that speaks the language when the character's doesn't, and
+  the Languages page has a ▶ on every row.
+- **The pseudo-language.** *Pseudo-language (a test)* in the switch accents every text and
+  makes it about 40% longer, placeholders untouched, to find hard-coded text and boxes too
+  small before any translation exists.
 - **Character limits.** A flow can set the most characters a line or choice may have, and
   a line its own. Lengths show against the limit; translations over it are flagged.
 - **A third demo: The Lantern Road**, a short original gamebook. Pick a skill, then carry

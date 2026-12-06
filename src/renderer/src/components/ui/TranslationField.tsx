@@ -12,6 +12,7 @@ import {
   type TranslationStatus
 } from '@shared/translations'
 import { setTranslation, setTranslationState } from '../../store/ops'
+import { PSEUDO, pseudoText } from '@shared/localize'
 import { cx } from '../../lib/cx'
 import { inputClass } from './fields'
 
@@ -70,6 +71,14 @@ export function TranslationField({
     el.setSelectionRange(el.value.length, el.value.length)
   }, [focusNonce])
 
+  if (language === PSEUDO) {
+    return (
+      <div className={cx('rounded-md bg-raised/50 px-2 py-1.5', className)} title="The pseudo-language: accented and stretched, to test the game. Nothing to edit.">
+        <p className="mb-0.5 text-[10px] font-semibold uppercase tracking-wider text-faint">Pseudo-language</p>
+        <p className="whitespace-pre-line text-xs leading-relaxed text-muted">{source ? pseudoText(source.text) : ''}</p>
+      </div>
+    )
+  }
   if (!textKey || !source) {
     return <p className={cx('text-2xs italic text-faint', className)}>Write the {languageName(project.languages.source)} text first, then translate it.</p>
   }

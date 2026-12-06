@@ -1,4 +1,4 @@
-import { AlertTriangle, Check, CheckCheck, Crosshair, Search, Undo2 } from 'lucide-react'
+import { AlertTriangle, Check, CheckCheck, Crosshair, Search, Undo2, Volume2 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import type { Project } from '@shared/schema'
 import { wordCount } from '@shared/time'
@@ -17,6 +17,7 @@ import { cx } from '../../lib/cx'
 import { useProjectStore } from '../../store/projectStore'
 import { setProofread, setSourceText, setTranslation, setTranslationState } from '../../store/ops'
 import { useUi } from '../../store/ui'
+import { canSpeak, speak } from '../../store/voices'
 import { Languages } from '../inspector/Languages'
 import { inputClass } from '../ui/fields'
 import { SourceText as SourceWithChips, StatusPill } from '../ui/TranslationField'
@@ -384,6 +385,17 @@ function TranslationCell({ project, lang, s, status }: { project: Project; lang:
           <span className="flex items-center gap-1 text-2xs text-warn" title={[missing.length && `Missing ${missing.map((x) => `{${x}}`).join(', ')}`, extra.length && `Not in the source: ${extra.map((x) => `{${x}}`).join(', ')}`].filter(Boolean).join('\n')}>
             <AlertTriangle size={10} /> placeholders
           </span>
+        )}
+        {canSpeak() && (draft.trim() || s.text) && (
+          <button
+            type="button"
+            onClick={() => speak(project.meta.id, s.speakerId ?? null, draft.trim() || s.text, draft.trim() ? lang : project.languages.source)}
+            className="rounded p-0.5 text-faint hover:bg-raised hover:text-fg"
+            aria-label="Hear it"
+            title={draft.trim() ? `Hear it in ${languageName(lang)}` : 'Hear the source (not translated yet)'}
+          >
+            <Volume2 size={11} />
+          </button>
         )}
         {!dirty && (status === 'draft' || status === 'outdated') && (
           <button
