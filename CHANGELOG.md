@@ -2,9 +2,9 @@
 
 What's new in Skein, newest first. Dates are when the work landed on `main`.
 
-## Unreleased · 0.10.1 · Voice preview
+## 2026-12-06 · 0.10.1 · Voice preview and review notes
 
-On `next`. No format changes.
+No format changes: projects and exports are the same as 0.10.0.
 
 ### Added
 - **Voice preview.** Hear lines read aloud with your browser's own voices. Each
