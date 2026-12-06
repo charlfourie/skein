@@ -6,6 +6,7 @@ promise about what keeps working.
 | Editor | Project format | Export format | Notes |
 | --- | --- | --- | --- |
 | 0.11.0-dev | 10 | 5 | Phase 11, in progress on `next`: languages (a source language and the languages it's translated into) and translations, one file per language in `translations/` of a project folder; `translatable` on text properties |
+| 0.10.2 | 9 | 5 | The Coffee Order demo: only orders after the first start with "And" |
 | 0.10.1 | 9 | 5 | Voice preview with the browser's own voices, review notes imported as comments, a link preview image |
 | 0.10.0 | 9 | 5 | Phase 10: portraits and images on entities (a media library, stored in `media/` in a project folder, inside the file otherwise; exports name each entity's pictures, an optional extra that doesn't raise the export version), the story time switch (`state.time.enabled`) and template portrait switch (`portraits`), word counts and review scripts |
 | 0.9.1 | 8 | 5 | Tester feedback: choices belong to connections (own text, Only once, Requires), tags for entities, hubs keep asking and fall back, Start at in Play, Play panel and inspector fixes |

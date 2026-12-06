@@ -28,6 +28,8 @@ In progress on `next`. Project format 10 (see [VERSIONING.md](docs/VERSIONING.md
   return it as the choice's line ID.
 - **The demos are written in US English** (`en-US`), ready for a UK English translation.
 
+## 2026-12-06 · 0.10.2 · Demo fix
+
 ### Fixed
 - **The Coffee Order:** your first order could start with "And one of those ginger
   biscuits." Now each order checks whether Pip has asked "Anything else?" yet (the line is
