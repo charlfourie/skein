@@ -18,20 +18,23 @@ import { Comments } from './Comments'
 import { compareOrder } from '../../lib/tree'
 import { deleteElements, moveChoice, moveStart, updateChoice, updateNodeData } from '../../store/flowOps'
 import { useProjectStore } from '../../store/projectStore'
-import { useUi } from '../../store/ui'
+import { useUi, useViewLanguage } from '../../store/ui'
+import { languageName, textLength } from '@shared/translations'
+import { TranslationField } from '../ui/TranslationField'
 import { focusCanvasNode, quickEntryKey } from '../../lib/quickKeys'
 import { describeNode } from '../flow/FlowEditor'
 import { GENERIC_META, NODE_META } from '../flow/flowMeta'
 import { ExpressionField } from '../defs/ExpressionField'
 import { Button } from '../ui/Button'
 import { IconButton } from '../ui/IconButton'
-import { DurationInput, FieldLabel, IssueList, Select, TextArea, TextInput, Toggle, type SelectOption } from '../ui/fields'
+import { DurationInput, FieldLabel, IssueList, NumberInput, Select, TextArea, TextInput, Toggle, type SelectOption } from '../ui/fields'
 
 export function NodeInspector({ project, flowId, nodeId }: { project: Project; flowId: string; nodeId: string }) {
   const issues = useIssuesFor(nodeId)
   const focusNode = useProjectStore((s) => s.focusNode)
   const openDoc = useProjectStore((s) => s.openDoc)
   const lineFocus = useUi((s) => s.lineFocus)
+  const lang = useViewLanguage(project)
   // The line field took the cursor (child effects run first): the request is used up.
   useEffect(() => {
     if (lineFocus?.nodeId === nodeId && lineFocus.where === 'inspector') useUi.setState({ lineFocus: null })
@@ -71,25 +74,39 @@ export function NodeInspector({ project, flowId, nodeId }: { project: Project; f
               onChange={(speakerId) => patch({ speakerId })}
             />
           </FieldLabel>
-          <FieldLabel label="Line" hint="Enter: next line · Shift+Enter: line break">
-            <TextArea
-              value={dataString(node, 'text')}
-              rows={5}
-              placeholder="What do they say?"
-              onCommit={(text) => patch({ text })}
-              focusNonce={lineFocus?.nodeId === nodeId && lineFocus.where === 'inspector' ? lineFocus.nonce : undefined}
-              onKeyDown={(e, commit) => {
-                if (e.key === 'Escape') {
-                  e.preventDefault()
-                  e.stopPropagation()
-                  commit()
-                  focusCanvasNode(nodeId)
-                  return
-                }
-                quickEntryKey(e, flowId, nodeId, commit)
-              }}
-            />
-          </FieldLabel>
+          {lang ? (
+            <FieldLabel label="Line" hint={`in ${languageName(lang)}`}>
+              <TranslationField
+                project={project}
+                language={lang}
+                textKey={lineIdOf(node)}
+                rows={4}
+                label="Line"
+                focusNonce={lineFocus?.nodeId === nodeId && lineFocus.where === 'inspector' ? lineFocus.nonce : undefined}
+              />
+            </FieldLabel>
+          ) : (
+            <FieldLabel label="Line" hint="Enter: next line · Shift+Enter: line break">
+              <TextArea
+                value={dataString(node, 'text')}
+                rows={5}
+                placeholder="What do they say?"
+                onCommit={(text) => patch({ text })}
+                focusNonce={lineFocus?.nodeId === nodeId && lineFocus.where === 'inspector' ? lineFocus.nonce : undefined}
+                onKeyDown={(e, commit) => {
+                  if (e.key === 'Escape') {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    commit()
+                    focusCanvasNode(nodeId)
+                    return
+                  }
+                  quickEntryKey(e, flowId, nodeId, commit)
+                }}
+              />
+            </FieldLabel>
+          )}
+          {!lang && <LengthNote flow={flow} node={node} onLimit={(maxLength) => patch({ maxLength })} />}
           <ChosenAs project={project} flow={flow} nodeId={nodeId} />
           {dataString(node, 'menuText') && (
             <FieldLabel label="Choice text (older)" hint="used by choices into this line with no text of their own">
@@ -174,6 +191,11 @@ export function NodeInspector({ project, flowId, nodeId }: { project: Project; f
       {node.type === 'hub' && (
         <FieldLabel label="Label" hint="jumps refer to hubs by this name">
           <TextInput value={dataString(node, 'label')} placeholder="e.g. Back at the door" onCommit={(label) => patch({ label })} />
+        </FieldLabel>
+      )}
+      {node.type === 'hub' && lang && dataString(node, 'label') && (
+        <FieldLabel label="Label" hint={`in ${languageName(lang)}, for a menu title`}>
+          <TranslationField project={project} language={lang} textKey={lineIdOf(node)} rows={1} label="Label" />
         </FieldLabel>
       )}
       {node.type === 'hub' && dataString(node, 'label') && lineIdOf(node) && (
@@ -403,6 +425,7 @@ function ChoiceRow({
   order: ReactNode
 }) {
   const text = choiceTextOf(edge)
+  const lang = useViewLanguage(project)
   const requires = choiceRequiresOf(edge)
   const once = isOnceChoice(edge)
   const [open, setOpen] = useState(requires !== '' || once)
@@ -411,7 +434,15 @@ function ChoiceRow({
     <div className="min-w-0 flex-1 rounded-md border border-line bg-bg/60 p-1.5">
       <div className="flex items-center gap-0.5">
         <div className="min-w-0 flex-1">
-          <TextInput value={text} placeholder={fallbackText ? `${fallbackText.slice(0, 60)} (the line's text)` : 'Choice text'} onCommit={(choiceText) => updateChoice(flow.id, edge.id, { choiceText })} />
+          {lang && text ? (
+            <TranslationField project={project} language={lang} textKey={choiceLineIdOf(edge)} rows={1} label="Choice text" />
+          ) : lang ? (
+            <p className="px-1 py-1 text-2xs italic text-faint" title="Translated with the line">
+              Shows the line&apos;s text: {fallbackText ? `“${fallbackText.slice(0, 60)}”` : 'nothing yet'}
+            </p>
+          ) : (
+            <TextInput value={text} placeholder={fallbackText ? `${fallbackText.slice(0, 60)} (the line's text)` : 'Choice text'} onCommit={(choiceText) => updateChoice(flow.id, edge.id, { choiceText })} />
+          )}
         </div>
         <IconButton size="sm" icon={SlidersHorizontal} label={open ? 'Hide this choice’s settings' : 'Only once and requirement'} active={open || requires !== '' || once} onClick={() => setOpen(!open)} />
         {order}
@@ -590,3 +621,32 @@ function flowOptions(project: Project, selfFlowId: string): SelectOption[] {
     .map((f) => ({ value: f.id, label: f.name }))
 }
 
+
+/** The line's length against its limit (its own, else the flow's), and its own limit to set. */
+function LengthNote({ flow, node, onLimit }: { flow: Flow; node: Flow['nodes'][string]; onLimit(max: number | null): void }) {
+  const own = typeof node.data.maxLength === 'number' && node.data.maxLength > 0 ? node.data.maxLength : null
+  const limit = own ?? flow.maxLength ?? null
+  const [open, setOpen] = useState(own !== null)
+  const length = textLength(dataString(node, 'text'))
+  return (
+    <div className="-mt-2 flex items-center gap-2 text-2xs text-faint">
+      {limit !== null ? (
+        <span className={cx('tabular-nums', length > limit && 'font-semibold text-danger')} title={own ? 'Limit set on this line' : 'Limit set on the flow'}>
+          {length} / {limit} characters{length > limit ? `: ${length - limit} over` : ''}
+        </span>
+      ) : null}
+      {open ? (
+        <label className="ml-auto flex items-center gap-1">
+          Limit for this line
+          <span className="w-16">
+            <NumberInput value={own} placeholder={flow.maxLength ? String(flow.maxLength) : 'none'} onCommit={(v) => onLimit(v && v > 0 ? Math.round(v) : null)} />
+          </span>
+        </label>
+      ) : (
+        <button type="button" className="ml-auto hover:text-fg" onClick={() => setOpen(true)}>
+          {limit === null ? 'Set a character limit' : 'Own limit'}
+        </button>
+      )}
+    </div>
+  )
+}

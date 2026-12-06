@@ -1,3 +1,5 @@
+import type { TranslationStatus } from '@shared/translations'
+import { cx } from '../../lib/cx'
 import {
   BaseEdge,
   EdgeLabelRenderer,
@@ -17,6 +19,8 @@ export interface NarrativeEdgeData extends Record<string, unknown> {
   branch: 'out' | 'true' | 'false' | 'fallback'
   /** A choice's own text, and whether it's once-only or has a requirement (format 8). */
   choiceText?: string
+  /** Format 10: the choice text in the language being shown. */
+  translation?: { text: string; status: TranslationStatus } | null
   once?: boolean
   gated?: boolean
   loop: boolean
@@ -99,7 +103,16 @@ export const NarrativeEdge = memo(function NarrativeEdge(props: EdgeProps<Narrat
               style={{ color: '#c9cbd6', borderColor: '#ffffff22', background: '#0f1117ee' }}
               title={[data.choiceText && `Choice text: ${data.choiceText}`, data.once && 'Only once', data.gated && 'Has a requirement'].filter(Boolean).join('\n')}
             >
-              {data.choiceText && <span className="truncate">{data.choiceText}</span>}
+              {data.choiceText && (
+                <span className={cx('truncate', data.translation?.status === 'missing' && 'italic opacity-60')}>
+                  {data.translation?.text ?? data.choiceText}
+                </span>
+              )}
+              {data.translation && data.translation.status !== 'final' && data.translation.status !== 'missing' && (
+                <span className={data.translation.status === 'outdated' ? 'text-danger' : 'text-warn'} title={data.translation.status === 'outdated' ? 'Translation outdated' : 'Translation is a draft'}>
+                  •
+                </span>
+              )}
               {data.once && <span style={{ color: COLORS.accent }}>1×</span>}
               {data.gated && <Lock size={9} style={{ color: '#fbbf24' }} />}
             </span>

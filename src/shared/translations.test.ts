@@ -6,7 +6,7 @@ import { parseProjectFiles, planWrite, splitProject, translationPath } from './p
 import type { Project } from './schema'
 import { SCHEMA_VERSION } from './schema'
 import { serializeProject } from './serialize'
-import { isLanguageTag, sourceHash, sourceTexts, statusOf, translatedText, translationStatus, unusedTranslationKeys } from './translations'
+import { isLanguageTag, lengthLimit, placeholderMismatch, sourceHash, sourceTexts, statusOf, textLength, translatedText, translationStatus, unusedTranslationKeys } from './translations'
 
 const coffee = (): Project => {
   const r = parseProject(readFileSync('src/renderer/src/demos/coffee-order.skein.json', 'utf8'))
@@ -133,5 +133,28 @@ describe('translations (format 10)', () => {
   it('accepts real language tags only', () => {
     for (const t of ['en', 'en-GB', 'pt-BR', 'zh-Hant', 'es-419']) expect(isLanguageTag(t)).toBe(true)
     for (const t of ['EN', 'english', 'en_GB', '../x', '']) expect(isLanguageTag(t)).toBe(false)
+  })
+})
+
+describe('translation checks', () => {
+  it('spots placeholders a translation lost or gained', () => {
+    expect(placeholderMismatch('You have {Player.Coins} coins.', 'Du hast {Player.Coins} Münzen.')).toEqual({ missing: [], extra: [] })
+    expect(placeholderMismatch('You have {Player.Coins} coins.', 'Du hast { Player.Coins } Münzen.')).toEqual({ missing: [], extra: [] })
+    expect(placeholderMismatch('You have {Player.Coins} coins.', 'Du hast Münzen.')).toEqual({ missing: ['Player.Coins'], extra: [] })
+    expect(placeholderMismatch('Hi.', 'Hallo {Player.Name}.')).toEqual({ missing: [], extra: ['Player.Name'] })
+  })
+
+  it('takes the line’s own character limit, else its flow’s', () => {
+    const { project, line } = translated()
+    expect(lengthLimit(project, line)).toBeNull()
+    const withFlow = produce(project, (d) => void (d.flows[line.flowId!].maxLength = 40))
+    expect(lengthLimit(withFlow, line)).toBe(40)
+    const withLine = produce(withFlow, (d) => void (d.flows[line.flowId!].nodes[line.nodeId!].data.maxLength = 20))
+    expect(lengthLimit(withLine, line)).toBe(20)
+    expect(lengthLimit(withLine, sourceTexts(withLine).get('Pip.name'))).toBeNull()
+  })
+
+  it('counts characters as people do', () => {
+    expect(textLength('Café 👍🏽')).toBe(6)
   })
 })

@@ -48,7 +48,9 @@ import { copySelection, readClipboard, type ClipboardPayload } from '@shared/cli
 import { parseScreenplay } from '@shared/screenplay'
 import { endingNumbers } from '@shared/script'
 import { toast } from '../../lib/toast'
-import { useUi } from '../../store/ui'
+import { useUi, useViewLanguage } from '../../store/ui'
+import { choiceLineIdOf, lineIdOf } from '@shared/lineIds'
+import { shownIn } from '../../lib/shownIn'
 import { quickEntryKey, setMeasuredSizes } from '../../lib/quickKeys'
 import { usePrefs } from '../../store/prefs'
 import { useProjectStore, type Selection } from '../../store/projectStore'
@@ -91,7 +93,7 @@ const PLAY_PANEL_WIDTH = 404
 // ---------------------------------------------------------------------------
 // Store → React Flow
 
-function deriveNodes(project: Project, flow: Flow, analysis: FlowAnalysis, issues: IssueMap): NarrativeRFNode[] {
+function deriveNodes(project: Project, flow: Flow, analysis: FlowAnalysis, issues: IssueMap, lang: string | null): NarrativeRFNode[] {
   const starts = startNodes(flow)
   const startRank = new Map(starts.length > 1 ? starts.map((n, i) => [n.id, i + 1] as const) : [])
   const endings = endingNumbers(flow)
@@ -123,7 +125,13 @@ function deriveNodes(project: Project, flow: Flow, analysis: FlowAnalysis, issue
           loopJump: analysis.loopJumps.has(node.id),
           startRank: startRank.get(node.id) ?? null,
           ending: endings.has(node.id) ? { number: endings.get(node.id)!, of: endings.size } : null,
-          issues: nodeIssues
+          issues: nodeIssues,
+          translation:
+            node.type === 'dialogue'
+              ? shownIn(project, lang, lineIdOf(node), dataString(node, 'text'))
+              : node.type === 'hub'
+                ? shownIn(project, lang, lineIdOf(node), dataString(node, 'label'))
+                : null
         }
       }
     })
@@ -144,7 +152,7 @@ function deriveFrames(flow: Flow): FrameRFNode[] {
   }))
 }
 
-function deriveEdges(flow: Flow, analysis: FlowAnalysis): NarrativeRFEdge[] {
+function deriveEdges(project: Project, flow: Flow, analysis: FlowAnalysis, lang: string | null): NarrativeRFEdge[] {
   const numbers = choiceNumbers(flow)
   return Object.values(flow.edges)
     .sort((a, b) => (a.id < b.id ? -1 : 1))
@@ -155,6 +163,7 @@ function deriveEdges(flow: Flow, analysis: FlowAnalysis): NarrativeRFEdge[] {
         choice: numbers.get(e.id) ?? null,
         // A choice's own settings (format 8), shown beside its number.
         choiceText: isChoiceEdge(flow, e) ? choiceTextOf(e) : '',
+        translation: isChoiceEdge(flow, e) ? shownIn(project, lang, choiceLineIdOf(e), choiceTextOf(e)) : null,
         once: isOnceChoice(e),
         gated: choiceRequiresOf(e).trim() !== ''
       }
@@ -211,8 +220,9 @@ export function FlowEditor({ flow }: { flow: Flow }) {
   // React Flow owns transient state (drag positions, selection, measured
   // sizes); the store owns the document. Re-derive from the store whenever
   // the document changes, carrying the transient state across.
-  const derivedNodes = useMemo<CanvasNode[]>(() => [...deriveFrames(flow), ...deriveNodes(project, flow, analysis, issues)], [project, flow, analysis, issues])
-  const derivedEdges = useMemo(() => deriveEdges(flow, analysis), [flow, analysis])
+  const lang = useViewLanguage(project)
+  const derivedNodes = useMemo<CanvasNode[]>(() => [...deriveFrames(flow), ...deriveNodes(project, flow, analysis, issues, lang)], [project, flow, analysis, issues, lang])
+  const derivedEdges = useMemo(() => deriveEdges(project, flow, analysis, lang), [project, flow, analysis, lang])
   const initialSelection = useProjectStore.getState().selection
   const [nodes, setNodes] = useState<CanvasNode[]>(() =>
     derivedNodes.map((n) => ({ ...n, selected: initialSelection?.kind === 'node' && initialSelection.id === n.id }))

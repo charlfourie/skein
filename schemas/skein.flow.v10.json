@@ -153,6 +153,10 @@
     "linePrefix": {
       "type": "string"
     },
+    "maxLength": {
+      "exclusiveMinimum": 0,
+      "type": "integer"
+    },
     "name": {
       "type": "string"
     },

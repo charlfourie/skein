@@ -48,6 +48,9 @@ interface UiState {
   /** Asks the canvas to bring a node into view if it's off screen (keeping the zoom). */
   reveal: { nodeId: string; nonce: number } | null
   revealNode(nodeId: string): void
+  /** The language the canvas, script view and inspector show (null: the source language). Format 10. */
+  viewLanguage: string | null
+  setViewLanguage(tag: string | null): void
 }
 
 export const useUi = create<UiState>((set) => ({
@@ -72,5 +75,13 @@ export const useUi = create<UiState>((set) => ({
   scenePaste: null,
   setScenePaste: (scenePaste) => set({ scenePaste }),
   reveal: null,
-  revealNode: (nodeId) => set((s) => ({ reveal: { nodeId, nonce: (s.reveal?.nonce ?? 0) + 1 } }))
+  revealNode: (nodeId) => set((s) => ({ reveal: { nodeId, nonce: (s.reveal?.nonce ?? 0) + 1 } })),
+  viewLanguage: null,
+  setViewLanguage: (viewLanguage) => set({ viewLanguage })
 }))
+
+/** The language being shown, if the project still translates into it (null: the source). */
+export function useViewLanguage(project: { languages: { targets: string[] } } | null): string | null {
+  const tag = useUi((s) => s.viewLanguage)
+  return tag && project?.languages.targets.includes(tag) ? tag : null
+}

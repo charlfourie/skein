@@ -15,7 +15,9 @@ import { quickEntryKey } from '../../lib/quickKeys'
 import { toast } from '../../lib/toast'
 import { moveChoice, quickLine, updateNodeData } from '../../store/flowOps'
 import { useProjectStore } from '../../store/projectStore'
-import { useUi } from '../../store/ui'
+import { useUi, useViewLanguage } from '../../store/ui'
+import { lineIdOf } from '@shared/lineIds'
+import { TranslationField } from '../ui/TranslationField'
 import { Button } from '../ui/Button'
 import { TextArea } from '../ui/fields'
 
@@ -201,6 +203,7 @@ function Row({ project, flow, item, selectedId, endings }: { project: Project; f
 function LineBody({ project, flow, nodeId, chosenAs, ending }: { project: Project; flow: Flow; nodeId: string; chosenAs: string; ending: number | null }) {
   const node = flow.nodes[nodeId]
   const lineFocus = useUi((s) => s.lineFocus)
+  const lang = useViewLanguage(project)
   const mine = lineFocus?.nodeId === nodeId && lineFocus.where === 'script'
   useEffect(() => {
     if (mine) useUi.setState({ lineFocus: null })
@@ -242,25 +245,29 @@ function LineBody({ project, flow, nodeId, chosenAs, ending }: { project: Projec
           </span>
         )}
       </div>
-      <TextArea
-        value={text}
-        rows={rows}
-        label="Line"
-        placeholder="What do they say?"
-        onCommit={(t) => updateNodeData(flow.id, nodeId, { text: t })}
-        focusNonce={mine ? lineFocus!.nonce : undefined}
-        resizable={false}
-        className="mt-0.5 border-transparent bg-transparent px-1 py-0.5 text-sm hover:border-line focus:bg-bg"
-        onKeyDown={(e, commit) => {
-          if (e.key === 'Escape') {
-            e.preventDefault()
-            commit()
-            ;(e.target as HTMLTextAreaElement).blur()
-            return
-          }
-          quickEntryKey(e, flow.id, nodeId, commit, 'script')
-        }}
-      />
+      {lang ? (
+        <TranslationField project={project} language={lang} textKey={lineIdOf(node)} rows={rows} label="Line" className="mt-1" compact />
+      ) : (
+        <TextArea
+          value={text}
+          rows={rows}
+          label="Line"
+          placeholder="What do they say?"
+          onCommit={(t) => updateNodeData(flow.id, nodeId, { text: t })}
+          focusNonce={mine ? lineFocus!.nonce : undefined}
+          resizable={false}
+          className="mt-0.5 border-transparent bg-transparent px-1 py-0.5 text-sm hover:border-line focus:bg-bg"
+          onKeyDown={(e, commit) => {
+            if (e.key === 'Escape') {
+              e.preventDefault()
+              commit()
+              ;(e.target as HTMLTextAreaElement).blur()
+              return
+            }
+            quickEntryKey(e, flow.id, nodeId, commit, 'script')
+          }}
+        />
+      )}
     </div>
   )
 }

@@ -323,6 +323,27 @@ Select the project (its name at the top of the explorer) to see **Languages**:
   shows how many of its texts are marked final. Removing a language removes its
   translations too (Skein asks first, and Undo brings them back).
 
+**Showing a language.** Once a project is translated into something, a language switch
+appears above the flow, beside Canvas and Script. Pick a language and:
+
+- the **canvas** shows lines, hub labels and choices in it. A text not translated yet shows
+  in the source language, dimmed and marked *Not translated*; a draft is marked *Draft*,
+  and one whose source changed since is marked *Outdated*.
+- the **inspector** and **script view** edit the translation, never the source: the source
+  sits above the box, read-only. Placeholders like `{Player.Coins}` are chips you can click
+  to put into the translation, and Skein warns when the translation drops one or adds one
+  the source doesn't have (the game would show the wrong thing).
+- **Mark final** when a translation is checked; **Back to draft** undoes that. Editing a
+  translation makes it a draft again. If the source changes, the translation shows as
+  *Outdated*; Mark final confirms it still fits.
+
+Pick the language the story is written in to edit the source again.
+
+**Character limits.** A flow's inspector has a **Character limit**: the most characters a
+line or choice may have, for a text box in the game. A line can set its own under its text
+(**Set a character limit**). The line's length shows against the limit, and a translation
+that runs over is flagged as you type.
+
 What gets translated: lines, choice text, hub labels, character and entity names, and
 any text property whose **Translatable** switch is on (in the template, under the
 property's settings: use it for things players read, like a biography). Each text is

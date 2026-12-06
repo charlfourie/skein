@@ -10,6 +10,7 @@
  * worked out here, never stored, so it can't go stale.
  */
 import { choiceTextOf, isChoiceEdge } from './choices'
+import { placeholderSources } from './expr/template'
 import { choiceLineIdOf, lineIdOf } from './lineIds'
 import { dataString } from './nodes'
 import type { Project, TranslationEntry } from './schema'
@@ -139,4 +140,37 @@ export function languageName(tag: string, displayIn = 'en'): string {
 /** Whether a tag is safe as a language tag (and so as a file name in translations/). */
 export function isLanguageTag(tag: string): boolean {
   return /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(tag)
+}
+
+// ---------------------------------------------------------------------------
+// Checks on a translation (shown as you type; Problems lists them in 11b)
+
+/**
+ * Placeholders the translation lost or gained compared with the source: the game
+ * would show the wrong thing. Each list holds placeholder sources like `Player.Coins`.
+ */
+export function placeholderMismatch(source: string, translation: string): { missing: string[]; extra: string[] } {
+  const want = new Set(placeholderSources(source).map(normal))
+  const have = new Set(placeholderSources(translation).map(normal))
+  return {
+    missing: placeholderSources(source).filter((s) => !have.has(normal(s))),
+    extra: placeholderSources(translation).filter((s) => !want.has(normal(s)))
+  }
+}
+
+const normal = (s: string) => s.replace(/\s+/g, '')
+
+/** The most characters a text may have: the line's own limit, else its flow's (null: no limit). */
+export function lengthLimit(project: Project, source: SourceText | undefined): number | null {
+  if (!source?.flowId) return null
+  const flow = project.flows[source.flowId]
+  if (!flow) return null
+  const node = source.nodeId && source.kind === 'line' ? flow.nodes[source.nodeId] : undefined
+  const own = node && typeof node.data.maxLength === 'number' && node.data.maxLength > 0 ? node.data.maxLength : null
+  return own ?? flow.maxLength ?? null
+}
+
+/** How long a text is for a limit: characters as people count them (é and 👍 are one each). */
+export function textLength(text: string): number {
+  return [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].length
 }

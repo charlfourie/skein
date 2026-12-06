@@ -11,6 +11,7 @@ import { STATE_DOCS, StateDoc } from '../state/StateDocs'
 import { EntitySheet } from '../entities/EntitySheet'
 import { FlowEditor } from '../flow/FlowEditor'
 import { TemplateDesigner } from '../templates/TemplateDesigner'
+import { LanguageSwitch } from './LanguageSwitch'
 
 interface DocInfo {
   name: string
@@ -66,7 +67,10 @@ export function Workspace() {
             </motion.div>
           )}
         </AnimatePresence>
-        {isFlow && <ViewSwitch view={flowView} />}
+        <div className="ml-auto flex items-center gap-2">
+          <LanguageSwitch project={project} />
+          {isFlow && <ViewSwitch view={flowView} />}
+        </div>
       </div>
 
       <div className="relative min-h-0 flex-1">
@@ -88,7 +92,7 @@ const VIEWS: { id: FlowView; label: string; icon: LucideIcon }[] = [
 function ViewSwitch({ view }: { view: FlowView }) {
   const setView = useUi((s) => s.setFlowView)
   return (
-    <div role="tablist" aria-label="Flow view" className="mb-1 ml-auto flex shrink-0 items-center gap-0.5 rounded-md bg-bg p-0.5 ring-1 ring-line">
+    <div role="tablist" aria-label="Flow view" className="mb-1 flex shrink-0 items-center gap-0.5 rounded-md bg-bg p-0.5 ring-1 ring-line">
       {VIEWS.map(({ id, label, icon: Icon }) => (
         <button
           key={id}

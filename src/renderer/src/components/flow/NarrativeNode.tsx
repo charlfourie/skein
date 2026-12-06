@@ -1,3 +1,4 @@
+import type { TranslationStatus } from '@shared/translations'
 import { Handle, Position, useConnection, type Node, type NodeProps } from '@xyflow/react'
 import { motion } from 'framer-motion'
 import { AlertTriangle, Flag, Lock, MessageSquare, Play, Repeat, XCircle, Zap } from 'lucide-react'
@@ -33,6 +34,8 @@ export interface NarrativeNodeData extends Record<string, unknown> {
   /** This node is marked End: which ending it is, in reading order, out of how many. */
   ending: { number: number; of: number } | null
   issues: Issue[]
+  /** Format 10: the line (or hub label) in the language being shown; null when showing the source. */
+  translation: { text: string; status: TranslationStatus } | null
 }
 
 export type NarrativeRFNode = Node<NarrativeNodeData, 'narrative'>
@@ -266,8 +269,20 @@ function handleClass(state: HandleState): string {
 
 function header(node: FlowNode, data: NarrativeNodeData, fallback: string): string {
   if (node.type === 'dialogue') return data.speaker?.name ?? 'Dialogue'
-  if (node.type === 'hub') return dataString(node, 'label') || 'Hub'
+  if (node.type === 'hub') return data.translation?.text || dataString(node, 'label') || 'Hub'
   return fallback
+}
+
+const MARKS: Record<Exclude<TranslationStatus, 'final'>, { label: string; className: string }> = {
+  missing: { label: 'Not translated', className: 'text-faint' },
+  draft: { label: 'Draft', className: 'text-warn' },
+  outdated: { label: 'Outdated', className: 'text-danger' }
+}
+
+/** Where a line's translation stands, on the canvas (final needs no mark). */
+function TranslationMark({ status }: { status: Exclude<TranslationStatus, 'final'> }) {
+  const m = MARKS[status]
+  return <p className={cx('mt-1 text-[10px] font-semibold uppercase tracking-wider', m.className)}>{m.label}</p>
 }
 
 function Placeholder({ children }: { children: string }) {
@@ -277,12 +292,23 @@ function Placeholder({ children }: { children: string }) {
 function Body({ node, data }: { node: FlowNode; data: NarrativeNodeData }) {
   switch (node.type) {
     case 'dialogue': {
-      const text = dataString(node, 'text')
+      const t = data.translation
+      const text = t ? t.text : dataString(node, 'text')
       const menu = dataString(node, 'menuText')
       return (
         <div>
           {!data.speaker && <p className="mb-1 text-2xs text-faint">No speaker</p>}
-          {text ? <p className="line-clamp-4 whitespace-pre-line text-[13px] leading-snug text-fg">{text}</p> : <Placeholder>Empty line</Placeholder>}
+          {text ? (
+            <p
+              className={cx('line-clamp-4 whitespace-pre-line text-[13px] leading-snug', t?.status === 'missing' ? 'italic text-faint' : 'text-fg')}
+              title={t?.status === 'missing' ? 'Not translated yet: shown in the source language' : undefined}
+            >
+              {text}
+            </p>
+          ) : (
+            <Placeholder>Empty line</Placeholder>
+          )}
+          {t && t.status !== 'final' && <TranslationMark status={t.status} />}
           {menu && (
             <p className="mt-1.5 truncate rounded bg-raised px-1.5 py-0.5 text-2xs text-muted" title="Choice text">
               ▸ {menu}

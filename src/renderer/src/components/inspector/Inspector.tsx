@@ -13,13 +13,14 @@ import { useIssuesFor } from '../../hooks/useIssues'
 import { cx } from '../../lib/cx'
 import { TEMPLATE_ICONS, templateIcon } from '../../lib/meta'
 import { folderPath } from '../../lib/tree'
+import { setFlowMaxLength } from '../../store/ops'
 import { renameItem, setLinePrefix, setTimeEnabled, updateEntityTechnicalName, updateMeta, updateTemplate } from '../../store/ops'
 import { timeEnabled } from '@shared/time'
 import { cleanLinePrefix, defaultLinePrefix, hasLineId, lineIdOf, linePrefixOf } from '@shared/lineIds'
 import { stateUsage } from '@shared/expr/usage'
 import { useProjectStore, type Selection, type StateDocId } from '../../store/projectStore'
 import { STATE_DOCS } from '../state/StateDocs'
-import { FieldLabel, IssueList, TextArea, TextInput, Toggle } from '../ui/fields'
+import { FieldLabel, IssueList, NumberInput, TextArea, TextInput, Toggle } from '../ui/fields'
 import { EdgeInspector, NodeInspector } from './NodeInspector'
 import { ReadOnly } from '../ui/ReadOnly'
 import { Languages } from './Languages'
@@ -260,6 +261,17 @@ function FlowInspector({ project, id }: { project: Project; id: string }) {
       </Group>
       <Group title="Line IDs">
         <LinePrefix project={project} flowId={id} />
+      </Group>
+      <Group title="Character limit">
+        <div className="flex items-center gap-2">
+          <div className="w-24">
+            <NumberInput value={flow.maxLength ?? null} placeholder="none" onCommit={(v) => setFlowMaxLength(id, v)} />
+          </div>
+          <p className="text-2xs leading-snug text-faint">
+            The most characters a line or choice may have, for a text box in the game. Translations over it get a warning. A line can set
+            its own.
+          </p>
+        </div>
       </Group>
       <Group title="Contents">
         <Stats

@@ -42,8 +42,10 @@ import type {
   StateVariable,
   StoryTest,
   Tag,
-  Template
+  Template,
+  TranslationState
 } from '@shared/schema'
+import { sourceHash } from '@shared/translations'
 import { coerceValue } from '@shared/values'
 import { TAG_COLORS } from '@shared/tags'
 import { isDerivedTechnicalName, toTechnicalName, uniqueTechnicalName } from '@shared/technicalName'
@@ -1025,5 +1027,50 @@ export function removeTargetLanguage(tag: string): void {
       delete p.translations[tag]
       if (Object.keys(p.translations).length === 0) delete p.translations
     }
+  })
+}
+
+/**
+ * Write (or clear) one translation. It's stamped with the current source, so it
+ * isn't outdated; a changed text goes back to draft, an unchanged one keeps its state.
+ */
+export function setTranslation(language: string, key: string, text: string, sourceText: string): void {
+  edit('Edit translation', (p) => {
+    if (!p.languages.targets.includes(language)) return
+    const files = (p.translations ??= {})
+    const file = (files[language] ??= { entries: {} })
+    const prev = file.entries[key]
+    if (!text.trim()) {
+      if (!prev) return
+      delete file.entries[key]
+      return
+    }
+    const source = sourceHash(sourceText)
+    if (prev && prev.text === text && prev.source === source) return
+    file.entries[key] = { text, state: prev && prev.text === text ? prev.state : 'draft', source }
+  })
+}
+
+/** Mark translations final (checked) or back to draft. Marking final confirms them against today's source. */
+export function setTranslationState(language: string, items: Array<{ key: string; sourceText: string }>, state: TranslationState): void {
+  edit(state === 'final' ? 'Mark final' : 'Mark as draft', (p) => {
+    const entries = p.translations?.[language]?.entries
+    if (!entries) return
+    for (const { key, sourceText } of items) {
+      const e = entries[key]
+      if (!e || !e.text?.trim()) continue
+      e.state = state
+      if (state === 'final') e.source = sourceHash(sourceText)
+    }
+  })
+}
+
+/** A character limit on a flow (null: none). */
+export function setFlowMaxLength(flowId: string, max: number | null): void {
+  edit('Edit character limit', (p) => {
+    const flow = p.flows[flowId]
+    if (!flow) return
+    if (max && max > 0) flow.maxLength = Math.round(max)
+    else delete flow.maxLength
   })
 }

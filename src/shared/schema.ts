@@ -134,6 +134,8 @@ export const FlowSchema = z
     frames: z.record(FlowFrameSchema).optional(),
     /** Start of the line IDs of new lines in this flow (v7). Absent: made from the flow's name. */
     linePrefix: z.string().optional(),
+    /** Format 10: the most characters a line or choice in this flow may have (a text box in the game); a line can set its own. */
+    maxLength: z.number().int().positive().optional(),
     /** Comment threads on this flow's nodes (v7). */
     comments: z.record(CommentSchema).optional()
   })
