@@ -5,7 +5,7 @@ promise about what keeps working.
 
 | Editor | Project format | Export format | Notes |
 | --- | --- | --- | --- |
-| 0.11.0-dev | 10 | 5 | Phase 11, in progress on `next`: languages (a source language and the languages it's translated into) and translations, one file per language in `translations/` of a project folder; `translatable` on text properties |
+| 0.11.0 | 10 | 5 | Phase 11a: languages (a source language and the languages it's translated into) and translations, one file per language in `translations/` of a project folder; `translatable` on text properties; character limits (`maxLength` on flows and lines); hubs carry line IDs (an optional `line` on hubs in the export) |
 | 0.10.2 | 9 | 5 | The Coffee Order demo: only orders after the first start with "And" |
 | 0.10.1 | 9 | 5 | Voice preview with the browser's own voices, review notes imported as comments, a link preview image |
 | 0.10.0 | 9 | 5 | Phase 10: portraits and images on entities (a media library, stored in `media/` in a project folder, inside the file otherwise; exports name each entity's pictures, an optional extra that doesn't raise the export version), the story time switch (`state.time.enabled`) and template portrait switch (`portraits`), word counts and review scripts |
@@ -14,7 +14,7 @@ promise about what keeps working.
 | 0.8.0 | 7 | 4 | Phase 8: project folders, line IDs, variables inside lines, comments |
 | 0.1.0 | 6 | 3 | Phases 1 to 7 (before the editor version was kept up to date) |
 
-## The editor (`0.11.0-dev`)
+## The editor (`0.11.0`)
 
 The app itself, shown in the status bar. Until 1.0 the minor number is the last
 finished phase of the [roadmap](../README.md#%EF%B8%8F-roadmap), and the patch

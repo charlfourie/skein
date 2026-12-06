@@ -2,9 +2,12 @@
 
 What's new in Skein, newest first. Dates are when the work landed on `main`.
 
-## Unreleased · 0.11.0 · Phase 11a: translating in Skein
+## 2026-12-06 · 0.11.0 · Phase 11a: translating in Skein
 
-In progress on `next`. Project format 10 (see [VERSIONING.md](docs/VERSIONING.md)).
+Translate a story inside Skein, see where every translation stands, and play it in any
+language. Project format 10 (see [VERSIONING.md](docs/VERSIONING.md)): older projects open
+unchanged, but a project saved by 0.11 won't open in 0.10. Files for translators who work
+outside Skein, and translations in the game export, follow in 11b.
 
 ### Added
 - **Languages and translations, in the project format.** A project now has a source
