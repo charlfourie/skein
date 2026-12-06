@@ -441,7 +441,7 @@ export interface Choice {
   node: string
   /** What to show the player: the target's choice text, its line, or a hub's label (placeholders filled in). */
   text: string
-  /** The ID of that text, for voice-over and translation (null for a hub's label). */
+  /** The ID of that text, for voice-over and translation (a hub's label has one from format 10). */
   lineId: string | null
   /** v5: the connection this choice is, when it has anything of its own (its `choices` entry's id). */
   choice?: string
@@ -560,7 +560,7 @@ export class SkeinStory {
       if (n.menuText) return { text: this.world.fill(n.menuText, n.vars), lineId: n.menuLine ?? null }
       return { text: this.world.fill(n.text, n.vars), lineId: n.line ?? null }
     }
-    if (n.type === 'hub') return { text: n.label, lineId: null }
+    if (n.type === 'hub') return { text: n.label, lineId: n.line ?? null }
     return { text: '', lineId: null }
   }
 

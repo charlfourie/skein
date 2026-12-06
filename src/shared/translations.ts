@@ -25,7 +25,7 @@ export function sourceHash(text: string): string {
   return (h >>> 0).toString(16).padStart(8, '0')
 }
 
-export type SourceKind = 'line' | 'choice' | 'name' | 'property'
+export type SourceKind = 'line' | 'choice' | 'hub' | 'name' | 'property'
 
 export interface SourceText {
   key: string
@@ -60,8 +60,12 @@ export function sourceTexts(project: Project): Map<string, SourceText> {
   for (const flow of flows) {
     const nodes = Object.values(flow.nodes).sort((a, b) => a.position.y - b.position.y || a.position.x - b.position.x || (a.id < b.id ? -1 : 1))
     for (const node of nodes) {
-      if (node.type !== 'dialogue') continue
       const key = lineIdOf(node)
+      if (node.type === 'hub') {
+        if (key) add({ key, kind: 'hub', text: dataString(node, 'label'), flowId: flow.id, nodeId: node.id })
+        continue
+      }
+      if (node.type !== 'dialogue') continue
       const speaker = typeof node.data.speakerId === 'string' && project.entities[node.data.speakerId] ? node.data.speakerId : null
       if (key) add({ key, kind: 'line', text: dataString(node, 'text'), flowId: flow.id, nodeId: node.id, speakerId: speaker })
     }

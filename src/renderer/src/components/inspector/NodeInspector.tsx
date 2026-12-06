@@ -176,6 +176,12 @@ export function NodeInspector({ project, flowId, nodeId }: { project: Project; f
           <TextInput value={dataString(node, 'label')} placeholder="e.g. Back at the door" onCommit={(label) => patch({ label })} />
         </FieldLabel>
       )}
+      {node.type === 'hub' && dataString(node, 'label') && lineIdOf(node) && (
+        <div className="flex flex-col gap-1 rounded-md bg-raised/40 px-2 py-1.5">
+          <ReadOnly label="Line ID" value={lineIdOf(node)!} mono copyable />
+          <p className="text-2xs leading-snug text-faint">For when the game shows the label as a menu title: translations file it under this.</p>
+        </div>
+      )}
 
       {node.type === 'call' && (
         <FieldLabel label="Flow to play" hint="from its start, then back here">

@@ -58,7 +58,7 @@ describe('flow operations', () => {
   it('every line gets its own line ID, and copies get new ones', () => {
     const a = addNode(flowId, 'dialogue', { x: 0, y: 0 })!
     const h = addNode(flowId, 'hub', { x: 0, y: 100 })!
-    expect(flow().nodes[h].data.lineId).toBeUndefined()
+    expect(flow().nodes[h].data.lineId).toMatch(/^MAIN_/) // hubs too, for their label
     const [copy] = duplicateNodes(flowId, [a])
     const ids = [flow().nodes[a].data.lineId, flow().nodes[copy].data.lineId]
     expect(ids[0]).toMatch(/^MAIN_[0-9a-f]{6}$/)

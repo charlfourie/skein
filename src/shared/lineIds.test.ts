@@ -31,7 +31,7 @@ describe('line IDs', () => {
     expect(n.aaaaaa11.data.lineId).toBe('KEEP_ME')
     expect(n.bbbbbb22.data.lineId).toBe('MAIN_bbbbbb')
     expect(n.cccccc33.data.lineId).toBe('MAIN_cccccc')
-    expect(n.dddddd44.data.lineId).toBeUndefined()
+    expect(n.dddddd44.data.lineId).toBe('MAIN_dddddd') // hubs too (format 10), for their label
     expect(r.repairs).toEqual(['Flow "Main": two lines shared the line ID KEEP_ME; one got a new ID.'])
     // Loading again changes nothing.
     const again = parseProject(serializeProject(r.project))

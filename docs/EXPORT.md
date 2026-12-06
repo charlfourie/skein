@@ -335,7 +335,7 @@ Node types:
 | `dialogue` | `speaker` (entity name or null), `text`, `menuText?`, `next: [ids]`, `line?`, `menuLine?`, `vars?`, `choices?` | Shows a line. One available `next` = continue. Several = the player chooses (show each target's `menuText`, else its `text`). None = this flow ends after the line: call `choose(0)` to get the end beat (or, inside a Call, the beat after it). |
 | `condition` | `condition`, `onTrue`, `onFalse` (ids or null) | Evaluates and follows a branch automatically. |
 | `instruction` | `instruction` (effects), `next` | Runs `instruction`, then follows the first available `next`. |
-| `hub` | `label`, `next`, `ask?`, `fallback?`, `choices?` | A meeting point. One available path is followed automatically; several are offered as a choice. **v5:** with `ask: true`, a single available path is offered as a choice too (the hub has several connections, and some can disappear). When no path is available, follow `fallback` (a node id) if there is one; otherwise the path ends. |
+| `hub` | `label`, `line?`, `next`, `ask?`, `fallback?`, `choices?` | A meeting point. `line` (projects from format 10) is the label's line ID, for voice-over and translation, when the hub has a label. One available path is followed automatically; several are offered as a choice. **v5:** with `ask: true`, a single available path is offered as a choice too (the hub has several connections, and some can disappear). When no path is available, follow `fallback` (a node id) if there is one; otherwise the path ends. |
 | `jump` | `jumpTo` (id or null), `jumpFlow?` | Continues at the target. **v2:** with `jumpFlow` (a flow id), the current flow is over and the story continues at that flow's first available start (a hand-off). |
 | `call` | `flow` (flow id or null), `next` | **v2.** Plays `flow` from its first available start. When that flow runs out, the story comes back and follows the first available `next`. A null or missing `flow` passes straight through to `next`. |
 
@@ -381,7 +381,7 @@ Calls (v2):
 
 The reference `SkeinStory` returns *beats*: `line`, `choice` or `end`. Call `choose(i)`
 to continue. A line beat carries its filled-in `text` and its `lineId`; each choice
-carries its filled-in `text` and the `lineId` of that text (null for a hub's label).
+carries its filled-in `text` and the `lineId` of that text (a hub's label has one when the export carries `line`, otherwise null).
 
 ### Line IDs
 

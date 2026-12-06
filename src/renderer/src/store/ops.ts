@@ -296,7 +296,7 @@ export function addProperty(templateId: string, type: PropertyType): string | nu
 export type PropertyPatch = Partial<
   Pick<
     PropertyDef,
-    'name' | 'technicalName' | 'description' | 'defaultValue' | 'referenceTemplateId' | 'min' | 'max' | 'integer' | 'mutable'
+    'name' | 'technicalName' | 'description' | 'defaultValue' | 'referenceTemplateId' | 'min' | 'max' | 'integer' | 'mutable' | 'translatable'
   >
 > & { namespace?: string; showInPlay?: boolean }
 
@@ -987,5 +987,43 @@ export function reorderTags(orderedIds: string[]): void {
       const t = p.tags?.[id]
       if (t && t.order !== order) t.order = order
     })
+  })
+}
+
+// ---------------------------------------------------------------------------
+// Languages (format 10)
+
+/**
+ * The language the story is written in. Its proofreading marks (kept under the
+ * source language's tag) move with it. A target can't also be the source.
+ */
+export function setSourceLanguage(tag: string): void {
+  edit('Change source language', (p) => {
+    const old = p.languages.source
+    if (!tag || tag === old || p.languages.targets.includes(tag)) return
+    p.languages.source = tag
+    const marks = p.translations?.[old]
+    if (marks && p.translations) {
+      p.translations[tag] = marks
+      delete p.translations[old]
+    }
+  })
+}
+
+export function addTargetLanguage(tag: string): void {
+  edit('Add language', (p) => {
+    if (!tag || tag === p.languages.source || p.languages.targets.includes(tag)) return
+    p.languages.targets.push(tag)
+  })
+}
+
+/** Remove a language and its translations (one undo step brings both back). */
+export function removeTargetLanguage(tag: string): void {
+  edit('Remove language', (p) => {
+    p.languages.targets = p.languages.targets.filter((t) => t !== tag)
+    if (p.translations?.[tag]) {
+      delete p.translations[tag]
+      if (Object.keys(p.translations).length === 0) delete p.translations
+    }
   })
 }

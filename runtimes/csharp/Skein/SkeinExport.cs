@@ -419,6 +419,7 @@ namespace Skein
                 case "hub":
                     n.Type = SkeinNodeType.Hub;
                     n.Label = o.Str("label") ?? "";
+                    n.Line = o.Str("line");
                     n.Ask = o.Bool("ask");
                     n.Fallback = o.Str("fallback");
                     break;

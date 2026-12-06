@@ -1,7 +1,8 @@
 /**
  * Line IDs: a stable name for every dialogue line, for voice-over scripts and
  * translation (`ORDER_3f9a2c`). The choice text of a line has its own ID with
- * `_M` on the end (`ORDER_3f9a2c_M`).
+ * `_M` on the end (`ORDER_3f9a2c_M`). Hubs get one too (format 10), for the label
+ * a game may show as a menu title.
  *
  * An ID is the flow's line prefix plus the start of the node's own id, so two
  * people adding lines on separate branches never produce the same ID. Once a
@@ -53,6 +54,11 @@ export function menuLineId(lineId: string): string {
 
 export function isDialogue(node: FlowNode): boolean {
   return node.type === 'dialogue'
+}
+
+/** Nodes that carry a line ID: lines, and hubs (for their label). */
+export function hasLineId(node: FlowNode): boolean {
+  return node.type === 'dialogue' || node.type === 'hub'
 }
 
 export function lineIdOf(node: FlowNode): string | null {
@@ -170,7 +176,7 @@ export function assignChoiceLineIds(project: Project): number {
 }
 
 /**
- * Give an ID to every dialogue line that has none, and a new one to any line
+ * Give an ID to every line and hub that has none, and a new one to any line
  * whose ID another line already uses (which only a hand edit or an unusual
  * merge can cause). Works in place (on Immer drafts too). Deterministic: flows
  * and nodes are visited in id order, so the same project always gets the same IDs.
@@ -183,7 +189,7 @@ export function assignLineIds(project: Project): { assigned: number; duplicates:
   const flows = Object.values(project.flows).sort((a, b) => (a.id < b.id ? -1 : 1))
   for (const flow of flows) {
     for (const node of Object.values(flow.nodes).sort((a, b) => (a.id < b.id ? -1 : 1))) {
-      if (!isDialogue(node)) continue
+      if (!hasLineId(node)) continue
       const id = lineIdOf(node)
       if (!id) missing.push({ flow, node })
       else if (taken.has(id)) {
@@ -202,7 +208,7 @@ export function assignLineIds(project: Project): { assigned: number; duplicates:
 
 /** Give one node its line ID (after adding or duplicating it). */
 export function assignLineId(project: Project, flow: Flow, node: FlowNode): void {
-  if (!isDialogue(node)) return
+  if (!hasLineId(node)) return
   delete node.data.lineId
   const taken = lineIdsIn(project)
   node.data.lineId = newLineId(linePrefixOf(flow), node.id, taken)
@@ -218,7 +224,7 @@ export function reprefixLines(project: Project, flow: Flow): number {
   let changed = 0
   for (const node of Object.values(flow.nodes).sort((a, b) => (a.id < b.id ? -1 : 1))) {
     const id = lineIdOf(node)
-    if (!id || !isDialogue(node)) continue
+    if (!id || !hasLineId(node)) continue
     taken.delete(id)
     const next = newLineId(prefix, node.id, taken)
     if (next === id) {

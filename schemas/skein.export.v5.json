@@ -359,6 +359,9 @@
                     "label": {
                       "type": "string"
                     },
+                    "line": {
+                      "type": "string"
+                    },
                     "next": {
                       "items": {
                         "type": "string"

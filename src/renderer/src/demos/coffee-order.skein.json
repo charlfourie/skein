@@ -470,6 +470,7 @@
         "3e3ed6f2-037a-480e-8cbb-4ecca714cf14": {
           "data": {
             "label": "The tip jar",
+            "lineId": "ORDER_3e3ed6",
             "note": "A hub of its own, so offering more than you have can come back here without Pip asking twice."
           },
           "id": "3e3ed6f2-037a-480e-8cbb-4ecca714cf14",
@@ -510,6 +511,7 @@
         "4d02fe43-acf4-4a6c-9821-85f2d7c2363b": {
           "data": {
             "label": "The menu",
+            "lineId": "ORDER_4d02fe",
             "note": "A hub with several outputs offers a choice. Everything is on offer whatever you can afford: the condition after each order checks the coins."
           },
           "id": "4d02fe43-acf4-4a6c-9821-85f2d7c2363b",

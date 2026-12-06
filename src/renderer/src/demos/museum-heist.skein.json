@@ -1365,6 +1365,7 @@
         "ff14dfd2-aa7f-4ebb-bbcb-62adbae5364e": {
           "data": {
             "label": "Get ready",
+            "lineId": "F1_PLAN_ff14df",
             "note": "Each option has a Requires, so it disappears once done. The jumps loop back here."
           },
           "id": "ff14dfd2-aa7f-4ebb-bbcb-62adbae5364e",

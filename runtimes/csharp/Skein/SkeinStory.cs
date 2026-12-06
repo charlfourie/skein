@@ -180,7 +180,7 @@ namespace Skein
                 if (!string.IsNullOrEmpty(n.MenuText)) return (World.Fill(n.MenuText, n.Vars), n.MenuLine);
                 return (World.Fill(n.Text, n.Vars), n.Line);
             }
-            if (n.Type == SkeinNodeType.Hub) return (n.Label, null);
+            if (n.Type == SkeinNodeType.Hub) return (n.Label, n.Line);
             return ("", null);
         }
 

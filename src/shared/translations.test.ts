@@ -47,7 +47,7 @@ describe('translations (format 10)', () => {
     const p = coffee()
     const sources = sourceTexts(p)
     const kinds = new Set([...sources.values()].map((s) => s.kind))
-    expect(kinds).toEqual(new Set(['line', 'choice', 'name']))
+    expect(kinds).toEqual(new Set(['line', 'hub', 'choice', 'name']))
     expect(sources.get('Pip.name')?.text).toBe('Pip the Barista')
     const pip = Object.values(p.entities).find((e) => e.technicalName === 'Pip')!
     const template = p.templates[pip.templateId]

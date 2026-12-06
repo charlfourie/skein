@@ -256,6 +256,19 @@ function DefSettings({
         </>
       )}
 
+      {scope.kind === 'template' && (def.type === 'text' || def.type === 'longText') && (
+        <div className="col-span-2 flex items-start justify-between gap-4 rounded-md border border-line bg-bg/40 px-3 py-2">
+          <div>
+            <p className="text-xs text-fg">Translatable</p>
+            <p className="text-2xs leading-snug text-faint">
+              Players read this in the game (a biography, an item description), so it's translated with the lines. Leave off for
+              notes only the team reads.
+            </p>
+          </div>
+          <Toggle checked={def.translatable === true} onChange={(v) => patch({ translatable: v || undefined })} label="Translatable" />
+        </div>
+      )}
+
       {def.type === 'reference' && (
         <div className="col-span-2">
           <FieldLabel label="Links to" hint="limit which entities can be picked">

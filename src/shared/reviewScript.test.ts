@@ -20,7 +20,7 @@ describe('review script', () => {
     expect(html).not.toMatch(/<(link|img)\b[^>]*(src|href)="https?:/) // nothing fetched from anywhere
     expect(html).toContain(`<dd>${formatCount(countProject(p).total.words)}</dd>`)
     for (const f of Object.values(p.flows)) expect(html).toContain(`id="flow-${f.id}"`)
-    const lineIds = Object.values(p.flows).flatMap((f) => Object.values(f.nodes)).map((n) => n.data.lineId).filter((x): x is string => typeof x === 'string')
+    const lineIds = Object.values(p.flows).flatMap((f) => Object.values(f.nodes)).filter((n) => n.type === 'dialogue').map((n) => n.data.lineId).filter((x): x is string => typeof x === 'string')
     for (const id of lineIds) expect(html.split(`data-line="${id}"`).length - 1).toBe(1)
     expect(html).toContain('Download notes (.csv)')
   })

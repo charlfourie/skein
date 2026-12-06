@@ -15,6 +15,17 @@ In progress on `next`. Project format 10 (see [VERSIONING.md](docs/VERSIONING.md
   character's name) and remembers the source it was made from, so a line edited after
   translating shows as outdated. Text properties can be marked translatable. The editor
   for all this comes next. Older projects open unchanged.
+- **Languages in the project settings.** Select the project to set the language it's
+  written in and add the languages it's translated into (any language tag, with common
+  ones suggested and their names shown). Each language shows how many texts are final.
+  Removing a language takes its translations with it, after asking; undo brings both back.
+- **Translatable text properties.** A text or long-text property in a template has a
+  **Translatable** switch, for things players read (a biography, an item description).
+  Off by default.
+- **Hubs have line IDs.** A hub's label can be a menu title in the game, so it gets an
+  ID like a line (shown in the inspector when the hub has a label) and is translated
+  with the rest. The game export carries it as `line` on the hub, and both runtimes
+  return it as the choice's line ID.
 - **The demos are written in US English** (`en-US`), ready for a UK English translation.
 
 ## 2026-12-06 · 0.10.1 · Voice preview and review notes

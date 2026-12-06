@@ -397,10 +397,13 @@ export function buildExport(project: Project, options: ExportOptions = {}): Expo
             const ask = next.length > 1 && choiceEdges(flow, node.id).some((e) => choiceCanDisappear(flow, e))
             if (ask || fallback) need(5)
             const choices = choicesOf(node.id, label, at)
+            const hubLabel = dataString(node, 'label')
+            const hubLine = hubLabel && typeof node.data.lineId === 'string' && node.data.lineId ? node.data.lineId : undefined
             nodes[node.id] = {
               ...base,
               type: 'hub',
-              label: dataString(node, 'label'),
+              label: hubLabel,
+              ...(hubLine ? { line: hubLine } : {}),
               next,
               ...(ask ? { ask: true as const } : {}),
               ...(fallback ? { fallback } : {}),

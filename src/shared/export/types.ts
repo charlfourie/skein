@@ -188,7 +188,7 @@ export type ExportNode =
    * `ask` (v5): show the choices as a menu even when only one is left (a hub with several connections).
    * `fallback` (v5): where to go when none of its choices is available.
    */
-  | (NodeBase & { type: 'hub'; label: string; next: string[]; ask?: true; fallback?: string; choices?: (ExportChoice | null)[] })
+  | (NodeBase & { type: 'hub'; label: string; /** The label's line ID (format 10), when it has a label. */ line?: string; next: string[]; ask?: true; fallback?: string; choices?: (ExportChoice | null)[] })
   /** `jumpFlow` (v2): continue at the start of another flow instead (a hand-off; `jumpTo` is then null). */
   | (NodeBase & { type: 'jump'; jumpTo: string | null; jumpFlow?: string })
   /** v2: play another flow from its start, then come back and continue with `next`. */

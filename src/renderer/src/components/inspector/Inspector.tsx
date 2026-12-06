@@ -15,13 +15,14 @@ import { TEMPLATE_ICONS, templateIcon } from '../../lib/meta'
 import { folderPath } from '../../lib/tree'
 import { renameItem, setLinePrefix, setTimeEnabled, updateEntityTechnicalName, updateMeta, updateTemplate } from '../../store/ops'
 import { timeEnabled } from '@shared/time'
-import { cleanLinePrefix, defaultLinePrefix, isDialogue, lineIdOf, linePrefixOf } from '@shared/lineIds'
+import { cleanLinePrefix, defaultLinePrefix, hasLineId, lineIdOf, linePrefixOf } from '@shared/lineIds'
 import { stateUsage } from '@shared/expr/usage'
 import { useProjectStore, type Selection, type StateDocId } from '../../store/projectStore'
 import { STATE_DOCS } from '../state/StateDocs'
 import { FieldLabel, IssueList, TextArea, TextInput, Toggle } from '../ui/fields'
 import { EdgeInspector, NodeInspector } from './NodeInspector'
 import { ReadOnly } from '../ui/ReadOnly'
+import { Languages } from './Languages'
 
 export function Inspector() {
   const selection = useProjectStore((s) => s.selection)
@@ -120,6 +121,9 @@ function ProjectInspector({ project }: { project: Project }) {
         </div>
         <Toggle checked={timeEnabled(project)} onChange={(on) => setTimeEnabled(on)} label="Story time" />
       </div>
+      <Group title="Languages">
+        <Languages project={project} />
+      </Group>
       <Group title="Identity">
         <ReadOnly label="Project ID" value={meta.id} mono copyable />
         <ReadOnly label="Created" value={formatDate(meta.createdAt)} />
@@ -526,7 +530,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 function LinePrefix({ project, flowId }: { project: Project; flowId: string }) {
   const flow = project.flows[flowId]
   const prefix = linePrefixOf(flow)
-  const lines = Object.values(flow.nodes).filter(isDialogue)
+  const lines = Object.values(flow.nodes).filter(hasLineId)
   const other = lines.filter((n) => !lineIdOf(n)?.startsWith(`${prefix}_`)).length
   const rename = async () => {
     const ok = await window.api.confirm({

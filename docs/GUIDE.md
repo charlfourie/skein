@@ -5,7 +5,7 @@ The full reference for working in Skein. New here? Start with the
 for the details.
 
 **Contents:** [Templates](#templates) · [Entities](#entities) · [Images](#portraits-and-images) · [Flows](#flows) ·
-[Writing](#writing) · [State](#state) · [Expression language](#expression-language) ·
+[Writing](#writing) · [State](#state) · [Languages](#languages) · [Expression language](#expression-language) ·
 [Time](#time) · [Saving](#saving-project-folders) · [Export](#export-for-game-engines) ·
 [Play and Explore](#play-and-explore) · [Undo](#undo-and-redo) · [Shortcuts](#keyboard-shortcuts)
 
@@ -145,6 +145,7 @@ Games get each entity's portrait and images in the export; see
   ID: `ORDER_3f9a2c_M` for the first choice into that line, `_M2`, `_M3` for others. The ID never changes when you edit the text, move the node or rename
   the flow. The prefix comes from the flow's name; change it under **Line IDs** in the
   flow's inspector (new lines use it; **Rename them** moves existing lines over too).
+  A hub with a label has a line ID too, for games that show the label as a menu title.
 - **Comments:** leave a comment for the team at the bottom of any node's inspector,
   reply, and resolve the thread when it's done. Your name is set the first time you
   comment and stays on your computer (there are no accounts). Nodes with open threads
@@ -309,6 +310,26 @@ variable) to pin its live value at the top of the Play panel, like a game's HUD:
 coins, health, time left. The export marks it with `hud: true` so your game knows it's
 meant to be shown. Both demos use it for `Player.Coins`.
 
+## Languages
+
+*Translating inside Skein is being built (Phase 11). What's here so far:*
+
+Select the project (its name at the top of the explorer) to see **Languages**:
+
+- **Written in:** the language the story is written in. New projects start in English
+  (`en`); type a tag such as `en-US` or `pt-BR` to change it. Skein shows the language's
+  name beside the tag.
+- **Translated into:** add each language the story will be translated into. Each one
+  shows how many of its texts are marked final. Removing a language removes its
+  translations too (Skein asks first, and Undo brings them back).
+
+What gets translated: lines, choice text, hub labels, character and entity names, and
+any text property whose **Translatable** switch is on (in the template, under the
+property's settings: use it for things players read, like a biography). Each text is
+filed under its line ID, or under names like `Pip.name` and `Pip.Bio` for entities, and
+remembers the source it was translated from, so a line edited after it was translated
+shows as outdated.
+
 ## Expression language
 
 ```text
@@ -388,9 +409,12 @@ Atlantic Frequency.skein/
     distribution-rack.3f9a2c.json      one flow, with its comments and story tests
   media/
     keeper.8d41f0c2.webp               portraits and images, named after their content
+  translations/
+    en-GB.json                         one file per language the story is translated into
 ```
 
-People editing different flows never touch the same file, so merges stay simple.
+People editing different flows never touch the same file, so merges stay simple, and a
+translator's work lands in its own file.
 
 In Chrome, Edge, Brave and Arc, **Open** (Ctrl+O) picks a project folder and **Save As**
 (Ctrl+Shift+S) makes a new one. To open an older single `.skein.json` file, use **Open a
