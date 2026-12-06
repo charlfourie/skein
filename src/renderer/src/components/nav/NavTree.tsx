@@ -17,6 +17,7 @@ import {
   Workflow,
   X,
   XCircle,
+  Languages as LanguagesIcon,
   type LucideIcon
 } from 'lucide-react'
 import {
@@ -209,6 +210,7 @@ export function NavTree() {
           ))}
           <TagsSection />
           <StateSection />
+          <LanguagesRow />
         </div>
       </div>
       <TemplatePicker project={project} anchor={picker.anchor} onClose={picker.close} folderId={pickerFolder} />
@@ -422,7 +424,8 @@ function StateSection() {
     world: Object.keys(project.state.variables).length,
     relationships: Object.keys(project.state.relationships).length,
     time: Object.keys(project.state.rules).length,
-    tags: Object.keys(project.tags ?? {}).length
+    tags: Object.keys(project.tags ?? {}).length,
+    languages: project.languages.targets.length
   }
   const level = (doc: StateDocId) => {
     const ids =
@@ -448,7 +451,7 @@ function StateSection() {
         </button>
       </div>
       <Collapse open={open}>
-        {(Object.keys(STATE_DOCS) as StateDocId[]).filter((doc) => doc !== 'tags' && (doc !== 'time' || project.state.time.enabled !== false)).map((doc) => {
+        {(Object.keys(STATE_DOCS) as StateDocId[]).filter((doc) => doc !== 'tags' && doc !== 'languages' && (doc !== 'time' || project.state.time.enabled !== false)).map((doc) => {
           const meta = STATE_DOCS[doc]
           const Icon = meta.icon
           const isSelected = selection?.kind === 'state' && selection.id === doc
@@ -643,6 +646,32 @@ function TagsSection() {
           })
         )}
       </Collapse>
+    </div>
+  )
+}
+
+/** Languages: opens the translation table. Shows how far the first language has got. */
+function LanguagesRow() {
+  const project = useProjectStore((s) => s.project) as Project
+  const selection = useProjectStore((s) => s.selection)
+  const select = useProjectStore((s) => s.select)
+  const isSelected = selection?.kind === 'state' && selection.id === 'languages'
+  const targets = project.languages.targets
+  return (
+    <div className="mt-1" role="treeitem" aria-selected={isSelected}>
+      <button
+        type="button"
+        onClick={() => select({ kind: 'state', id: 'languages' })}
+        className={cx(
+          'flex h-7 w-full items-center gap-1.5 rounded-md pl-1 pr-1.5 text-left text-xs font-semibold transition-colors',
+          isSelected ? 'bg-accent/15 text-fg' : 'text-muted hover:bg-raised/60 hover:text-fg'
+        )}
+      >
+        <span className="w-3.5 shrink-0" />
+        <LanguagesIcon size={14} strokeWidth={1.8} className="shrink-0" />
+        <span className="truncate">Languages</span>
+        <span className="ml-auto text-2xs font-normal text-faint">{targets.length ? targets.join(', ') : project.languages.source}</span>
+      </button>
     </div>
   )
 }

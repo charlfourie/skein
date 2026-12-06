@@ -1074,3 +1074,41 @@ export function setFlowMaxLength(flowId: string, max: number | null): void {
     else delete flow.maxLength
   })
 }
+
+/**
+ * Mark source texts proofread (or not). Kept in the source language's own
+ * translation file with the hash of the text as it was, so a line edited
+ * after proofreading goes back to unproofread on its own.
+ */
+export function setProofread(items: Array<{ key: string; sourceText: string }>, proofread: boolean): void {
+  edit(proofread ? 'Mark proofread' : 'Mark not proofread', (p) => {
+    const lang = p.languages.source
+    const files = (p.translations ??= {})
+    const file = (files[lang] ??= { entries: {} })
+    for (const { key, sourceText } of items) {
+      if (proofread) file.entries[key] = { state: 'final', source: sourceHash(sourceText) }
+      else delete file.entries[key]
+    }
+    if (Object.keys(file.entries).length === 0) delete files[lang]
+    if (Object.keys(files).length === 0) delete p.translations
+  })
+}
+
+/** Edit a source text wherever it lives (a line, a choice, a hub label, a name, a property): for proofreading in place. */
+export function setSourceText(source: { kind: string; flowId?: string; nodeId?: string; edgeId?: string; entityId?: string; propertyId?: string }, text: string): void {
+  edit('Edit text', (p) => {
+    if (source.kind === 'line' || source.kind === 'hub') {
+      const node = source.flowId && source.nodeId ? p.flows[source.flowId]?.nodes[source.nodeId] : undefined
+      if (node) node.data[source.kind === 'line' ? 'text' : 'label'] = text
+    } else if (source.kind === 'choice') {
+      const edge = source.flowId && source.edgeId ? p.flows[source.flowId]?.edges[source.edgeId] : undefined
+      if (edge && text.trim()) edge.choiceText = text
+    } else if (source.kind === 'name') {
+      const e = source.entityId ? p.entities[source.entityId] : undefined
+      if (e && text.trim()) e.name = text.trim()
+    } else if (source.kind === 'property') {
+      const e = source.entityId ? p.entities[source.entityId] : undefined
+      if (e && source.propertyId) e.values[source.propertyId] = text
+    }
+  })
+}

@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, Reorder, useDragControls } from 'framer-motion'
-import { ArrowRight, Clock, Globe, Tag as TagIcon, GripVertical, HeartHandshake, Play, Plus, Repeat, Trash2, X } from 'lucide-react'
+import { ArrowRight, Clock, Globe, Languages as LanguagesIcon, Tag as TagIcon, GripVertical, HeartHandshake, Play, Plus, Repeat, Trash2, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { stateUsage } from '@shared/expr/usage'
 import { PROPERTY_TYPES, type Project, type PropertyType, type Rule } from '@shared/schema'
@@ -38,6 +38,7 @@ import { IconButton } from '../ui/IconButton'
 import { MenuItem, Popover, usePopover } from '../ui/Popover'
 import { DocHeader } from '../workspace/DocHeader'
 import { TagsPage } from '../tags/TagsPage'
+import { LanguagesPage } from '../languages/LanguagesPage'
 
 export const STATE_DOCS: Record<StateDocId, { title: string; icon: typeof Globe; color: string; blurb: string }> = {
   world: {
@@ -58,6 +59,12 @@ export const STATE_DOCS: Record<StateDocId, { title: string; icon: typeof Globe;
     color: '#a3e635',
     blurb: 'Labels defined once and put on any entity, such as Treasure or Shopkeeper. Filter the explorer by them; games get them in the export.'
   },
+  languages: {
+    title: 'Languages',
+    icon: LanguagesIcon,
+    color: '#38bdf8',
+    blurb: 'Every text to translate, one language at a time: what’s left, what’s a draft, what changed since. Edit in place and mark texts final. The source language’s tab is for proofreading.'
+  },
   time: {
     title: 'Time & rules',
     icon: Clock,
@@ -71,8 +78,8 @@ export function StateDoc({ id }: { id: StateDocId }) {
   const meta = STATE_DOCS[id]
   return (
     <div className="h-full overflow-y-auto">
-      <div className="mx-auto max-w-3xl px-6 pb-16 pt-6">
-        <DocHeader icon={meta.icon} color={meta.color} title={meta.title} meta={<span>{id === 'tags' ? 'Entities' : 'State'}</span>} />
+      <div className={cx('mx-auto px-6 pb-16 pt-6', id === 'languages' ? 'max-w-6xl' : 'max-w-3xl')}>
+        <DocHeader icon={meta.icon} color={meta.color} title={meta.title} meta={<span>{id === 'tags' ? 'Entities' : id === 'languages' ? 'Project' : 'State'}</span>} />
         <p className="mt-3 text-sm leading-relaxed text-muted">{meta.blurb}</p>
         {id === 'world' && <WorldVariables project={project} />}
         {id === 'relationships' && <Relationships project={project} />}
@@ -88,6 +95,7 @@ export function StateDoc({ id }: { id: StateDocId }) {
           </>
         )}
         {id === 'tags' && <TagsPage project={project} />}
+        {id === 'languages' && <LanguagesPage project={project} />}
       </div>
     </div>
   )

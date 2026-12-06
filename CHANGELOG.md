@@ -32,6 +32,12 @@ In progress on `next`. Project format 10 (see [VERSIONING.md](docs/VERSIONING.md
   view edit the translation with the source above it, read-only. Placeholders are chips
   you can click to insert, with a warning when a translation drops or adds one. **Mark
   final** and **Back to draft** set where a translation stands.
+- **The Languages page** (at the bottom of the explorer): every text to translate in one
+  table, a tab per language. Progress at the top (final, drafts, outdated, words left to
+  translate), filters (to translate, draft, outdated, final; by flow; by character; find
+  text or ID), editing in place, and Mark final for one text or a selection. The source
+  language's tab is for **proofreading**: edit the text in place and mark it proofread;
+  editing it later un-marks it.
 - **Character limits.** A flow can set the most characters a line or choice may have, and
   a line its own. Lengths show against the limit; translations over it are flagged.
 - **A third demo: The Lantern Road**, a short original gamebook. Pick a skill, then carry

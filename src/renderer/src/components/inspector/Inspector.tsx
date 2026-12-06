@@ -479,6 +479,11 @@ function StateInspector({ project, id }: { project: Project; id: StateDocId }) {
         <p className="font-medium text-fg">{meta.title}</p>
       </div>
       <p className="text-xs leading-relaxed text-muted">{meta.blurb}</p>
+      {id === 'languages' && (
+        <Group title="Languages">
+          <Languages project={project} />
+        </Group>
+      )}
       {id === 'world' && (
         <Group title="Contents">
           <Stats items={[['Variables', Object.keys(project.state.variables).length], ['Unused', unused]]} />
@@ -507,7 +512,7 @@ function StateInspector({ project, id }: { project: Project; id: StateDocId }) {
             Add a tag from any entity’s sheet. The funnel next to a tag in the explorer shows only the entities that carry it.
           </p>
         </Group>
-      ) : (
+      ) : id === 'languages' ? null : (
         <Group title="Character state">
           <p className="text-xs leading-relaxed text-muted">
             Per-character state (Mood, Health, Location) lives on templates: open a template, expand a property and switch on

@@ -339,6 +339,20 @@ appears above the flow, beside Canvas and Script. Pick a language and:
 
 Pick the language the story is written in to edit the source again.
 
+**The Languages page.** **Languages** at the bottom of the explorer opens a table of every
+text to translate, one language at a time (a tab each). The top shows how many are final,
+how many are drafts or outdated, and how many words are still to translate (not
+translated plus outdated: what a translator would quote for). Filter by where a text
+stands, by flow or by character, or find text or a line ID. Edit translations in place;
+**Mark final** one text, or tick several and mark them all. **Where** opens the line,
+choice or entity.
+
+The last tab, **Proofreading**, is for the source language: the text itself is editable
+there (it changes the line, choice or name everywhere), and **Proofread** marks it
+checked. Edit a proofread text later and it shows as *Changed since* until someone checks
+it again. Proofreading marks are kept in the source language's own file in
+`translations/`.
+
 **Character limits.** A flow's inspector has a **Character limit**: the most characters a
 line or choice may have, for a text box in the game. A line can set its own under its text
 (**Set a character limit**). The line's length shows against the limit, and a translation

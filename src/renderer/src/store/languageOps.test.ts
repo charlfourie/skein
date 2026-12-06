@@ -3,7 +3,8 @@ import { createEmptyProject } from '@shared/factory'
 import { lineIdOf } from '@shared/lineIds'
 import { sourceHash, translationStatus } from '@shared/translations'
 import { addNode, updateNodeData } from './flowOps'
-import { addTargetLanguage, removeTargetLanguage, setSourceLanguage, setTranslation, setTranslationState } from './ops'
+import { addTargetLanguage, removeTargetLanguage, setProofread, setSourceLanguage, setSourceText, setTranslation, setTranslationState } from './ops'
+import { sourceTexts } from '@shared/translations'
 import { useProjectStore } from './projectStore'
 
 const s = () => useProjectStore.getState()
@@ -59,5 +60,17 @@ describe('languages and translations in the editor', () => {
     s().undo()
     expect(p().languages.targets).toEqual(['de'])
     expect(p().translations?.de.entries[key].text).toBe('Hallo')
+  })
+
+  it('proofreading marks a source text, and an edit afterwards un-marks it', () => {
+    const src = 'You have {Player.Coins} coins.'
+    setProofread([{ key, sourceText: src }], true)
+    expect(translationStatus(p(), 'en', key)).toBe('final')
+    expect(p().translations?.en.entries[key].text).toBeUndefined()
+    setSourceText(sourceTexts(p()).get(key)!, 'You have {Player.Coins} coins left.')
+    expect(Object.values(p().flows[flowId].nodes)[0].data.text).toBe('You have {Player.Coins} coins left.')
+    expect(translationStatus(p(), 'en', key)).toBe('outdated')
+    setProofread([{ key, sourceText: 'x' }], false)
+    expect(p().translations?.en).toBeUndefined()
   })
 })
