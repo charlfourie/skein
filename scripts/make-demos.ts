@@ -5,6 +5,8 @@
  *   coffee-order.skein.json  — simple: one flow, a choice, a condition, a loop
  *   museum-heist.skein.json  — complex: templates, items, state, time, rules,
  *                              relationships, three chained flows, several endings
+ *   lantern-road.skein.json  — a gamebook: skills, dice, a shared Combat flow,
+ *                              chapter hand-offs, Visits, frames, a translation
  */
 import dagre from '@dagrejs/dagre'
 import { mkdirSync, readFileSync, writeFileSync } from 'fs'
@@ -28,6 +30,7 @@ import { createImageItem } from '../src/shared/media'
 import type { Flow, Project, PropertyDef } from '../src/shared/schema'
 import { parseRaw } from '../src/shared/parse'
 import { serializeProject } from '../src/shared/serialize'
+import { sourceHash } from '../src/shared/translations'
 
 const OUT = 'src/renderer/src/demos'
 
@@ -109,6 +112,43 @@ function layout(flow: Flow) {
   for (const id of Object.keys(flow.nodes)) {
     const p = g.node(id)
     flow.nodes[id].position = { x: Math.round((p.x - p.width / 2) / 8) * 8, y: Math.round((p.y - p.height / 2) / 8) * 8 }
+  }
+}
+
+/**
+ * Lay out a flow scene by scene: each scene on its own (as layout does), then
+ * stacked top to bottom and centred, so frames drawn around them never overlap.
+ */
+function layoutScenes(flow: Flow, scenes: string[][], gap = 120) {
+  const loops = analyzeFlow(flow).loopEdges
+  let top = 0
+  const boxes: Array<{ ids: string[]; width: number; height: number; pos: Map<string, { x: number; y: number }> }> = []
+  for (const ids of scenes) {
+    const inScene = new Set(ids)
+    const g = new dagre.graphlib.Graph()
+    g.setGraph({ rankdir: 'TB', nodesep: 56, ranksep: 80, marginx: 0, marginy: 0 })
+    g.setDefaultEdgeLabel(() => ({}))
+    for (const id of ids) g.setNode(id, { width: 260, height: 130 })
+    for (const edge of Object.values(flow.edges)) if (!loops.has(edge.id) && inScene.has(edge.source) && inScene.has(edge.target)) g.setEdge(edge.source, edge.target)
+    dagre.layout(g)
+    const pos = new Map(ids.map((id) => [id, { x: g.node(id).x - 130, y: g.node(id).y - 65 }]))
+    const xs = [...pos.values()].map((p) => p.x)
+    const ys = [...pos.values()].map((p) => p.y)
+    const minX = Math.min(...xs), minY = Math.min(...ys)
+    for (const p of pos.values()) {
+      p.x -= minX
+      p.y -= minY
+    }
+    boxes.push({ ids, width: Math.max(...xs) - minX + 260, height: Math.max(...ys) - minY + 130, pos })
+  }
+  const widest = Math.max(...boxes.map((b) => b.width))
+  for (const b of boxes) {
+    const left = (widest - b.width) / 2
+    for (const id of b.ids) {
+      const p = b.pos.get(id)!
+      flow.nodes[id].position = { x: Math.round((left + p.x) / 8) * 8, y: Math.round((top + p.y) / 8) * 8 }
+    }
+    top += b.height + gap
   }
 }
 
@@ -582,6 +622,375 @@ interface Pictures {
   unused?: Array<[string, string]>
 }
 
+// =============================================================================
+// Demo 3 — The Lantern Road (a gamebook)
+// =============================================================================
+/**
+ * An original gamebook in the spirit of the classic choose-your-path books:
+ * numbered-section style scenes, skills chosen at the start, dice, a fight
+ * written once and played from everywhere, chapters that hand off to each
+ * other, and a UK English translation in progress.
+ */
+function lanternRoad(): Project {
+  const project = newDemo(
+    'Demo · The Lantern Road',
+    'A short gamebook. Carry a warning through a haunted forest to Greyford Tower before dawn. Shows a skill chosen at the start, dice (a hit chance in every fight, a roll to wade the river), one Combat flow played from every fight with Play flow, chapters that hand off to the next, Visits counting how often you have been somewhere, frames grouping each scene, and a UK English translation part-way done. Play 1 · The Forest: the other chapters follow on their own.'
+  )
+  project.state.time.enabled = false // no clock: the road counts its own delays
+  const fChapters = newId(), fShared = newId(), fPeople = newId(), fFoes = newId()
+  project.folders[fChapters] = createFolder(fChapters, 'The Lantern Road', 'flows', null, 0)
+  project.folders[fShared] = createFolder(fShared, 'Shared scenes', 'flows', null, 1)
+  project.folders[fPeople] = createFolder(fPeople, 'Characters', 'entities', null, 0)
+  project.folders[fFoes] = createFolder(fFoes, 'Foes', 'entities', null, 1)
+
+  // Templates
+  const character = createTemplate(newId(), 'Character', 'Character', null, 0, '#f59e0b', 'user')
+  const bio = prop('Bio', 'longText', 0, { translatable: true, description: 'Shown in the game’s character list, so it is translated (see the Translatable switch).' })
+  character.properties[bio.id] = bio
+  project.templates[character.id] = character
+  const foe = createTemplate(newId(), 'Foe', 'Foe', null, 1, '#a78bfa', 'skull')
+  const hits = prop('Hits', 'number', 0, { min: 1, max: 5, integer: true, defaultValue: 1, description: 'How many blows it takes to drive it off.' })
+  const lore = prop('Lore', 'longText', 1)
+  for (const x of [hits, lore]) foe.properties[x.id] = x
+  project.templates[foe.id] = foe
+
+  let order = 0
+  const person = (name: string, tech: string, text: string) => {
+    const ent = createEntity(newId(), name, tech, character.id, fPeople, order++)
+    ent.values = { [bio.id]: text }
+    project.entities[ent.id] = ent
+    return ent
+  }
+  const wren = person('Wren', 'Wren', 'A lantern-bearer of the Watch. Quick, stubborn, and not as brave as she looks. That is you.')
+  const maren = person('Captain Maren', 'Maren', 'Captain of the Watch on the Lantern Road. Has not slept properly in eleven years.')
+  const tamsin = person('Old Tamsin', 'Tamsin', 'Keeps the ferry at Greyford. Older than the ferry, and possibly the river.')
+  const brannoc = person('Brannoc', 'Brannoc', 'Gatewarden of Greyford Tower. Sleeps in his armor, trusts nobody, and is usually right not to.')
+  const monster = (name: string, tech: string, h: number, text: string) => {
+    const ent = createEntity(newId(), name, tech, foe.id, fFoes, order++)
+    ent.values = { [hits.id]: h, [lore.id]: text }
+    project.entities[ent.id] = ent
+  }
+  monster('Thornwolf', 'Thornwolf', 1, 'A wolf grown through with briars. Hungry, but easily discouraged.')
+  monster('Hollow Hound', 'HollowHound', 2, 'Smoke and teeth in the shape of a dog. It hates bright light.')
+
+  // State
+  variable(project, 'Scout', 'Endurance', 'number', 0, { defaultValue: 12, min: 0, max: 12, integer: true, showInPlay: true, description: 'Your strength. Fights, thorns and the river take it; rest and herbs give it back. At 0, your journey ends.' } as Partial<PropertyDef>)
+  variable(project, 'Scout', 'Herbs', 'number', 1, { defaultValue: 0, min: 0, integer: true, showInPlay: true, description: 'Yarrow, for tea or for paying a ferrywoman.' } as Partial<PropertyDef>)
+  variable(project, 'Scout', 'Has Letter', 'boolean', 2, { defaultValue: true, description: 'The Captain’s sealed letter. The river can take it.' })
+  const skills = ['Tracking', 'Healing', 'Stealth', 'Sixth Sense', 'Swordcraft']
+  skills.forEach((name, i) => variable(project, 'Skill', name, 'boolean', 10 + i, { defaultValue: false }))
+  variable(project, 'Road', 'Delay', 'number', 20, { defaultValue: 0, min: 0, integer: true, showInPlay: true, description: 'Time lost on the way. At 2 or more, dawn beats you to the tower.' } as Partial<PropertyDef>)
+  variable(project, 'Road', 'Footing', 'number', 21, { defaultValue: 0, min: 0, max: 6, integer: true, description: 'Your roll at the ford, 1 to 6.' } as Partial<PropertyDef>)
+  variable(project, 'Combat', 'Foe', 'reference', 30, { defaultValue: null, referenceTemplateId: foe.id, description: 'Who you are fighting: set just before Play flow runs Combat.' } as Partial<PropertyDef>)
+  variable(project, 'Combat', 'Foe Hits', 'number', 31, { defaultValue: 0, min: 0, integer: true, description: 'Blows still needed to drive the foe off.' } as Partial<PropertyDef>)
+
+  /** Connect a menu to an option, with the choice's text and settings on the connection (format 8). */
+  const option = (flow: Flow, source: string, target: string, choiceText: string, extra: { requires?: string; once?: true } = {}) => {
+    const id = newId()
+    const siblings = Object.values(flow.edges).filter((x) => x.source === source && (x.sourceHandle ?? 'out') === 'out').length
+    flow.edges[id] = { id, source, target, sourceHandle: 'out', targetHandle: 'in', order: siblings, choiceText, ...extra }
+  }
+  /** Box nodes as a labelled scene, once they're laid out. */
+  const frame = (flow: Flow, label: string, ids: string[], color: string) => {
+    const nodes = ids.map((id) => flow.nodes[id])
+    const x = Math.min(...nodes.map((n) => n.position.x)) - 32
+    const y = Math.min(...nodes.map((n) => n.position.y)) - 56
+    const right = Math.max(...nodes.map((n) => n.position.x)) + 260 + 32
+    const bottom = Math.max(...nodes.map((n) => n.position.y)) + 130 + 32
+    const id = newId()
+    flow.frames = { ...flow.frames, [id]: { id, label, position: { x, y }, width: right - x, height: bottom - y, color } }
+  }
+  /** The nodes added to a flow since `from` (a count of its nodes), for framing a scene. */
+  const since = (flow: Flow, from: number) => Object.keys(flow.nodes).slice(from)
+  /** Nodes the story tests refer to. */
+  const ref: Record<string, string> = {}
+  const fight = (n: ReturnType<typeof builder>['n'], foeTech: string) =>
+    n('instruction', { script: `Combat.Foe = ${foeTech}\nCombat.FoeHits = ${foeTech}.Hits`, note: 'Sets up the fight: who, and how many blows it takes. The Play flow node after this runs Combat, then comes back.' })
+
+  // --- Shared: Combat --------------------------------------------------------
+  const combat = createFlow(newId(), 'Combat', fShared, 0)
+  {
+    const { n, e, chain } = builder(combat, true)
+    const start = n('dialogue', { isStart: true, text: 'The {Combat.Foe} blocks the road. Raise your lantern and steady your blade.', note: 'Written once, played from every fight with a Play flow node. Combat.Foe and Combat.FoeHits are set just before.' })
+    const round = n('hub', { label: 'Each round', tag: 'CombatRound', note: 'Every pass through this hub is one round of the fight.' })
+    const strike = n('condition', { expression: 'Skill.Swordcraft', note: 'Swordcraft gives better odds.' })
+    const good = n('condition', { expression: 'chance(70)', note: 'Dice: true 70% of the time. Each visit rolls again. Explore weighs every outcome by its odds.' })
+    const fair = n('condition', { expression: 'chance(50)', note: 'Without Swordcraft, a coin toss.' })
+    const flare = n('dialogue', { text: 'You lift the lantern high. Light pours over the {Combat.Foe}, and it shrinks back, smoking.', tag: 'LanternFlare', effects: 'Combat.FoeHits -= 1', note: 'Tagged LanternFlare: the choice requires not Seen.LanternFlare, so it works once in the whole journey, whichever fight you use it in.' })
+    const hit = n('dialogue', { text: 'Your blow lands. The {Combat.Foe} staggers.', effects: 'Combat.FoeHits -= 1' })
+    const miss = n('dialogue', { text: 'The {Combat.Foe} gets past your guard.', effects: 'Scout.Endurance -= 6' })
+    const won = n('condition', { expression: 'Combat.FoeHits <= 0' })
+    const fell = n('condition', { expression: 'Scout.Endurance <= 0' })
+    const flees = n('dialogue', { text: 'The {Combat.Foe} breaks and flees into the dark.', isEnd: true, note: 'An end of this flow: Play flow carries on in the chapter that called it.' })
+    const down = n('dialogue', { text: 'The world tilts. Your lantern rolls from your hand.', isEnd: true, note: 'The chapter checks Scout.Endurance after the fight and ends the story there.' })
+    ref.strike = strike
+    chain(start, round)
+    option(combat, round, strike, 'Strike')
+    option(combat, round, flare, 'Raise the lantern high', { requires: 'not Seen.LanternFlare' })
+    e(strike, good, 'true')
+    e(strike, fair, 'false')
+    for (const roll of [good, fair]) {
+      e(roll, hit, 'true')
+      e(roll, miss, 'false')
+    }
+    chain(hit, won)
+    chain(flare, won)
+    e(won, flees, 'true')
+    e(won, n('jump', { targetId: round }), 'false')
+    chain(miss, fell)
+    e(fell, down, 'true')
+    e(fell, n('jump', { targetId: round }), 'false')
+    layout(combat)
+  }
+  project.flows[combat.id] = combat
+
+  const gutters = (n: ReturnType<typeof builder>['n']) =>
+    n('dialogue', { text: 'Your lantern gutters out. Somewhere ahead, Greyford Tower waits for a warning that will not come.', isEnd: true, note: 'Ending: the lantern goes out.' })
+
+  // --- Chapter 3 first, so the hand-offs can point at it ---------------------
+  const tower = createFlow(newId(), '3 · The Watchtower', fChapters, 2)
+  const ford = createFlow(newId(), '2 · The Ford', fChapters, 1)
+  const forest = createFlow(newId(), '1 · The Forest', fChapters, 0)
+
+  // --- Chapter 1: The Forest -------------------------------------------------
+  {
+    const flow = forest
+    const { n, e, chain } = builder(flow, true)
+    const start = n('dialogue', { isStart: true, text: 'Dusk on the Lantern Road. Ash drifts between the pines like gray snow.', note: 'Start here: press Play. The other chapters follow on their own.' })
+    const orders = n('dialogue', { speakerId: maren.id, text: 'Wren. This letter goes to Brannoc at Greyford Tower, and it goes before dawn. If the beacon isn’t lit by first light, the valley wakes to the Hollow-born at its doors.' })
+    const promise = n('dialogue', { speakerId: wren.id, text: 'I’ll get it there, Captain.' })
+    const choose = n('dialogue', { speakerId: maren.id, text: 'Then tell me what the Watch taught you best. One thing. You’ll be carrying enough.' })
+    const training = n('hub', { label: 'Your training', note: 'Pick one. Each skill sets a switch the rest of the book checks: choices that need a skill only appear if you have it.' })
+    chain(start, orders, promise, choose, training)
+    const goodbye = n('dialogue', { speakerId: maren.id, text: 'Good. Keep your lantern lit and your feet on the road. Mostly.' })
+    const blurbs: Record<string, string> = {
+      Tracking: 'Tracking: read the forest’s trails',
+      Healing: 'Healing: know which herbs mend (and start with one)',
+      Stealth: 'Stealth: move without a sound',
+      'Sixth Sense': 'Sixth Sense: feel danger before it comes',
+      Swordcraft: 'Swordcraft: better odds in every fight'
+    }
+    const learned: string[] = []
+    for (const skill of skills) {
+      const tech = skill.replace(/ /g, '')
+      const learn = n('instruction', { script: `Skill.${tech} = true${skill === 'Healing' ? '\nScout.Herbs += 1' : ''}` })
+      option(flow, training, learn, blurbs[skill])
+      chain(learn, goodbye)
+      learned.push(learn)
+      ref[`learn${tech}`] = learn
+    }
+
+    const sceneOak = Object.keys(flow.nodes).length
+    const oak = n('dialogue', { text: 'An hour on, a fallen oak splits the road. The old road bends left into the dark. A deer trail slips off to the right. Straight ahead: bramble.' })
+    const fork = n('hub', { label: 'The fallen oak' })
+    chain(goodbye, oak, fork)
+    const oldRoad = n('dialogue', { text: 'You keep to the old road. Something pads along beside you, just past the edge of the light.', tag: 'OldRoad' })
+    const setUp = fight(n, 'Thornwolf')
+    const play = n('call', { flowId: combat.id, note: 'Play flow: runs Combat from its start, then carries on from here.' })
+    const alive = n('condition', { expression: 'Scout.Endurance <= 0' })
+    const after = n('dialogue', { text: 'The thornwolf limps away into the bracken. You walk on, a little faster.' })
+    const trail = n('dialogue', { text: 'Hoofprints, fresh and sure. The trail skirts the oak and finds a sheltered hollow where yarrow grows thick. You pick a handful.', effects: 'Scout.Herbs += 1' })
+    const bramble = n('condition', { expression: 'Skill.Stealth', note: 'Stealth slips through; anyone else pays for it in scratches and time.' })
+    const slip = n('dialogue', { text: 'You slip between the thorns like smoke.' })
+    const scratched = n('dialogue', { text: 'The bramble fights you for every step. Your arms sting, your cloak is in ribbons, and the moon has moved.', effects: 'Scout.Endurance -= 2\nRoad.Delay += 1' })
+    Object.assign(ref, { oldRoad, trail, bramble })
+    option(flow, fork, oldRoad, 'Keep to the old road')
+    option(flow, fork, trail, 'Follow the deer trail (Tracking)', { requires: 'Skill.Tracking' })
+    option(flow, fork, bramble, 'Push straight through the bramble')
+    chain(oldRoad, setUp, play, alive)
+    e(alive, gutters(n), 'true')
+    e(alive, after, 'false')
+    e(bramble, slip, 'true')
+    e(bramble, scratched, 'false')
+
+    // The campfire: what you find depends on how often you've been here (Visits).
+    const sceneCamp = Object.keys(flow.nodes).length
+    const arrive = n('condition', { expression: 'Visits.Campfire == 0', note: 'Visits.Campfire counts how often the campfire hub has played: the first time, later, and much later read differently.' })
+    const first = n('dialogue', { text: 'A ring of stones by the road, the embers still warm. Someone camped here not long ago.' })
+    const later = n('condition', { expression: 'Visits.Campfire >= 2' })
+    const lower = n('dialogue', { text: 'The fire has burned lower.' })
+    const almost = n('dialogue', { text: 'The fire is nearly out. The night is wearing thin.' })
+    const camp = n('hub', { label: 'The campfire', tag: 'Campfire' })
+    for (const from of [after, trail, slip, scratched]) e(from, arrive)
+    e(arrive, first, 'true')
+    e(arrive, later, 'false')
+    e(later, almost, 'true')
+    e(later, lower, 'false')
+    for (const x of [first, lower, almost]) e(x, camp)
+    const rest = n('dialogue', { text: 'You sit, and let the warmth find your bones.', effects: 'Scout.Endurance += 3\nRoad.Delay += 1' })
+    const tea = n('dialogue', { text: 'Yarrow tea: bitter, green, and better than any inn’s ale.', effects: 'Scout.Herbs -= 1\nScout.Endurance += 4' })
+    const listen = n('dialogue', { text: 'Under the wind, a sound like a hound breathing. It comes from the river. Whatever waits at the ford, it is not the water.', tag: 'HeardRiver' })
+    const onward = n('jump', { targetFlowId: ford.id, note: 'A hand-off: the story carries on at the start of 2 · The Ford.' })
+    option(flow, camp, rest, 'Rest by the fire', { once: true })
+    option(flow, camp, tea, 'Brew yarrow tea (Healing)', { requires: 'Skill.Healing and Scout.Herbs >= 1', once: true })
+    option(flow, camp, listen, 'Listen to the forest (Sixth Sense)', { requires: 'Skill.SixthSense and not Seen.HeardRiver' })
+    option(flow, camp, onward, 'Move on toward the river')
+    Object.assign(ref, { rest, tea, listen, forestOnward: onward })
+    for (const x of [rest, tea, listen]) e(x, n('jump', { targetId: arrive }))
+    layoutScenes(flow, [Object.keys(flow.nodes).slice(0, sceneOak), Object.keys(flow.nodes).slice(sceneOak, sceneCamp), since(flow, sceneCamp)])
+    frame(flow, 'The Captain’s orders', Object.keys(flow.nodes).slice(0, sceneOak), 'amber')
+    frame(flow, 'The fallen oak', Object.keys(flow.nodes).slice(sceneOak, sceneCamp), 'teal')
+    frame(flow, 'The campfire', since(flow, sceneCamp), 'rose')
+  }
+  project.flows[forest.id] = forest
+
+  // --- Chapter 2: The Ford ---------------------------------------------------
+  {
+    const flow = ford
+    flow.maxLength = 160 // the game's dialogue box: translations over it are flagged
+    const { n, e, chain } = builder(flow, true)
+    const start = n('dialogue', { isStart: true, text: 'The river runs high and black. A lantern bobs on the near bank: a ferry, and a woman older than the ferry.', note: 'This chapter has a character limit of 160 (in the flow’s inspector), as if the game’s text box were small.' })
+    const offer = n('dialogue', { speakerId: tamsin.id, text: 'Crossing costs a herb, or a story, or a swim. Do me a favor and pick quickly, lantern-bearer.' })
+    const bank = n('hub', { label: 'The ford' })
+    chain(start, offer, bank)
+    const ask = n('dialogue', { speakerId: tamsin.id, text: 'Halfway over: Brannoc keeps Greyford Tower. He trusts nobody. If he gives you trouble, tell him the river still remembers his name.', tag: 'TamsinTalk', note: 'Only for those who take the ferry. Tagged TamsinTalk: the tower gate offers a choice that requires Seen.TamsinTalk.' })
+    const pay = n('dialogue', { speakerId: tamsin.id, text: 'Yarrow. Good. My knees thank you. Get in.', effects: 'Scout.Herbs -= 1' })
+    const story = n('dialogue', { speakerId: wren.id, text: 'Have I told you about the thornwolf on the old road?' })
+    const heard = n('dialogue', { speakerId: tamsin.id, text: 'You have now, at length. Get in.', effects: 'Road.Delay += 1' })
+    const wade = n('instruction', { script: 'Road.Footing = roll(1, 6)', note: 'Dice: a number from 1 to 6, like the die (or the Random Number Table) a gamebook asks you to roll. Explore tries all six.' })
+    const holds = n('condition', { expression: 'Road.Footing >= 3', note: '3 or more and you keep your feet: two chances in three.' })
+    const dry = n('dialogue', { text: 'Cold to the chest, but your footing holds.' })
+    const swept = n('dialogue', { text: 'The river takes your feet, then your pack. You crawl out on the far bank, coughing, one letter lighter.', effects: 'Scout.Endurance -= 3\nScout.HasLetter = false' })
+    const drowned = n('condition', { expression: 'Scout.Endurance <= 0' })
+    Object.assign(ref, { pay, wade, story })
+    option(flow, bank, pay, 'Pay with a herb', { requires: 'Scout.Herbs >= 1' })
+    option(flow, bank, story, 'Tell her a story', { requires: 'Seen.OldRoad' })
+    option(flow, bank, wade, 'Wade across')
+    chain(story, heard)
+    chain(wade, holds)
+    e(holds, dry, 'true')
+    e(holds, swept, 'false')
+    chain(swept, drowned)
+    e(drowned, gutters(n), 'true')
+
+    // The far bank: a Hollow Hound, unless you heard it coming.
+    const sceneFar = Object.keys(flow.nodes).length
+    const far = n('condition', { expression: 'Seen.HeardRiver', note: 'Listened at the campfire (Sixth Sense)? Then you know where the hound waits.' })
+    for (const from of [pay, heard]) e(from, ask)
+    e(ask, far)
+    e(dry, far)
+    e(drowned, far, 'false')
+    const avoid = n('dialogue', { text: 'You remember the breathing in the dark and give the reeds a wide berth. Something huge turns its head, and loses interest.' })
+    const hound = n('dialogue', { text: 'The reeds part. A Hollow Hound, all smoke and teeth, steps onto the path.' })
+    const setUp = fight(n, 'HollowHound')
+    const play = n('call', { flowId: combat.id })
+    const alive = n('condition', { expression: 'Scout.Endurance <= 0' })
+    const gone = n('dialogue', { text: 'It comes apart like mist in sunlight. The tower is close now.' })
+    const onward = n('jump', { targetFlowId: tower.id, note: 'On to 3 · The Watchtower.' })
+    e(far, avoid, 'true')
+    e(far, hound, 'false')
+    chain(hound, setUp, play, alive)
+    ref.fordGutters = gutters(n)
+    e(alive, ref.fordGutters, 'true')
+    e(alive, gone, 'false')
+    for (const x of [avoid, gone]) e(x, onward)
+    layoutScenes(flow, [Object.keys(flow.nodes).slice(0, sceneFar), since(flow, sceneFar)])
+    frame(flow, 'The ferry', Object.keys(flow.nodes).slice(0, sceneFar), 'indigo')
+    frame(flow, 'The far bank', since(flow, sceneFar), 'violet')
+  }
+  project.flows[ford.id] = ford
+
+  // --- Chapter 3: The Watchtower ---------------------------------------------
+  {
+    const flow = tower
+    const { n, e, chain } = builder(flow, true)
+    const late = n('condition', { isStart: true, expression: 'Road.Delay >= 2', note: 'Lost time twice on the way (the bramble, a rest, a long story)? Dawn gets there first.' })
+    const grey = n('dialogue', { text: 'By the time you reach the tower, the sky over the hills is the color of ash. Bells already ring down the valley: they saw the Hollow-born without you. You weren’t wrong. Just late.', isEnd: true, note: 'Ending: a grey dawn.' })
+    const gate = n('dialogue', { text: 'Greyford Tower stands black against a sky only just beginning to pale. The gate is shut.' })
+    const who = n('dialogue', { speakerId: brannoc.id, text: 'Who walks the Lantern Road at this hour?' })
+    const hub = n('hub', { label: 'At the gate' })
+    e(late, grey, 'true')
+    e(late, gate, 'false')
+    chain(gate, who, hub)
+    const letter = n('dialogue', { speakerId: wren.id, text: 'A letter from Captain Maren. Sealed.' })
+    const seal = n('dialogue', { speakerId: brannoc.id, text: 'Maren’s seal. Gods. Get up here, quick.' })
+    const river = n('dialogue', { speakerId: wren.id, text: 'The river still remembers your name.' })
+    const tamsinSent = n('dialogue', { speakerId: brannoc.id, text: '…Tamsin sent you. Then you’re either very lucky or very honest. Come up.' })
+    const climb = n('dialogue', { text: 'Old stone, good handholds. Brannoc nearly drops his spear when you swing over the parapet beside him.' })
+    const plead = n('dialogue', { speakerId: wren.id, text: 'Please. The Hollow-born are coming. You have to light the beacon.' })
+    const no = n('dialogue', { speakerId: brannoc.id, text: 'Pleading is what the Hollow-born do, right before they come in. Go home.' })
+    const outside = n('dialogue', { text: 'You light your own lantern on the hill and wave it until your arms ache. Down in the valley, one window lights. Then another. It isn’t a beacon. It’s something.', isEnd: true, note: 'Ending: locked out.' })
+    option(flow, hub, letter, 'Show the Captain’s letter', { requires: 'Scout.HasLetter' })
+    option(flow, hub, river, 'Tell him the river remembers his name', { requires: 'Seen.TamsinTalk' })
+    option(flow, hub, climb, 'Climb the wall (Stealth)', { requires: 'Skill.Stealth' })
+    option(flow, hub, plead, 'Plead with him')
+    chain(letter, seal)
+    chain(river, tamsinSent)
+    chain(plead, no, outside)
+    const sceneTop = Object.keys(flow.nodes).length
+    const top = n('dialogue', { text: 'The beacon is a bowl of oil as wide as a cart. You touch your lantern to it.' })
+    const lit = n('dialogue', { text: 'Fire leaps into the dawn. Across the valley, one by one, the other towers answer.', isEnd: true, note: 'Ending: the beacon burns (the best one).' })
+    const thanks = n('dialogue', { speakerId: brannoc.id, text: 'Good work, lantern-bearer. Now go and sleep for a week.' })
+    Object.assign(ref, { grey, outside, lit, letter, plead, climb, river })
+    for (const x of [seal, tamsinSent, climb]) e(x, top)
+    chain(top, thanks, lit)
+    layoutScenes(flow, [Object.keys(flow.nodes).slice(0, sceneTop), since(flow, sceneTop)])
+    frame(flow, 'At the gate', Object.keys(flow.nodes).slice(0, sceneTop), 'slate')
+    frame(flow, 'The beacon', since(flow, sceneTop), 'amber')
+  }
+  project.flows[tower.id] = tower
+
+  // Story tests: the Tests tab in the Play panel. Dice steps pick an outcome (0 = the first: “yes”, or the lowest roll).
+  const worn = newId()
+  project.scenarios = { [worn]: { id: worn, name: 'Worn out', order: 0, setup: 'Scout.Endurance = 4' } }
+  const [t1, t2, t3, t4] = [newId(), newId(), newId(), newId()]
+  project.tests = {
+    [t1]: { id: t1, name: 'Every road ends, and every ending can happen', order: 0, flowId: forest.id, scenarioId: null, kind: 'explore', allEnd: true, allReached: true, reach: [ref.lit, ref.outside, ref.grey, ref.fordGutters].sort(), checks: 'Scout.Endurance >= 0\nScout.Endurance <= 12' },
+    [t2]: {
+      id: t2,
+      name: 'By the book: Tracking, the ferry, two good blows, the letter',
+      order: 1,
+      flowId: forest.id,
+      scenarioId: null,
+      kind: 'play',
+      route: [{ choose: ref.learnTracking }, { choose: ref.trail }, { choose: ref.forestOnward }, { choose: ref.pay }, { choose: ref.strike }, { dice: 0 }, { choose: ref.strike }, { dice: 0 }, { choose: ref.letter }],
+      stopsAt: ref.lit,
+      ends: true,
+      checks: 'Scout.Endurance == 12\nScout.Herbs == 0\nRoad.Delay == 0\nSeen.TamsinTalk'
+    },
+    [t3]: {
+      id: t3,
+      name: 'The river takes the letter: pleading is all that’s left',
+      order: 2,
+      flowId: forest.id,
+      scenarioId: null,
+      kind: 'play',
+      route: [{ choose: ref.learnSwordcraft }, { choose: ref.oldRoad }, { choose: ref.strike }, { dice: 0 }, { choose: ref.forestOnward }, { choose: ref.wade }, { dice: 0 }, { choose: ref.strike }, { dice: 0 }, { choose: ref.strike }, { dice: 0 }],
+      stopsAt: ref.outside,
+      ends: true,
+      checks: 'not Scout.HasLetter\nScout.Endurance == 9'
+    },
+    [t4]: { id: t4, name: 'Worn out: the lantern can go out', order: 3, flowId: forest.id, scenarioId: worn, kind: 'explore', allEnd: true, reach: [ref.fordGutters], checks: '' }
+  }
+  return project
+}
+
+/** Translate part of The Lantern Road into UK English, as a translator part-way through would have. */
+function lanternTranslation(project: Project): Project {
+  project.languages = { source: 'en-US', targets: ['en-GB'] }
+  const byText = new Map<string, string>()
+  for (const flow of Object.values(project.flows))
+    for (const node of Object.values(flow.nodes)) if (typeof node.data.text === 'string' && typeof node.data.lineId === 'string') byText.set(node.data.text, node.data.lineId)
+  const key = (text: string) => {
+    const k = byText.get(text)
+    if (!k) throw new Error(`No line “${text}”`)
+    return k
+  }
+  const entries: Record<string, { text: string; state: 'draft' | 'final'; source: string }> = {}
+  const put = (source: string, text: string, state: 'draft' | 'final', madeFrom = source) => {
+    entries[key(source)] = { text, state, source: sourceHash(madeFrom) }
+  }
+  put('Dusk on the Lantern Road. Ash drifts between the pines like gray snow.', 'Dusk on the Lantern Road. Ash drifts between the pines like grey snow.', 'final')
+  put('Wren. This letter goes to Brannoc at Greyford Tower, and it goes before dawn. If the beacon isn’t lit by first light, the valley wakes to the Hollow-born at its doors.', 'Wren. This letter goes to Brannoc at Greyford Tower, and it goes before dawn. If the beacon isn’t lit by first light, the valley wakes to the Hollow-born at its doors.', 'final')
+  // Translated from an earlier wording of the line, so it shows as outdated.
+  put('I’ll get it there, Captain.', 'I will get it there, Captain.', 'final', 'I will get it there, Captain.')
+  put('Crossing costs a herb, or a story, or a swim. Do me a favor and pick quickly, lantern-bearer.', 'Crossing costs a herb, or a story, or a swim. Do me a favour and pick quickly, lantern-bearer.', 'draft')
+  put('By the time you reach the tower, the sky over the hills is the color of ash. Bells already ring down the valley: they saw the Hollow-born without you. You weren’t wrong. Just late.', 'By the time you reach the tower, the sky over the hills is the colour of ash. Bells already ring down the valley: they saw the Hollow-born without you. You weren’t wrong. Just late.', 'final')
+  entries['Brannoc.Bio'] = { text: 'Gatewarden of Greyford Tower. Sleeps in his armour, trusts nobody, and is usually right not to.', state: 'final', source: sourceHash('Gatewarden of Greyford Tower. Sleeps in his armor, trusts nobody, and is usually right not to.') }
+  project.translations = { 'en-GB': { entries } }
+  return project
+}
+
 async function picture(file: string, name: string) {
   const bytes = new Uint8Array(readFileSync(`${ART}/${file}.webp`))
   return createImageItem({ id: newId(), name, type: 'image/webp', width: 256, height: 256, bytes })
@@ -629,7 +1038,19 @@ async function main(): Promise<void> {
     unused: [['van-first-sketch', 'Van, first idea']]
   })
   writeFileSync(`${OUT}/museum-heist.skein.json`, serializeProject(heist))
-  console.log(`Wrote ${OUT}/coffee-order.skein.json and ${OUT}/museum-heist.skein.json`)
+  seedIds(3)
+  const lantern = await withPictures(lanternTranslation(asCurrentFormat(withLineIds(lanternRoad()))), {
+    entities: {
+      Wren: { portrait: ['wren', 'Wren, lantern raised'] },
+      Maren: { portrait: ['maren', 'Captain Maren'] },
+      Tamsin: { portrait: ['tamsin', 'Old Tamsin at the ferry'] },
+      Brannoc: { portrait: ['brannoc', 'Brannoc on the wall'] },
+      Thornwolf: { portrait: ['thornwolf', 'A thornwolf'] },
+      HollowHound: { portrait: ['hollow-hound', 'A Hollow Hound'] }
+    }
+  })
+  writeFileSync(`${OUT}/lantern-road.skein.json`, serializeProject(lantern))
+  console.log(`Wrote ${OUT}/coffee-order.skein.json, ${OUT}/museum-heist.skein.json and ${OUT}/lantern-road.skein.json`)
 }
 
 void main()

@@ -1,6 +1,6 @@
 # Demo art
 
-Original pictures drawn for the two demo projects (portraits, items and places). The
+Original pictures drawn for the demo projects (portraits, items and places). The
 `.svg` files are the source; the `.webp` files beside them are what
 `npm run make:demos` embeds in the demos, so regenerating the demos never depends on
 how an SVG renders on your machine.

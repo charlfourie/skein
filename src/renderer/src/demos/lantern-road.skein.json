@@ -1,0 +1,2680 @@
+{
+  "entities": {
+    "0311d5ad-7692-4c78-9731-5e80acb7fd46": {
+      "folderId": "0e904d97-10ef-4899-b584-8a4a41864a38",
+      "id": "0311d5ad-7692-4c78-9731-5e80acb7fd46",
+      "name": "Hollow Hound",
+      "order": 5,
+      "portraitId": "596d34a8-cf52-48e5-a8f2-78a986fcfc33",
+      "technicalName": "HollowHound",
+      "templateId": "c61fd387-9f06-4fc9-9faf-9532d326e2f3",
+      "values": {
+        "240dc238-a18b-48c1-ae19-0c925843d924": "Smoke and teeth in the shape of a dog. It hates bright light.",
+        "f3490718-d044-450e-9f1a-6415ea9c994f": 2
+      }
+    },
+    "169a2dec-6ca4-4e3b-8ab9-1a6ad66249b8": {
+      "folderId": "775f0e28-fa92-4e17-bad5-f3de8ee6c3e2",
+      "id": "169a2dec-6ca4-4e3b-8ab9-1a6ad66249b8",
+      "name": "Wren",
+      "order": 0,
+      "portraitId": "5fe8d064-e28e-4ee3-966e-481da6d0485f",
+      "technicalName": "Wren",
+      "templateId": "769a6042-8d4e-493e-ac19-2c497d1df3de",
+      "values": {
+        "a4a08b60-c02b-4c51-a699-2797b4f3b0d2": "A lantern-bearer of the Watch. Quick, stubborn, and not as brave as she looks. That is you."
+      }
+    },
+    "31e6e5d2-6220-47f6-b8d2-472bfbc0abcb": {
+      "folderId": "0e904d97-10ef-4899-b584-8a4a41864a38",
+      "id": "31e6e5d2-6220-47f6-b8d2-472bfbc0abcb",
+      "name": "Thornwolf",
+      "order": 4,
+      "portraitId": "4c1a1beb-e71b-4811-bf0e-5c5016192bda",
+      "technicalName": "Thornwolf",
+      "templateId": "c61fd387-9f06-4fc9-9faf-9532d326e2f3",
+      "values": {
+        "240dc238-a18b-48c1-ae19-0c925843d924": "A wolf grown through with briars. Hungry, but easily discouraged.",
+        "f3490718-d044-450e-9f1a-6415ea9c994f": 1
+      }
+    },
+    "aceec415-93d9-4ba6-af36-18267ec2f6f4": {
+      "folderId": "775f0e28-fa92-4e17-bad5-f3de8ee6c3e2",
+      "id": "aceec415-93d9-4ba6-af36-18267ec2f6f4",
+      "name": "Brannoc",
+      "order": 3,
+      "portraitId": "195b8324-c391-4b16-ac37-329364799504",
+      "technicalName": "Brannoc",
+      "templateId": "769a6042-8d4e-493e-ac19-2c497d1df3de",
+      "values": {
+        "a4a08b60-c02b-4c51-a699-2797b4f3b0d2": "Gatewarden of Greyford Tower. Sleeps in his armor, trusts nobody, and is usually right not to."
+      }
+    },
+    "d3e59222-b05c-4ceb-b315-20bce3a19bf4": {
+      "folderId": "775f0e28-fa92-4e17-bad5-f3de8ee6c3e2",
+      "id": "d3e59222-b05c-4ceb-b315-20bce3a19bf4",
+      "name": "Old Tamsin",
+      "order": 2,
+      "portraitId": "fa73e9be-8e0b-4794-b11a-535013a6a801",
+      "technicalName": "Tamsin",
+      "templateId": "769a6042-8d4e-493e-ac19-2c497d1df3de",
+      "values": {
+        "a4a08b60-c02b-4c51-a699-2797b4f3b0d2": "Keeps the ferry at Greyford. Older than the ferry, and possibly the river."
+      }
+    },
+    "fe4d4e08-85fb-42df-8287-a6146f29a152": {
+      "folderId": "775f0e28-fa92-4e17-bad5-f3de8ee6c3e2",
+      "id": "fe4d4e08-85fb-42df-8287-a6146f29a152",
+      "name": "Captain Maren",
+      "order": 1,
+      "portraitId": "8a06492c-6ba3-4fb9-93dc-3c3ae799acf2",
+      "technicalName": "Maren",
+      "templateId": "769a6042-8d4e-493e-ac19-2c497d1df3de",
+      "values": {
+        "a4a08b60-c02b-4c51-a699-2797b4f3b0d2": "Captain of the Watch on the Lantern Road. Has not slept properly in eleven years."
+      }
+    }
+  },
+  "flows": {
+    "26a73125-93ae-4a00-ad93-18ce56b4b8e6": {
+      "edges": {
+        "0248953b-c895-47b7-a503-95def87c9d46": {
+          "id": "0248953b-c895-47b7-a503-95def87c9d46",
+          "order": 0,
+          "source": "b29f8d94-a6d5-4243-a7a9-6a83d2a766c8",
+          "sourceHandle": "out",
+          "target": "6212e40f-5238-435e-a303-e51bdec9bb1f",
+          "targetHandle": "in"
+        },
+        "0b313f42-4f34-43c7-9e13-dd0288f69598": {
+          "id": "0b313f42-4f34-43c7-9e13-dd0288f69598",
+          "order": 0,
+          "source": "10f2f965-26fc-48e4-b700-2cf4a7c52f47",
+          "sourceHandle": "true",
+          "target": "73f88244-5a39-4226-9967-72a4d11d8643",
+          "targetHandle": "in"
+        },
+        "0c83ade7-316f-4ca3-ac06-97f7221e9a86": {
+          "id": "0c83ade7-316f-4ca3-ac06-97f7221e9a86",
+          "order": 0,
+          "source": "5cf71696-3382-4370-b1b3-8774a1a265a8",
+          "sourceHandle": "true",
+          "target": "be276eff-9995-4027-b6cc-766a3bd5643f",
+          "targetHandle": "in"
+        },
+        "0ca97872-b81e-49f3-800f-69360f28605f": {
+          "id": "0ca97872-b81e-49f3-800f-69360f28605f",
+          "order": 0,
+          "source": "81a2b303-4d81-4fd6-aed2-1fd04ceada60",
+          "sourceHandle": "out",
+          "target": "19d04ac8-81f1-4339-b2d4-517d4db023b0",
+          "targetHandle": "in"
+        },
+        "0cf815b1-585d-47a0-be1b-884275ed13cd": {
+          "id": "0cf815b1-585d-47a0-be1b-884275ed13cd",
+          "order": 0,
+          "source": "4955ac64-38e8-407a-9c2d-23acb049f70c",
+          "sourceHandle": "false",
+          "target": "3ddc172c-357d-4712-a64e-3900ec6ce803",
+          "targetHandle": "in"
+        },
+        "1fcb9eee-b978-4f28-9f4e-7d5e71c1e8b9": {
+          "id": "1fcb9eee-b978-4f28-9f4e-7d5e71c1e8b9",
+          "order": 0,
+          "source": "d78ebefa-30ce-426d-81a8-1262442307c0",
+          "sourceHandle": "true",
+          "target": "97cde612-d4c9-42f4-ba26-4d30d5511c70",
+          "targetHandle": "in"
+        },
+        "2231efa1-a93b-452d-a1bd-6434b23d3f2a": {
+          "id": "2231efa1-a93b-452d-a1bd-6434b23d3f2a",
+          "order": 0,
+          "source": "97cde612-d4c9-42f4-ba26-4d30d5511c70",
+          "sourceHandle": "out",
+          "target": "12981f42-a16e-42e6-95aa-8b7acaa0548b",
+          "targetHandle": "in"
+        },
+        "25db0741-8dff-445d-8c6e-2358ececb5b5": {
+          "choiceLineId": "F1_FOREST_25db07_M",
+          "choiceText": "Tracking: read the forest’s trails",
+          "id": "25db0741-8dff-445d-8c6e-2358ececb5b5",
+          "order": 0,
+          "source": "19d04ac8-81f1-4339-b2d4-517d4db023b0",
+          "sourceHandle": "out",
+          "target": "081ef1d4-fdd5-4491-bc8b-2d4302e16b65",
+          "targetHandle": "in"
+        },
+        "261c439c-d740-4105-96bc-4eff2c442f6e": {
+          "id": "261c439c-d740-4105-96bc-4eff2c442f6e",
+          "order": 0,
+          "source": "a0a57443-f2f6-4656-8d2b-b8cdce18639a",
+          "sourceHandle": "out",
+          "target": "f2681a97-034e-4f0a-825f-0078fe0b49d4",
+          "targetHandle": "in"
+        },
+        "27cdeb1e-f1e8-45c7-a675-52f31835a24e": {
+          "id": "27cdeb1e-f1e8-45c7-a675-52f31835a24e",
+          "order": 0,
+          "source": "4955ac64-38e8-407a-9c2d-23acb049f70c",
+          "sourceHandle": "true",
+          "target": "fc36d8f2-fc4b-43ed-b6ae-ade0aeb68007",
+          "targetHandle": "in"
+        },
+        "2898a195-6f73-411f-a487-fd86cca25d6d": {
+          "choiceLineId": "F1_FOREST_2898a1_M",
+          "choiceText": "Swordcraft: better odds in every fight",
+          "id": "2898a195-6f73-411f-a487-fd86cca25d6d",
+          "order": 4,
+          "source": "19d04ac8-81f1-4339-b2d4-517d4db023b0",
+          "sourceHandle": "out",
+          "target": "71fe6a47-5324-400e-a142-d840304d5e1a",
+          "targetHandle": "in"
+        },
+        "320608db-a97b-449d-b296-23d19aebee35": {
+          "id": "320608db-a97b-449d-b296-23d19aebee35",
+          "order": 0,
+          "source": "71fe6a47-5324-400e-a142-d840304d5e1a",
+          "sourceHandle": "out",
+          "target": "b29f8d94-a6d5-4243-a7a9-6a83d2a766c8",
+          "targetHandle": "in"
+        },
+        "45d5588d-a4c6-4a4a-81e0-28b49dd61c8b": {
+          "id": "45d5588d-a4c6-4a4a-81e0-28b49dd61c8b",
+          "order": 0,
+          "source": "5cf71696-3382-4370-b1b3-8774a1a265a8",
+          "sourceHandle": "false",
+          "target": "d85b5ece-1167-4b01-aea4-99e6dfd7bb1a",
+          "targetHandle": "in"
+        },
+        "469944af-a5e0-487c-bc72-29a5527fb856": {
+          "id": "469944af-a5e0-487c-bc72-29a5527fb856",
+          "order": 0,
+          "source": "b5712caf-0345-4d5e-a412-0e5cae2e6130",
+          "sourceHandle": "out",
+          "target": "b29f8d94-a6d5-4243-a7a9-6a83d2a766c8",
+          "targetHandle": "in"
+        },
+        "4a0ddc32-cc7a-435f-a2a2-dd19c7eecd42": {
+          "id": "4a0ddc32-cc7a-435f-a2a2-dd19c7eecd42",
+          "order": 0,
+          "source": "9c3400f6-a0ea-4637-b3d6-049fe5ed785c",
+          "sourceHandle": "out",
+          "target": "d42ec781-fb2b-4aa7-8bb3-bd9b3523e488",
+          "targetHandle": "in"
+        },
+        "4d959717-b445-450f-86aa-d299c46e2ff3": {
+          "id": "4d959717-b445-450f-86aa-d299c46e2ff3",
+          "order": 0,
+          "source": "7719bbe5-5449-41c3-adcf-70df6821799e",
+          "sourceHandle": "out",
+          "target": "11b3782f-e872-4ba3-864a-6e08466795d5",
+          "targetHandle": "in"
+        },
+        "4f1a7038-d8af-4947-a270-7ce608824f67": {
+          "id": "4f1a7038-d8af-4947-a270-7ce608824f67",
+          "order": 0,
+          "source": "c1fcaf72-619d-44eb-aa81-d4e3dc83fbd8",
+          "sourceHandle": "out",
+          "target": "d78ebefa-30ce-426d-81a8-1262442307c0",
+          "targetHandle": "in"
+        },
+        "530b6367-bf6a-423b-be8f-77ca2bd4726e": {
+          "id": "530b6367-bf6a-423b-be8f-77ca2bd4726e",
+          "order": 0,
+          "source": "79bb41aa-62b1-42c5-84b2-8bb17d95c112",
+          "sourceHandle": "out",
+          "target": "2a4f423b-b45f-4cfe-9188-7bf7624c0c8c",
+          "targetHandle": "in"
+        },
+        "55796aaa-3392-4d0a-a390-7fbb728aad66": {
+          "choiceLineId": "F1_FOREST_feef76_M",
+          "choiceText": "Keep to the old road",
+          "id": "55796aaa-3392-4d0a-a390-7fbb728aad66",
+          "order": 0,
+          "source": "43c87b41-bea3-49d5-9cea-a6e52f5c8a56",
+          "sourceHandle": "out",
+          "target": "feef7692-1433-4d75-95c8-873d58b68713",
+          "targetHandle": "in"
+        },
+        "5b665c01-7606-4d6d-a33f-daf31ea946cc": {
+          "id": "5b665c01-7606-4d6d-a33f-daf31ea946cc",
+          "order": 0,
+          "source": "d42ec781-fb2b-4aa7-8bb3-bd9b3523e488",
+          "sourceHandle": "out",
+          "target": "4955ac64-38e8-407a-9c2d-23acb049f70c",
+          "targetHandle": "in"
+        },
+        "6905357d-797f-4ac9-b885-6a0b2e313b64": {
+          "id": "6905357d-797f-4ac9-b885-6a0b2e313b64",
+          "order": 0,
+          "source": "d85b5ece-1167-4b01-aea4-99e6dfd7bb1a",
+          "sourceHandle": "out",
+          "target": "d78ebefa-30ce-426d-81a8-1262442307c0",
+          "targetHandle": "in"
+        },
+        "8f80a0f1-d570-4e1d-86f6-2275e2a22a52": {
+          "choiceLineId": "F1_FOREST_a0a574_M",
+          "choiceText": "Brew yarrow tea (Healing)",
+          "id": "8f80a0f1-d570-4e1d-86f6-2275e2a22a52",
+          "once": true,
+          "order": 1,
+          "requires": "Skill.Healing and Scout.Herbs >= 1",
+          "source": "12981f42-a16e-42e6-95aa-8b7acaa0548b",
+          "sourceHandle": "out",
+          "target": "a0a57443-f2f6-4656-8d2b-b8cdce18639a",
+          "targetHandle": "in"
+        },
+        "8facf0f5-cc77-4e00-b23d-ae0f9454d2ba": {
+          "id": "8facf0f5-cc77-4e00-b23d-ae0f9454d2ba",
+          "order": 0,
+          "source": "6d34f045-45b3-4de2-b1c2-f79540ee7324",
+          "sourceHandle": "out",
+          "target": "b29f8d94-a6d5-4243-a7a9-6a83d2a766c8",
+          "targetHandle": "in"
+        },
+        "a1a71f9f-b7f0-4e96-bee4-8e15ffa24cb1": {
+          "choiceLineId": "F1_FOREST_8d7232_M",
+          "choiceText": "Rest by the fire",
+          "id": "a1a71f9f-b7f0-4e96-bee4-8e15ffa24cb1",
+          "once": true,
+          "order": 0,
+          "source": "12981f42-a16e-42e6-95aa-8b7acaa0548b",
+          "sourceHandle": "out",
+          "target": "8d723235-e52b-4a50-b273-fd1b29cb877d",
+          "targetHandle": "in"
+        },
+        "a49681fa-798d-4362-8e07-f902a013c0d4": {
+          "id": "a49681fa-798d-4362-8e07-f902a013c0d4",
+          "order": 0,
+          "source": "6212e40f-5238-435e-a303-e51bdec9bb1f",
+          "sourceHandle": "out",
+          "target": "43c87b41-bea3-49d5-9cea-a6e52f5c8a56",
+          "targetHandle": "in"
+        },
+        "aa7ed3ec-97b5-4ff6-9f62-c514d9d91d3e": {
+          "id": "aa7ed3ec-97b5-4ff6-9f62-c514d9d91d3e",
+          "order": 0,
+          "source": "feef7692-1433-4d75-95c8-873d58b68713",
+          "sourceHandle": "out",
+          "target": "9c3400f6-a0ea-4637-b3d6-049fe5ed785c",
+          "targetHandle": "in"
+        },
+        "acd95dad-1105-4984-a6a4-18cacbb334c8": {
+          "id": "acd95dad-1105-4984-a6a4-18cacbb334c8",
+          "order": 0,
+          "source": "c59be35f-f01c-466c-9485-2c533bb68cdb",
+          "sourceHandle": "out",
+          "target": "b29f8d94-a6d5-4243-a7a9-6a83d2a766c8",
+          "targetHandle": "in"
+        },
+        "b8fb3fa9-25f3-430e-bf34-2412f4baf4c5": {
+          "id": "b8fb3fa9-25f3-430e-bf34-2412f4baf4c5",
+          "order": 0,
+          "source": "10f2f965-26fc-48e4-b700-2cf4a7c52f47",
+          "sourceHandle": "false",
+          "target": "4e9db816-2094-446b-9c1b-ceb10813d472",
+          "targetHandle": "in"
+        },
+        "c05ac1c8-7413-4828-8bdd-58e4f043afdf": {
+          "choiceLineId": "F1_FOREST_c05ac1_M",
+          "choiceText": "Sixth Sense: feel danger before it comes",
+          "id": "c05ac1c8-7413-4828-8bdd-58e4f043afdf",
+          "order": 3,
+          "source": "19d04ac8-81f1-4339-b2d4-517d4db023b0",
+          "sourceHandle": "out",
+          "target": "b5712caf-0345-4d5e-a412-0e5cae2e6130",
+          "targetHandle": "in"
+        },
+        "c0d4f8a3-4d74-4857-90f2-7366e1bbca99": {
+          "choiceLineId": "F1_FOREST_c1fcaf_M",
+          "choiceText": "Follow the deer trail (Tracking)",
+          "id": "c0d4f8a3-4d74-4857-90f2-7366e1bbca99",
+          "order": 1,
+          "requires": "Skill.Tracking",
+          "source": "43c87b41-bea3-49d5-9cea-a6e52f5c8a56",
+          "sourceHandle": "out",
+          "target": "c1fcaf72-619d-44eb-aa81-d4e3dc83fbd8",
+          "targetHandle": "in"
+        },
+        "c21b5cb2-6a3b-4ca2-a2aa-2fc6a0c80b20": {
+          "id": "c21b5cb2-6a3b-4ca2-a2aa-2fc6a0c80b20",
+          "order": 0,
+          "source": "3ddc172c-357d-4712-a64e-3900ec6ce803",
+          "sourceHandle": "out",
+          "target": "d78ebefa-30ce-426d-81a8-1262442307c0",
+          "targetHandle": "in"
+        },
+        "c4ac11e2-a8f2-4d35-842f-c27b23ac68bb": {
+          "id": "c4ac11e2-a8f2-4d35-842f-c27b23ac68bb",
+          "order": 0,
+          "source": "4e9db816-2094-446b-9c1b-ceb10813d472",
+          "sourceHandle": "out",
+          "target": "12981f42-a16e-42e6-95aa-8b7acaa0548b",
+          "targetHandle": "in"
+        },
+        "cf48dbc7-8776-4664-bef2-1ec890f40ab0": {
+          "choiceLineId": "F1_FOREST_cf48db_M",
+          "choiceText": "Move on toward the river",
+          "id": "cf48dbc7-8776-4664-bef2-1ec890f40ab0",
+          "order": 3,
+          "source": "12981f42-a16e-42e6-95aa-8b7acaa0548b",
+          "sourceHandle": "out",
+          "target": "91b37f09-2085-4ba4-9a4a-eb06617ab343",
+          "targetHandle": "in"
+        },
+        "cf9967b5-1daf-4124-ad39-780afce91caa": {
+          "id": "cf9967b5-1daf-4124-ad39-780afce91caa",
+          "order": 0,
+          "source": "be276eff-9995-4027-b6cc-766a3bd5643f",
+          "sourceHandle": "out",
+          "target": "d78ebefa-30ce-426d-81a8-1262442307c0",
+          "targetHandle": "in"
+        },
+        "d3c9fb40-f492-4da2-b464-654d7de67ecc": {
+          "id": "d3c9fb40-f492-4da2-b464-654d7de67ecc",
+          "order": 0,
+          "source": "d78ebefa-30ce-426d-81a8-1262442307c0",
+          "sourceHandle": "false",
+          "target": "10f2f965-26fc-48e4-b700-2cf4a7c52f47",
+          "targetHandle": "in"
+        },
+        "d4037081-47c7-4f07-ba38-9db0615ec98a": {
+          "id": "d4037081-47c7-4f07-ba38-9db0615ec98a",
+          "order": 0,
+          "source": "edafbc31-2155-4919-92bd-43fdabf5cb6a",
+          "sourceHandle": "out",
+          "target": "81a2b303-4d81-4fd6-aed2-1fd04ceada60",
+          "targetHandle": "in"
+        },
+        "d4a79338-e274-497a-b94a-402defc69380": {
+          "choiceLineId": "F1_FOREST_d4a793_M",
+          "choiceText": "Stealth: move without a sound",
+          "id": "d4a79338-e274-497a-b94a-402defc69380",
+          "order": 2,
+          "source": "19d04ac8-81f1-4339-b2d4-517d4db023b0",
+          "sourceHandle": "out",
+          "target": "6d34f045-45b3-4de2-b1c2-f79540ee7324",
+          "targetHandle": "in"
+        },
+        "ed843208-b7ec-4a26-b55d-82c64368b45c": {
+          "choiceLineId": "F1_FOREST_ed8432_M",
+          "choiceText": "Healing: know which herbs mend (and start with one)",
+          "id": "ed843208-b7ec-4a26-b55d-82c64368b45c",
+          "order": 1,
+          "source": "19d04ac8-81f1-4339-b2d4-517d4db023b0",
+          "sourceHandle": "out",
+          "target": "c59be35f-f01c-466c-9485-2c533bb68cdb",
+          "targetHandle": "in"
+        },
+        "ee3f543b-5072-4a18-b28e-7b493865dc22": {
+          "choiceLineId": "F1_FOREST_79bb41_M",
+          "choiceText": "Listen to the forest (Sixth Sense)",
+          "id": "ee3f543b-5072-4a18-b28e-7b493865dc22",
+          "order": 2,
+          "requires": "Skill.SixthSense and not Seen.HeardRiver",
+          "source": "12981f42-a16e-42e6-95aa-8b7acaa0548b",
+          "sourceHandle": "out",
+          "target": "79bb41aa-62b1-42c5-84b2-8bb17d95c112",
+          "targetHandle": "in"
+        },
+        "ee5c0bb8-5da4-4865-9bd2-32d88a742634": {
+          "id": "ee5c0bb8-5da4-4865-9bd2-32d88a742634",
+          "order": 0,
+          "source": "73f88244-5a39-4226-9967-72a4d11d8643",
+          "sourceHandle": "out",
+          "target": "12981f42-a16e-42e6-95aa-8b7acaa0548b",
+          "targetHandle": "in"
+        },
+        "eeb595f2-8ab8-4cb4-8963-1211cbe93a5a": {
+          "id": "eeb595f2-8ab8-4cb4-8963-1211cbe93a5a",
+          "order": 0,
+          "source": "8d723235-e52b-4a50-b273-fd1b29cb877d",
+          "sourceHandle": "out",
+          "target": "f1f9d6b5-aabd-4b35-8c59-f9e87f19d136",
+          "targetHandle": "in"
+        },
+        "f3fc4321-50e2-4c18-bbbe-eae34292ae06": {
+          "id": "f3fc4321-50e2-4c18-bbbe-eae34292ae06",
+          "order": 0,
+          "source": "11b3782f-e872-4ba3-864a-6e08466795d5",
+          "sourceHandle": "out",
+          "target": "edafbc31-2155-4919-92bd-43fdabf5cb6a",
+          "targetHandle": "in"
+        },
+        "fc88c68e-506a-4da3-929c-665d77c4c8a8": {
+          "id": "fc88c68e-506a-4da3-929c-665d77c4c8a8",
+          "order": 0,
+          "source": "081ef1d4-fdd5-4491-bc8b-2d4302e16b65",
+          "sourceHandle": "out",
+          "target": "b29f8d94-a6d5-4243-a7a9-6a83d2a766c8",
+          "targetHandle": "in"
+        },
+        "ff589444-9d5c-4ab8-b399-9be9aaf44631": {
+          "choiceLineId": "F1_FOREST_ff5894_M",
+          "choiceText": "Push straight through the bramble",
+          "id": "ff589444-9d5c-4ab8-b399-9be9aaf44631",
+          "order": 2,
+          "source": "43c87b41-bea3-49d5-9cea-a6e52f5c8a56",
+          "sourceHandle": "out",
+          "target": "5cf71696-3382-4370-b1b3-8774a1a265a8",
+          "targetHandle": "in"
+        }
+      },
+      "folderId": "1227bea0-5f4e-487e-a69b-76c67de67f2b",
+      "frames": {
+        "2780d580-77b1-46d9-8816-5ee30ad13b10": {
+          "color": "teal",
+          "height": 1474,
+          "id": "2780d580-77b1-46d9-8816-5ee30ad13b10",
+          "label": "The fallen oak",
+          "position": {
+            "x": 128,
+            "y": 1456
+          },
+          "width": 1268
+        },
+        "6938bd52-cb08-48a0-857e-b0ba3f59d979": {
+          "color": "rose",
+          "height": 1266,
+          "id": "6938bd52-cb08-48a0-857e-b0ba3f59d979",
+          "label": "The campfire",
+          "position": {
+            "x": 128,
+            "y": 2968
+          },
+          "width": 1268
+        },
+        "9c623f69-1d62-4a22-bb9d-a7754ef79cab": {
+          "color": "amber",
+          "height": 1482,
+          "id": "9c623f69-1d62-4a22-bb9d-a7754ef79cab",
+          "label": "The Captain’s orders",
+          "position": {
+            "x": -32,
+            "y": -56
+          },
+          "width": 1588
+        }
+      },
+      "id": "26a73125-93ae-4a00-ad93-18ce56b4b8e6",
+      "name": "1 · The Forest",
+      "nodes": {
+        "081ef1d4-fdd5-4491-bc8b-2d4302e16b65": {
+          "data": {
+            "script": "Skill.Tracking = true"
+          },
+          "id": "081ef1d4-fdd5-4491-bc8b-2d4302e16b65",
+          "position": {
+            "x": 0,
+            "y": 1048
+          },
+          "type": "instruction"
+        },
+        "10f2f965-26fc-48e4-b700-2cf4a7c52f47": {
+          "data": {
+            "expression": "Visits.Campfire >= 2"
+          },
+          "id": "10f2f965-26fc-48e4-b700-2cf4a7c52f47",
+          "position": {
+            "x": 792,
+            "y": 3232
+          },
+          "type": "condition"
+        },
+        "11b3782f-e872-4ba3-864a-6e08466795d5": {
+          "data": {
+            "lineId": "F1_FOREST_11b378",
+            "speakerId": "fe4d4e08-85fb-42df-8287-a6146f29a152",
+            "text": "Wren. This letter goes to Brannoc at Greyford Tower, and it goes before dawn. If the beacon isn’t lit by first light, the valley wakes to the Hollow-born at its doors."
+          },
+          "id": "11b3782f-e872-4ba3-864a-6e08466795d5",
+          "position": {
+            "x": 632,
+            "y": 208
+          },
+          "type": "dialogue"
+        },
+        "12981f42-a16e-42e6-95aa-8b7acaa0548b": {
+          "data": {
+            "label": "The campfire",
+            "lineId": "F1_FOREST_12981f",
+            "tag": "Campfire"
+          },
+          "id": "12981f42-a16e-42e6-95aa-8b7acaa0548b",
+          "position": {
+            "x": 632,
+            "y": 3648
+          },
+          "type": "hub"
+        },
+        "19d04ac8-81f1-4339-b2d4-517d4db023b0": {
+          "data": {
+            "label": "Your training",
+            "lineId": "F1_FOREST_19d04a",
+            "note": "Pick one. Each skill sets a switch the rest of the book checks: choices that need a skill only appear if you have it."
+          },
+          "id": "19d04ac8-81f1-4339-b2d4-517d4db023b0",
+          "position": {
+            "x": 632,
+            "y": 840
+          },
+          "type": "hub"
+        },
+        "2a4f423b-b45f-4cfe-9188-7bf7624c0c8c": {
+          "data": {
+            "targetId": "d78ebefa-30ce-426d-81a8-1262442307c0"
+          },
+          "id": "2a4f423b-b45f-4cfe-9188-7bf7624c0c8c",
+          "position": {
+            "x": 792,
+            "y": 4072
+          },
+          "type": "jump"
+        },
+        "3ddc172c-357d-4712-a64e-3900ec6ce803": {
+          "data": {
+            "lineId": "F1_FOREST_3ddc17",
+            "text": "The thornwolf limps away into the bracken. You walk on, a little faster."
+          },
+          "id": "3ddc172c-357d-4712-a64e-3900ec6ce803",
+          "position": {
+            "x": 472,
+            "y": 2768
+          },
+          "type": "dialogue"
+        },
+        "43c87b41-bea3-49d5-9cea-a6e52f5c8a56": {
+          "data": {
+            "label": "The fallen oak",
+            "lineId": "F1_FOREST_43c87b"
+          },
+          "id": "43c87b41-bea3-49d5-9cea-a6e52f5c8a56",
+          "position": {
+            "x": 632,
+            "y": 1720
+          },
+          "type": "hub"
+        },
+        "4955ac64-38e8-407a-9c2d-23acb049f70c": {
+          "data": {
+            "expression": "Scout.Endurance <= 0"
+          },
+          "id": "4955ac64-38e8-407a-9c2d-23acb049f70c",
+          "position": {
+            "x": 320,
+            "y": 2560
+          },
+          "type": "condition"
+        },
+        "4e9db816-2094-446b-9c1b-ceb10813d472": {
+          "data": {
+            "lineId": "F1_FOREST_4e9db8",
+            "text": "The fire has burned lower."
+          },
+          "id": "4e9db816-2094-446b-9c1b-ceb10813d472",
+          "position": {
+            "x": 632,
+            "y": 3440
+          },
+          "type": "dialogue"
+        },
+        "5cf71696-3382-4370-b1b3-8774a1a265a8": {
+          "data": {
+            "expression": "Skill.Stealth",
+            "note": "Stealth slips through; anyone else pays for it in scratches and time."
+          },
+          "id": "5cf71696-3382-4370-b1b3-8774a1a265a8",
+          "position": {
+            "x": 952,
+            "y": 1928
+          },
+          "type": "condition"
+        },
+        "6212e40f-5238-435e-a303-e51bdec9bb1f": {
+          "data": {
+            "lineId": "F1_FOREST_6212e4",
+            "text": "An hour on, a fallen oak splits the road. The old road bends left into the dark. A deer trail slips off to the right. Straight ahead: bramble."
+          },
+          "id": "6212e40f-5238-435e-a303-e51bdec9bb1f",
+          "position": {
+            "x": 632,
+            "y": 1512
+          },
+          "type": "dialogue"
+        },
+        "6d34f045-45b3-4de2-b1c2-f79540ee7324": {
+          "data": {
+            "script": "Skill.Stealth = true"
+          },
+          "id": "6d34f045-45b3-4de2-b1c2-f79540ee7324",
+          "position": {
+            "x": 632,
+            "y": 1048
+          },
+          "type": "instruction"
+        },
+        "71fe6a47-5324-400e-a142-d840304d5e1a": {
+          "data": {
+            "script": "Skill.Swordcraft = true"
+          },
+          "id": "71fe6a47-5324-400e-a142-d840304d5e1a",
+          "position": {
+            "x": 1264,
+            "y": 1048
+          },
+          "type": "instruction"
+        },
+        "73f88244-5a39-4226-9967-72a4d11d8643": {
+          "data": {
+            "lineId": "F1_FOREST_73f882",
+            "text": "The fire is nearly out. The night is wearing thin."
+          },
+          "id": "73f88244-5a39-4226-9967-72a4d11d8643",
+          "position": {
+            "x": 952,
+            "y": 3440
+          },
+          "type": "dialogue"
+        },
+        "7719bbe5-5449-41c3-adcf-70df6821799e": {
+          "data": {
+            "isStart": true,
+            "lineId": "F1_FOREST_7719bb",
+            "note": "Start here: press Play. The other chapters follow on their own.",
+            "text": "Dusk on the Lantern Road. Ash drifts between the pines like gray snow."
+          },
+          "id": "7719bbe5-5449-41c3-adcf-70df6821799e",
+          "position": {
+            "x": 632,
+            "y": 0
+          },
+          "type": "dialogue"
+        },
+        "79bb41aa-62b1-42c5-84b2-8bb17d95c112": {
+          "data": {
+            "lineId": "F1_FOREST_79bb41",
+            "tag": "HeardRiver",
+            "text": "Under the wind, a sound like a hound breathing. It comes from the river. Whatever waits at the ford, it is not the water."
+          },
+          "id": "79bb41aa-62b1-42c5-84b2-8bb17d95c112",
+          "position": {
+            "x": 792,
+            "y": 3864
+          },
+          "type": "dialogue"
+        },
+        "81a2b303-4d81-4fd6-aed2-1fd04ceada60": {
+          "data": {
+            "lineId": "F1_FOREST_81a2b3",
+            "speakerId": "fe4d4e08-85fb-42df-8287-a6146f29a152",
+            "text": "Then tell me what the Watch taught you best. One thing. You’ll be carrying enough."
+          },
+          "id": "81a2b303-4d81-4fd6-aed2-1fd04ceada60",
+          "position": {
+            "x": 632,
+            "y": 632
+          },
+          "type": "dialogue"
+        },
+        "8d723235-e52b-4a50-b273-fd1b29cb877d": {
+          "data": {
+            "effects": "Scout.Endurance += 3\nRoad.Delay += 1",
+            "lineId": "F1_FOREST_8d7232",
+            "text": "You sit, and let the warmth find your bones."
+          },
+          "id": "8d723235-e52b-4a50-b273-fd1b29cb877d",
+          "position": {
+            "x": 160,
+            "y": 3864
+          },
+          "type": "dialogue"
+        },
+        "91b37f09-2085-4ba4-9a4a-eb06617ab343": {
+          "data": {
+            "note": "A hand-off: the story carries on at the start of 2 · The Ford.",
+            "targetFlowId": "f665052e-c06e-47b9-83cb-59b997822795"
+          },
+          "id": "91b37f09-2085-4ba4-9a4a-eb06617ab343",
+          "position": {
+            "x": 1104,
+            "y": 3864
+          },
+          "type": "jump"
+        },
+        "97cde612-d4c9-42f4-ba26-4d30d5511c70": {
+          "data": {
+            "lineId": "F1_FOREST_97cde6",
+            "text": "A ring of stones by the road, the embers still warm. Someone camped here not long ago."
+          },
+          "id": "97cde612-d4c9-42f4-ba26-4d30d5511c70",
+          "position": {
+            "x": 320,
+            "y": 3440
+          },
+          "type": "dialogue"
+        },
+        "9c3400f6-a0ea-4637-b3d6-049fe5ed785c": {
+          "data": {
+            "note": "Sets up the fight: who, and how many blows it takes. The Play flow node after this runs Combat, then comes back.",
+            "script": "Combat.Foe = Thornwolf\nCombat.FoeHits = Thornwolf.Hits"
+          },
+          "id": "9c3400f6-a0ea-4637-b3d6-049fe5ed785c",
+          "position": {
+            "x": 320,
+            "y": 2144
+          },
+          "type": "instruction"
+        },
+        "a0a57443-f2f6-4656-8d2b-b8cdce18639a": {
+          "data": {
+            "effects": "Scout.Herbs -= 1\nScout.Endurance += 4",
+            "lineId": "F1_FOREST_a0a574",
+            "text": "Yarrow tea: bitter, green, and better than any inn’s ale."
+          },
+          "id": "a0a57443-f2f6-4656-8d2b-b8cdce18639a",
+          "position": {
+            "x": 472,
+            "y": 3864
+          },
+          "type": "dialogue"
+        },
+        "b29f8d94-a6d5-4243-a7a9-6a83d2a766c8": {
+          "data": {
+            "lineId": "F1_FOREST_b29f8d",
+            "speakerId": "fe4d4e08-85fb-42df-8287-a6146f29a152",
+            "text": "Good. Keep your lantern lit and your feet on the road. Mostly."
+          },
+          "id": "b29f8d94-a6d5-4243-a7a9-6a83d2a766c8",
+          "position": {
+            "x": 632,
+            "y": 1264
+          },
+          "type": "dialogue"
+        },
+        "b5712caf-0345-4d5e-a412-0e5cae2e6130": {
+          "data": {
+            "script": "Skill.SixthSense = true"
+          },
+          "id": "b5712caf-0345-4d5e-a412-0e5cae2e6130",
+          "position": {
+            "x": 952,
+            "y": 1048
+          },
+          "type": "instruction"
+        },
+        "be276eff-9995-4027-b6cc-766a3bd5643f": {
+          "data": {
+            "lineId": "F1_FOREST_be276e",
+            "text": "You slip between the thorns like smoke."
+          },
+          "id": "be276eff-9995-4027-b6cc-766a3bd5643f",
+          "position": {
+            "x": 792,
+            "y": 2144
+          },
+          "type": "dialogue"
+        },
+        "c1fcaf72-619d-44eb-aa81-d4e3dc83fbd8": {
+          "data": {
+            "effects": "Scout.Herbs += 1",
+            "lineId": "F1_FOREST_c1fcaf",
+            "text": "Hoofprints, fresh and sure. The trail skirts the oak and finds a sheltered hollow where yarrow grows thick. You pick a handful."
+          },
+          "id": "c1fcaf72-619d-44eb-aa81-d4e3dc83fbd8",
+          "position": {
+            "x": 632,
+            "y": 1928
+          },
+          "type": "dialogue"
+        },
+        "c59be35f-f01c-466c-9485-2c533bb68cdb": {
+          "data": {
+            "script": "Skill.Healing = true\nScout.Herbs += 1"
+          },
+          "id": "c59be35f-f01c-466c-9485-2c533bb68cdb",
+          "position": {
+            "x": 320,
+            "y": 1048
+          },
+          "type": "instruction"
+        },
+        "d42ec781-fb2b-4aa7-8bb3-bd9b3523e488": {
+          "data": {
+            "flowId": "6665b945-36d4-40f7-8ae7-a4670a29f3e3",
+            "note": "Play flow: runs Combat from its start, then carries on from here."
+          },
+          "id": "d42ec781-fb2b-4aa7-8bb3-bd9b3523e488",
+          "position": {
+            "x": 320,
+            "y": 2352
+          },
+          "type": "call"
+        },
+        "d78ebefa-30ce-426d-81a8-1262442307c0": {
+          "data": {
+            "expression": "Visits.Campfire == 0",
+            "note": "Visits.Campfire counts how often the campfire hub has played: the first time, later, and much later read differently."
+          },
+          "id": "d78ebefa-30ce-426d-81a8-1262442307c0",
+          "position": {
+            "x": 632,
+            "y": 3024
+          },
+          "type": "condition"
+        },
+        "d85b5ece-1167-4b01-aea4-99e6dfd7bb1a": {
+          "data": {
+            "effects": "Scout.Endurance -= 2\nRoad.Delay += 1",
+            "lineId": "F1_FOREST_d85b5e",
+            "text": "The bramble fights you for every step. Your arms sting, your cloak is in ribbons, and the moon has moved."
+          },
+          "id": "d85b5ece-1167-4b01-aea4-99e6dfd7bb1a",
+          "position": {
+            "x": 1104,
+            "y": 2144
+          },
+          "type": "dialogue"
+        },
+        "edafbc31-2155-4919-92bd-43fdabf5cb6a": {
+          "data": {
+            "lineId": "F1_FOREST_edafbc",
+            "speakerId": "169a2dec-6ca4-4e3b-8ab9-1a6ad66249b8",
+            "text": "I’ll get it there, Captain."
+          },
+          "id": "edafbc31-2155-4919-92bd-43fdabf5cb6a",
+          "position": {
+            "x": 632,
+            "y": 424
+          },
+          "type": "dialogue"
+        },
+        "f1f9d6b5-aabd-4b35-8c59-f9e87f19d136": {
+          "data": {
+            "targetId": "d78ebefa-30ce-426d-81a8-1262442307c0"
+          },
+          "id": "f1f9d6b5-aabd-4b35-8c59-f9e87f19d136",
+          "position": {
+            "x": 160,
+            "y": 4072
+          },
+          "type": "jump"
+        },
+        "f2681a97-034e-4f0a-825f-0078fe0b49d4": {
+          "data": {
+            "targetId": "d78ebefa-30ce-426d-81a8-1262442307c0"
+          },
+          "id": "f2681a97-034e-4f0a-825f-0078fe0b49d4",
+          "position": {
+            "x": 472,
+            "y": 4072
+          },
+          "type": "jump"
+        },
+        "fc36d8f2-fc4b-43ed-b6ae-ade0aeb68007": {
+          "data": {
+            "isEnd": true,
+            "lineId": "F1_FOREST_fc36d8",
+            "note": "Ending: the lantern goes out.",
+            "text": "Your lantern gutters out. Somewhere ahead, Greyford Tower waits for a warning that will not come."
+          },
+          "id": "fc36d8f2-fc4b-43ed-b6ae-ade0aeb68007",
+          "position": {
+            "x": 160,
+            "y": 2768
+          },
+          "type": "dialogue"
+        },
+        "feef7692-1433-4d75-95c8-873d58b68713": {
+          "data": {
+            "lineId": "F1_FOREST_feef76",
+            "tag": "OldRoad",
+            "text": "You keep to the old road. Something pads along beside you, just past the edge of the light."
+          },
+          "id": "feef7692-1433-4d75-95c8-873d58b68713",
+          "position": {
+            "x": 320,
+            "y": 1928
+          },
+          "type": "dialogue"
+        }
+      },
+      "order": 0
+    },
+    "6665b945-36d4-40f7-8ae7-a4670a29f3e3": {
+      "edges": {
+        "0be5e708-2bf3-4bd4-967f-8a25d8d075ee": {
+          "id": "0be5e708-2bf3-4bd4-967f-8a25d8d075ee",
+          "order": 0,
+          "source": "fea6633c-f2e6-4a68-ac93-cd489849c5b4",
+          "sourceHandle": "false",
+          "target": "6e40a914-a881-47ae-8868-b66501f6ea96",
+          "targetHandle": "in"
+        },
+        "0ced9e6d-23d4-433d-b884-2efa39b787da": {
+          "id": "0ced9e6d-23d4-433d-b884-2efa39b787da",
+          "order": 0,
+          "source": "87d9cfdc-9e51-4100-9b3b-9b8c4fd7d71c",
+          "sourceHandle": "false",
+          "target": "95a22bf3-83d1-4284-9638-09b2f78853b6",
+          "targetHandle": "in"
+        },
+        "256c15c0-0b12-4146-96b6-cf04a47d1669": {
+          "id": "256c15c0-0b12-4146-96b6-cf04a47d1669",
+          "order": 0,
+          "source": "ef4c2382-f9ec-4fcd-9088-6f96983f8a9e",
+          "sourceHandle": "true",
+          "target": "86afd304-2a68-417b-abed-512695806441",
+          "targetHandle": "in"
+        },
+        "2fa35a71-0a43-495d-8a3c-1b207db6a433": {
+          "id": "2fa35a71-0a43-495d-8a3c-1b207db6a433",
+          "order": 0,
+          "source": "fea6633c-f2e6-4a68-ac93-cd489849c5b4",
+          "sourceHandle": "true",
+          "target": "cb7af739-670a-48c9-a691-0c93cf924413",
+          "targetHandle": "in"
+        },
+        "30bdf08f-3f99-4f80-9d75-b2cf8d41673c": {
+          "id": "30bdf08f-3f99-4f80-9d75-b2cf8d41673c",
+          "order": 0,
+          "source": "1951f2cc-94c1-494e-9bea-3f212dd68f0c",
+          "sourceHandle": "out",
+          "target": "1e36dc31-5534-45ed-867d-ba5c80037595",
+          "targetHandle": "in"
+        },
+        "32d47981-7f6b-475a-88a2-9d7ac49f3400": {
+          "choiceLineId": "COMBAT_32d479_M",
+          "choiceText": "Strike",
+          "id": "32d47981-7f6b-475a-88a2-9d7ac49f3400",
+          "order": 0,
+          "source": "d7264640-c8ff-4126-83ba-e51a6f4edb03",
+          "sourceHandle": "out",
+          "target": "b67126cc-ba86-46a1-93b7-95be78a68b89",
+          "targetHandle": "in"
+        },
+        "48d54811-45c0-4107-b58d-f2955600486d": {
+          "id": "48d54811-45c0-4107-b58d-f2955600486d",
+          "order": 0,
+          "source": "87d9cfdc-9e51-4100-9b3b-9b8c4fd7d71c",
+          "sourceHandle": "true",
+          "target": "86afd304-2a68-417b-abed-512695806441",
+          "targetHandle": "in"
+        },
+        "4982b1e8-da50-4601-802a-21d2790825a3": {
+          "id": "4982b1e8-da50-4601-802a-21d2790825a3",
+          "order": 0,
+          "source": "b67126cc-ba86-46a1-93b7-95be78a68b89",
+          "sourceHandle": "true",
+          "target": "87d9cfdc-9e51-4100-9b3b-9b8c4fd7d71c",
+          "targetHandle": "in"
+        },
+        "534d14bf-dd79-4d96-a520-b05ccf2cc5a1": {
+          "id": "534d14bf-dd79-4d96-a520-b05ccf2cc5a1",
+          "order": 0,
+          "source": "86afd304-2a68-417b-abed-512695806441",
+          "sourceHandle": "out",
+          "target": "1e36dc31-5534-45ed-867d-ba5c80037595",
+          "targetHandle": "in"
+        },
+        "70a68ae3-c4a9-4b85-8830-14c29c6ac621": {
+          "id": "70a68ae3-c4a9-4b85-8830-14c29c6ac621",
+          "order": 0,
+          "source": "4309dd7b-b7cc-441e-a3ba-77b7917aa233",
+          "sourceHandle": "out",
+          "target": "d7264640-c8ff-4126-83ba-e51a6f4edb03",
+          "targetHandle": "in"
+        },
+        "71b92876-af73-40c0-8a6b-c6ef510a5be8": {
+          "id": "71b92876-af73-40c0-8a6b-c6ef510a5be8",
+          "order": 0,
+          "source": "b67126cc-ba86-46a1-93b7-95be78a68b89",
+          "sourceHandle": "false",
+          "target": "ef4c2382-f9ec-4fcd-9088-6f96983f8a9e",
+          "targetHandle": "in"
+        },
+        "8c354309-710a-47ed-8661-23aacfce6c55": {
+          "id": "8c354309-710a-47ed-8661-23aacfce6c55",
+          "order": 0,
+          "source": "95a22bf3-83d1-4284-9638-09b2f78853b6",
+          "sourceHandle": "out",
+          "target": "fea6633c-f2e6-4a68-ac93-cd489849c5b4",
+          "targetHandle": "in"
+        },
+        "9f43d4a8-2b6e-4c6f-b13f-d73e57a55d5d": {
+          "id": "9f43d4a8-2b6e-4c6f-b13f-d73e57a55d5d",
+          "order": 0,
+          "source": "ef4c2382-f9ec-4fcd-9088-6f96983f8a9e",
+          "sourceHandle": "false",
+          "target": "95a22bf3-83d1-4284-9638-09b2f78853b6",
+          "targetHandle": "in"
+        },
+        "aba9652e-6ff0-44ed-9e1a-93b182dd0f24": {
+          "id": "aba9652e-6ff0-44ed-9e1a-93b182dd0f24",
+          "order": 0,
+          "source": "1e36dc31-5534-45ed-867d-ba5c80037595",
+          "sourceHandle": "true",
+          "target": "706815c1-f793-447a-a5ed-46bc4bf6c44e",
+          "targetHandle": "in"
+        },
+        "c6103a59-6bc2-4026-9262-87ec5849e1f0": {
+          "id": "c6103a59-6bc2-4026-9262-87ec5849e1f0",
+          "order": 0,
+          "source": "1e36dc31-5534-45ed-867d-ba5c80037595",
+          "sourceHandle": "false",
+          "target": "1eab38b5-7397-4b25-86cd-bbe51d693861",
+          "targetHandle": "in"
+        },
+        "d7148e80-53c0-4566-9184-47408d0fdcad": {
+          "choiceLineId": "COMBAT_1951f2_M",
+          "choiceText": "Raise the lantern high",
+          "id": "d7148e80-53c0-4566-9184-47408d0fdcad",
+          "order": 1,
+          "requires": "not Seen.LanternFlare",
+          "source": "d7264640-c8ff-4126-83ba-e51a6f4edb03",
+          "sourceHandle": "out",
+          "target": "1951f2cc-94c1-494e-9bea-3f212dd68f0c",
+          "targetHandle": "in"
+        }
+      },
+      "folderId": "9225471f-c6ad-4daf-85f4-b05f639ab329",
+      "id": "6665b945-36d4-40f7-8ae7-a4670a29f3e3",
+      "name": "Combat",
+      "nodes": {
+        "1951f2cc-94c1-494e-9bea-3f212dd68f0c": {
+          "data": {
+            "effects": "Combat.FoeHits -= 1",
+            "lineId": "COMBAT_1951f2",
+            "note": "Tagged LanternFlare: the choice requires not Seen.LanternFlare, so it works once in the whole journey, whichever fight you use it in.",
+            "tag": "LanternFlare",
+            "text": "You lift the lantern high. Light pours over the {Combat.Foe}, and it shrinks back, smoking."
+          },
+          "id": "1951f2cc-94c1-494e-9bea-3f212dd68f0c",
+          "position": {
+            "x": 0,
+            "y": 840
+          },
+          "type": "dialogue"
+        },
+        "1e36dc31-5534-45ed-867d-ba5c80037595": {
+          "data": {
+            "expression": "Combat.FoeHits <= 0"
+          },
+          "id": "1e36dc31-5534-45ed-867d-ba5c80037595",
+          "position": {
+            "x": 160,
+            "y": 1048
+          },
+          "type": "condition"
+        },
+        "1eab38b5-7397-4b25-86cd-bbe51d693861": {
+          "data": {
+            "targetId": "d7264640-c8ff-4126-83ba-e51a6f4edb03"
+          },
+          "id": "1eab38b5-7397-4b25-86cd-bbe51d693861",
+          "position": {
+            "x": 328,
+            "y": 1264
+          },
+          "type": "jump"
+        },
+        "4309dd7b-b7cc-441e-a3ba-77b7917aa233": {
+          "data": {
+            "isStart": true,
+            "lineId": "COMBAT_4309dd",
+            "note": "Written once, played from every fight with a Play flow node. Combat.Foe and Combat.FoeHits are set just before.",
+            "text": "The {Combat.Foe} blocks the road. Raise your lantern and steady your blade."
+          },
+          "id": "4309dd7b-b7cc-441e-a3ba-77b7917aa233",
+          "position": {
+            "x": 472,
+            "y": 0
+          },
+          "type": "dialogue"
+        },
+        "6e40a914-a881-47ae-8868-b66501f6ea96": {
+          "data": {
+            "targetId": "d7264640-c8ff-4126-83ba-e51a6f4edb03"
+          },
+          "id": "6e40a914-a881-47ae-8868-b66501f6ea96",
+          "position": {
+            "x": 960,
+            "y": 1264
+          },
+          "type": "jump"
+        },
+        "706815c1-f793-447a-a5ed-46bc4bf6c44e": {
+          "data": {
+            "isEnd": true,
+            "lineId": "COMBAT_706815",
+            "note": "An end of this flow: Play flow carries on in the chapter that called it.",
+            "text": "The {Combat.Foe} breaks and flees into the dark."
+          },
+          "id": "706815c1-f793-447a-a5ed-46bc4bf6c44e",
+          "position": {
+            "x": 0,
+            "y": 1264
+          },
+          "type": "dialogue"
+        },
+        "86afd304-2a68-417b-abed-512695806441": {
+          "data": {
+            "effects": "Combat.FoeHits -= 1",
+            "lineId": "COMBAT_86afd3",
+            "text": "Your blow lands. The {Combat.Foe} staggers."
+          },
+          "id": "86afd304-2a68-417b-abed-512695806441",
+          "position": {
+            "x": 320,
+            "y": 840
+          },
+          "type": "dialogue"
+        },
+        "87d9cfdc-9e51-4100-9b3b-9b8c4fd7d71c": {
+          "data": {
+            "expression": "chance(70)",
+            "note": "Dice: true 70% of the time. Each visit rolls again. Explore weighs every outcome by its odds."
+          },
+          "id": "87d9cfdc-9e51-4100-9b3b-9b8c4fd7d71c",
+          "position": {
+            "x": 792,
+            "y": 632
+          },
+          "type": "condition"
+        },
+        "95a22bf3-83d1-4284-9638-09b2f78853b6": {
+          "data": {
+            "effects": "Scout.Endurance -= 6",
+            "lineId": "COMBAT_95a22b",
+            "text": "The {Combat.Foe} gets past your guard."
+          },
+          "id": "95a22bf3-83d1-4284-9638-09b2f78853b6",
+          "position": {
+            "x": 800,
+            "y": 840
+          },
+          "type": "dialogue"
+        },
+        "b67126cc-ba86-46a1-93b7-95be78a68b89": {
+          "data": {
+            "expression": "Skill.Swordcraft",
+            "note": "Swordcraft gives better odds."
+          },
+          "id": "b67126cc-ba86-46a1-93b7-95be78a68b89",
+          "position": {
+            "x": 632,
+            "y": 424
+          },
+          "type": "condition"
+        },
+        "cb7af739-670a-48c9-a691-0c93cf924413": {
+          "data": {
+            "isEnd": true,
+            "lineId": "COMBAT_cb7af7",
+            "note": "The chapter checks Scout.Endurance after the fight and ends the story there.",
+            "text": "The world tilts. Your lantern rolls from your hand."
+          },
+          "id": "cb7af739-670a-48c9-a691-0c93cf924413",
+          "position": {
+            "x": 640,
+            "y": 1264
+          },
+          "type": "dialogue"
+        },
+        "d7264640-c8ff-4126-83ba-e51a6f4edb03": {
+          "data": {
+            "label": "Each round",
+            "lineId": "COMBAT_d72646",
+            "note": "Every pass through this hub is one round of the fight.",
+            "tag": "CombatRound"
+          },
+          "id": "d7264640-c8ff-4126-83ba-e51a6f4edb03",
+          "position": {
+            "x": 472,
+            "y": 208
+          },
+          "type": "hub"
+        },
+        "ef4c2382-f9ec-4fcd-9088-6f96983f8a9e": {
+          "data": {
+            "expression": "chance(50)",
+            "note": "Without Swordcraft, a coin toss."
+          },
+          "id": "ef4c2382-f9ec-4fcd-9088-6f96983f8a9e",
+          "position": {
+            "x": 328,
+            "y": 632
+          },
+          "type": "condition"
+        },
+        "fea6633c-f2e6-4a68-ac93-cd489849c5b4": {
+          "data": {
+            "expression": "Scout.Endurance <= 0"
+          },
+          "id": "fea6633c-f2e6-4a68-ac93-cd489849c5b4",
+          "position": {
+            "x": 800,
+            "y": 1048
+          },
+          "type": "condition"
+        }
+      },
+      "order": 0
+    },
+    "8d686ab4-d869-41d6-a8e5-2d759d31e1d7": {
+      "edges": {
+        "0941f19e-9160-429f-b296-b17c0b514a2f": {
+          "choiceLineId": "F3_WATCHTOWER_8dbd6f_M",
+          "choiceText": "Climb the wall (Stealth)",
+          "id": "0941f19e-9160-429f-b296-b17c0b514a2f",
+          "order": 2,
+          "requires": "Skill.Stealth",
+          "source": "c65b6ca3-7e97-40dc-b09c-b02ceb7f741d",
+          "sourceHandle": "out",
+          "target": "8dbd6fa0-0f0e-471d-9c73-5a8792fd7bf6",
+          "targetHandle": "in"
+        },
+        "125f684a-523a-4628-8acf-aa8fd3a7e5b7": {
+          "id": "125f684a-523a-4628-8acf-aa8fd3a7e5b7",
+          "order": 0,
+          "source": "80cf98d0-0788-400c-83cb-e43ccb644e90",
+          "sourceHandle": "out",
+          "target": "847662ab-8f33-463a-bbfb-0993033be34c",
+          "targetHandle": "in"
+        },
+        "25aead25-9931-4b6a-8a16-5515056fb572": {
+          "choiceLineId": "F3_WATCHTOWER_33b57e_M",
+          "choiceText": "Plead with him",
+          "id": "25aead25-9931-4b6a-8a16-5515056fb572",
+          "order": 3,
+          "source": "c65b6ca3-7e97-40dc-b09c-b02ceb7f741d",
+          "sourceHandle": "out",
+          "target": "33b57e45-cb46-4f64-91c4-2f6c2170f489",
+          "targetHandle": "in"
+        },
+        "2998d711-89ef-4744-adc1-f7bf6da915f4": {
+          "id": "2998d711-89ef-4744-adc1-f7bf6da915f4",
+          "order": 0,
+          "source": "bc78fccf-2a35-402d-855f-adc409ce5866",
+          "sourceHandle": "out",
+          "target": "b9e55767-9786-4f94-b714-6e18f3c02f4f",
+          "targetHandle": "in"
+        },
+        "2cfb830e-efbe-4a93-b58a-a79356877b9f": {
+          "id": "2cfb830e-efbe-4a93-b58a-a79356877b9f",
+          "order": 0,
+          "source": "78c2a5bf-74c2-4904-8927-ac10b8781f9a",
+          "sourceHandle": "true",
+          "target": "d9e1f941-1170-4cad-92d2-9af2a68ff3f0",
+          "targetHandle": "in"
+        },
+        "3609c793-0474-406a-9e37-d93417610667": {
+          "id": "3609c793-0474-406a-9e37-d93417610667",
+          "order": 0,
+          "source": "dcb53246-39dd-4444-b81f-80e5ff5e6765",
+          "sourceHandle": "out",
+          "target": "a5837b09-0716-48d4-aad8-e8c04f85e29e",
+          "targetHandle": "in"
+        },
+        "5d6f00eb-0517-4e29-b279-22f6039f022a": {
+          "id": "5d6f00eb-0517-4e29-b279-22f6039f022a",
+          "order": 0,
+          "source": "14e8aa24-833a-4d79-ba5a-fa37a9be2c3e",
+          "sourceHandle": "out",
+          "target": "164014f2-0ea8-49d7-a88a-d54bf84b2541",
+          "targetHandle": "in"
+        },
+        "80f75a54-bee1-4433-bfb5-5d274fc6ba48": {
+          "id": "80f75a54-bee1-4433-bfb5-5d274fc6ba48",
+          "order": 0,
+          "source": "5956dfa5-e3df-44a2-89c0-ef3fc0d7ada0",
+          "sourceHandle": "out",
+          "target": "dcb53246-39dd-4444-b81f-80e5ff5e6765",
+          "targetHandle": "in"
+        },
+        "8426df05-c6b9-4ec0-9e97-d08833bf38c5": {
+          "choiceLineId": "F3_WATCHTOWER_f6f577_M",
+          "choiceText": "Tell him the river remembers his name",
+          "id": "8426df05-c6b9-4ec0-9e97-d08833bf38c5",
+          "order": 1,
+          "requires": "Seen.TamsinTalk",
+          "source": "c65b6ca3-7e97-40dc-b09c-b02ceb7f741d",
+          "sourceHandle": "out",
+          "target": "f6f5776f-b47e-48c9-8eb1-67032f348b9e",
+          "targetHandle": "in"
+        },
+        "9c7ce044-b810-48bb-9108-d755b952e576": {
+          "id": "9c7ce044-b810-48bb-9108-d755b952e576",
+          "order": 0,
+          "source": "33b57e45-cb46-4f64-91c4-2f6c2170f489",
+          "sourceHandle": "out",
+          "target": "14e8aa24-833a-4d79-ba5a-fa37a9be2c3e",
+          "targetHandle": "in"
+        },
+        "bf2d98d1-4e1b-4cc5-b36e-6dd654ab5b13": {
+          "id": "bf2d98d1-4e1b-4cc5-b36e-6dd654ab5b13",
+          "order": 0,
+          "source": "a5837b09-0716-48d4-aad8-e8c04f85e29e",
+          "sourceHandle": "out",
+          "target": "bc78fccf-2a35-402d-855f-adc409ce5866",
+          "targetHandle": "in"
+        },
+        "cc9b0e0b-1143-464d-b348-846bf1ccb0ff": {
+          "id": "cc9b0e0b-1143-464d-b348-846bf1ccb0ff",
+          "order": 0,
+          "source": "847662ab-8f33-463a-bbfb-0993033be34c",
+          "sourceHandle": "out",
+          "target": "c65b6ca3-7e97-40dc-b09c-b02ceb7f741d",
+          "targetHandle": "in"
+        },
+        "d6c68638-d47e-48bb-b953-1573bdd175fd": {
+          "id": "d6c68638-d47e-48bb-b953-1573bdd175fd",
+          "order": 0,
+          "source": "53bf8176-6634-40aa-bf1a-2745e2104641",
+          "sourceHandle": "out",
+          "target": "a5837b09-0716-48d4-aad8-e8c04f85e29e",
+          "targetHandle": "in"
+        },
+        "dba29736-49aa-4a9c-9791-d0f2580c51c6": {
+          "id": "dba29736-49aa-4a9c-9791-d0f2580c51c6",
+          "order": 0,
+          "source": "78c2a5bf-74c2-4904-8927-ac10b8781f9a",
+          "sourceHandle": "false",
+          "target": "80cf98d0-0788-400c-83cb-e43ccb644e90",
+          "targetHandle": "in"
+        },
+        "dd41e604-7c8d-479a-a1cb-2a4aa3c5e0c4": {
+          "id": "dd41e604-7c8d-479a-a1cb-2a4aa3c5e0c4",
+          "order": 0,
+          "source": "8dbd6fa0-0f0e-471d-9c73-5a8792fd7bf6",
+          "sourceHandle": "out",
+          "target": "a5837b09-0716-48d4-aad8-e8c04f85e29e",
+          "targetHandle": "in"
+        },
+        "e41d9f0e-8e7f-44e4-bff7-b59810b02d4e": {
+          "id": "e41d9f0e-8e7f-44e4-bff7-b59810b02d4e",
+          "order": 0,
+          "source": "f6f5776f-b47e-48c9-8eb1-67032f348b9e",
+          "sourceHandle": "out",
+          "target": "53bf8176-6634-40aa-bf1a-2745e2104641",
+          "targetHandle": "in"
+        },
+        "f07a4802-65f4-479d-b04e-507c75e7b319": {
+          "choiceLineId": "F3_WATCHTOWER_5956df_M",
+          "choiceText": "Show the Captain’s letter",
+          "id": "f07a4802-65f4-479d-b04e-507c75e7b319",
+          "order": 0,
+          "requires": "Scout.HasLetter",
+          "source": "c65b6ca3-7e97-40dc-b09c-b02ceb7f741d",
+          "sourceHandle": "out",
+          "target": "5956dfa5-e3df-44a2-89c0-ef3fc0d7ada0",
+          "targetHandle": "in"
+        }
+      },
+      "folderId": "1227bea0-5f4e-487e-a69b-76c67de67f2b",
+      "frames": {
+        "65c9bcf6-dd32-44b6-a347-cf90fb506f7d": {
+          "color": "amber",
+          "height": 634,
+          "id": "65c9bcf6-dd32-44b6-a347-cf90fb506f7d",
+          "label": "The beacon",
+          "position": {
+            "x": 440,
+            "y": 1456
+          },
+          "width": 324
+        },
+        "f0898957-3b08-4928-b9dc-874266873dc9": {
+          "color": "slate",
+          "height": 1482,
+          "id": "f0898957-3b08-4928-b9dc-874266873dc9",
+          "label": "At the gate",
+          "position": {
+            "x": -32,
+            "y": -56
+          },
+          "width": 1276
+        }
+      },
+      "id": "8d686ab4-d869-41d6-a8e5-2d759d31e1d7",
+      "name": "3 · The Watchtower",
+      "nodes": {
+        "14e8aa24-833a-4d79-ba5a-fa37a9be2c3e": {
+          "data": {
+            "lineId": "F3_WATCHTOWER_14e8aa",
+            "speakerId": "aceec415-93d9-4ba6-af36-18267ec2f6f4",
+            "text": "Pleading is what the Hollow-born do, right before they come in. Go home."
+          },
+          "id": "14e8aa24-833a-4d79-ba5a-fa37a9be2c3e",
+          "position": {
+            "x": 952,
+            "y": 1048
+          },
+          "type": "dialogue"
+        },
+        "164014f2-0ea8-49d7-a88a-d54bf84b2541": {
+          "data": {
+            "isEnd": true,
+            "lineId": "F3_WATCHTOWER_164014",
+            "note": "Ending: locked out.",
+            "text": "You light your own lantern on the hill and wave it until your arms ache. Down in the valley, one window lights. Then another. It isn’t a beacon. It’s something."
+          },
+          "id": "164014f2-0ea8-49d7-a88a-d54bf84b2541",
+          "position": {
+            "x": 952,
+            "y": 1264
+          },
+          "type": "dialogue"
+        },
+        "33b57e45-cb46-4f64-91c4-2f6c2170f489": {
+          "data": {
+            "lineId": "F3_WATCHTOWER_33b57e",
+            "speakerId": "169a2dec-6ca4-4e3b-8ab9-1a6ad66249b8",
+            "text": "Please. The Hollow-born are coming. You have to light the beacon."
+          },
+          "id": "33b57e45-cb46-4f64-91c4-2f6c2170f489",
+          "position": {
+            "x": 952,
+            "y": 840
+          },
+          "type": "dialogue"
+        },
+        "53bf8176-6634-40aa-bf1a-2745e2104641": {
+          "data": {
+            "lineId": "F3_WATCHTOWER_53bf81",
+            "speakerId": "aceec415-93d9-4ba6-af36-18267ec2f6f4",
+            "text": "…Tamsin sent you. Then you’re either very lucky or very honest. Come up."
+          },
+          "id": "53bf8176-6634-40aa-bf1a-2745e2104641",
+          "position": {
+            "x": 320,
+            "y": 1048
+          },
+          "type": "dialogue"
+        },
+        "5956dfa5-e3df-44a2-89c0-ef3fc0d7ada0": {
+          "data": {
+            "lineId": "F3_WATCHTOWER_5956df",
+            "speakerId": "169a2dec-6ca4-4e3b-8ab9-1a6ad66249b8",
+            "text": "A letter from Captain Maren. Sealed."
+          },
+          "id": "5956dfa5-e3df-44a2-89c0-ef3fc0d7ada0",
+          "position": {
+            "x": 0,
+            "y": 840
+          },
+          "type": "dialogue"
+        },
+        "78c2a5bf-74c2-4904-8927-ac10b8781f9a": {
+          "data": {
+            "expression": "Road.Delay >= 2",
+            "isStart": true,
+            "note": "Lost time twice on the way (the bramble, a rest, a long story)? Dawn gets there first."
+          },
+          "id": "78c2a5bf-74c2-4904-8927-ac10b8781f9a",
+          "position": {
+            "x": 320,
+            "y": 0
+          },
+          "type": "condition"
+        },
+        "80cf98d0-0788-400c-83cb-e43ccb644e90": {
+          "data": {
+            "lineId": "F3_WATCHTOWER_80cf98",
+            "text": "Greyford Tower stands black against a sky only just beginning to pale. The gate is shut."
+          },
+          "id": "80cf98d0-0788-400c-83cb-e43ccb644e90",
+          "position": {
+            "x": 472,
+            "y": 208
+          },
+          "type": "dialogue"
+        },
+        "847662ab-8f33-463a-bbfb-0993033be34c": {
+          "data": {
+            "lineId": "F3_WATCHTOWER_847662",
+            "speakerId": "aceec415-93d9-4ba6-af36-18267ec2f6f4",
+            "text": "Who walks the Lantern Road at this hour?"
+          },
+          "id": "847662ab-8f33-463a-bbfb-0993033be34c",
+          "position": {
+            "x": 472,
+            "y": 424
+          },
+          "type": "dialogue"
+        },
+        "8dbd6fa0-0f0e-471d-9c73-5a8792fd7bf6": {
+          "data": {
+            "lineId": "F3_WATCHTOWER_8dbd6f",
+            "text": "Old stone, good handholds. Brannoc nearly drops his spear when you swing over the parapet beside him."
+          },
+          "id": "8dbd6fa0-0f0e-471d-9c73-5a8792fd7bf6",
+          "position": {
+            "x": 632,
+            "y": 840
+          },
+          "type": "dialogue"
+        },
+        "a5837b09-0716-48d4-aad8-e8c04f85e29e": {
+          "data": {
+            "lineId": "F3_WATCHTOWER_a5837b",
+            "text": "The beacon is a bowl of oil as wide as a cart. You touch your lantern to it."
+          },
+          "id": "a5837b09-0716-48d4-aad8-e8c04f85e29e",
+          "position": {
+            "x": 472,
+            "y": 1512
+          },
+          "type": "dialogue"
+        },
+        "b9e55767-9786-4f94-b714-6e18f3c02f4f": {
+          "data": {
+            "isEnd": true,
+            "lineId": "F3_WATCHTOWER_b9e557",
+            "note": "Ending: the beacon burns (the best one).",
+            "text": "Fire leaps into the dawn. Across the valley, one by one, the other towers answer."
+          },
+          "id": "b9e55767-9786-4f94-b714-6e18f3c02f4f",
+          "position": {
+            "x": 472,
+            "y": 1928
+          },
+          "type": "dialogue"
+        },
+        "bc78fccf-2a35-402d-855f-adc409ce5866": {
+          "data": {
+            "lineId": "F3_WATCHTOWER_bc78fc",
+            "speakerId": "aceec415-93d9-4ba6-af36-18267ec2f6f4",
+            "text": "Good work, lantern-bearer. Now go and sleep for a week."
+          },
+          "id": "bc78fccf-2a35-402d-855f-adc409ce5866",
+          "position": {
+            "x": 472,
+            "y": 1720
+          },
+          "type": "dialogue"
+        },
+        "c65b6ca3-7e97-40dc-b09c-b02ceb7f741d": {
+          "data": {
+            "label": "At the gate",
+            "lineId": "F3_WATCHTOWER_c65b6c"
+          },
+          "id": "c65b6ca3-7e97-40dc-b09c-b02ceb7f741d",
+          "position": {
+            "x": 472,
+            "y": 632
+          },
+          "type": "hub"
+        },
+        "d9e1f941-1170-4cad-92d2-9af2a68ff3f0": {
+          "data": {
+            "isEnd": true,
+            "lineId": "F3_WATCHTOWER_d9e1f9",
+            "note": "Ending: a grey dawn.",
+            "text": "By the time you reach the tower, the sky over the hills is the color of ash. Bells already ring down the valley: they saw the Hollow-born without you. You weren’t wrong. Just late."
+          },
+          "id": "d9e1f941-1170-4cad-92d2-9af2a68ff3f0",
+          "position": {
+            "x": 160,
+            "y": 208
+          },
+          "type": "dialogue"
+        },
+        "dcb53246-39dd-4444-b81f-80e5ff5e6765": {
+          "data": {
+            "lineId": "F3_WATCHTOWER_dcb532",
+            "speakerId": "aceec415-93d9-4ba6-af36-18267ec2f6f4",
+            "text": "Maren’s seal. Gods. Get up here, quick."
+          },
+          "id": "dcb53246-39dd-4444-b81f-80e5ff5e6765",
+          "position": {
+            "x": 0,
+            "y": 1048
+          },
+          "type": "dialogue"
+        },
+        "f6f5776f-b47e-48c9-8eb1-67032f348b9e": {
+          "data": {
+            "lineId": "F3_WATCHTOWER_f6f577",
+            "speakerId": "169a2dec-6ca4-4e3b-8ab9-1a6ad66249b8",
+            "text": "The river still remembers your name."
+          },
+          "id": "f6f5776f-b47e-48c9-8eb1-67032f348b9e",
+          "position": {
+            "x": 320,
+            "y": 840
+          },
+          "type": "dialogue"
+        }
+      },
+      "order": 2
+    },
+    "f665052e-c06e-47b9-83cb-59b997822795": {
+      "edges": {
+        "0b990f15-e4e7-4de0-ba36-acf84fbcc0ba": {
+          "id": "0b990f15-e4e7-4de0-ba36-acf84fbcc0ba",
+          "order": 0,
+          "source": "c94f143a-102f-40e8-a90c-05fe11831233",
+          "sourceHandle": "out",
+          "target": "12d75888-e089-4e75-9937-f16699ba2fa7",
+          "targetHandle": "in"
+        },
+        "0ffa859c-402f-487f-bae8-059f27d2b3a9": {
+          "id": "0ffa859c-402f-487f-bae8-059f27d2b3a9",
+          "order": 0,
+          "source": "12d75888-e089-4e75-9937-f16699ba2fa7",
+          "sourceHandle": "true",
+          "target": "385768ec-cbc4-4893-ba7d-8bcebe06e8cf",
+          "targetHandle": "in"
+        },
+        "193ee7a5-955d-47b6-8cc6-ef77f44489ac": {
+          "id": "193ee7a5-955d-47b6-8cc6-ef77f44489ac",
+          "order": 0,
+          "source": "3c4caf9e-ca01-4cf3-beaa-0e8b9f4f3b12",
+          "sourceHandle": "out",
+          "target": "4d0ba46f-1084-420b-a267-3c970fc6bb5a",
+          "targetHandle": "in"
+        },
+        "25d3293e-221b-4a31-8712-4ef9bd1b80cf": {
+          "choiceLineId": "F2_FORD_95bea8_M",
+          "choiceText": "Pay with a herb",
+          "id": "25d3293e-221b-4a31-8712-4ef9bd1b80cf",
+          "order": 0,
+          "requires": "Scout.Herbs >= 1",
+          "source": "4d0ba46f-1084-420b-a267-3c970fc6bb5a",
+          "sourceHandle": "out",
+          "target": "95bea857-2b92-44fe-9a0f-4ca54d7245f5",
+          "targetHandle": "in"
+        },
+        "354773e3-4762-4256-8a79-c85694ad44aa": {
+          "id": "354773e3-4762-4256-8a79-c85694ad44aa",
+          "order": 0,
+          "source": "55495cb0-a185-4714-bc0b-78e71da5387d",
+          "sourceHandle": "true",
+          "target": "c5f0ef73-fa63-4790-934a-5ff00afdfa84",
+          "targetHandle": "in"
+        },
+        "378b618a-c79c-4dae-8390-27ff80aaa69c": {
+          "id": "378b618a-c79c-4dae-8390-27ff80aaa69c",
+          "order": 0,
+          "source": "95bea857-2b92-44fe-9a0f-4ca54d7245f5",
+          "sourceHandle": "out",
+          "target": "c94f143a-102f-40e8-a90c-05fe11831233",
+          "targetHandle": "in"
+        },
+        "392d6bff-ec50-4edd-8cf2-01b6dfbc5d7d": {
+          "id": "392d6bff-ec50-4edd-8cf2-01b6dfbc5d7d",
+          "order": 0,
+          "source": "cbe41e10-f966-4c3d-be9c-28e8065c93f6",
+          "sourceHandle": "false",
+          "target": "bf4a8c69-d62d-4b77-8228-7773cfd757bf",
+          "targetHandle": "in"
+        },
+        "40747d60-5937-40d1-a4b6-479b7d11ae15": {
+          "id": "40747d60-5937-40d1-a4b6-479b7d11ae15",
+          "order": 0,
+          "source": "4d221a69-9c7c-4392-82c3-ff2e7f5ffd88",
+          "sourceHandle": "out",
+          "target": "5f9cb8cc-82f6-4baf-bbac-c6820c76dc2a",
+          "targetHandle": "in"
+        },
+        "43021e3a-983e-472e-ba1c-a27d00f25335": {
+          "id": "43021e3a-983e-472e-ba1c-a27d00f25335",
+          "order": 0,
+          "source": "8cf316e7-9018-436c-8485-c74eeef0c19f",
+          "sourceHandle": "out",
+          "target": "d9fdfc92-3fdd-4b76-bf85-ad7e074e663d",
+          "targetHandle": "in"
+        },
+        "48e29566-f9cd-493a-bca7-832fbb86ae58": {
+          "id": "48e29566-f9cd-493a-bca7-832fbb86ae58",
+          "order": 0,
+          "source": "ce363dcb-79da-441e-a9ec-a229a7328c3f",
+          "sourceHandle": "out",
+          "target": "cbe41e10-f966-4c3d-be9c-28e8065c93f6",
+          "targetHandle": "in"
+        },
+        "5680e998-6bae-4044-a1ea-f91330c3cd05": {
+          "id": "5680e998-6bae-4044-a1ea-f91330c3cd05",
+          "order": 0,
+          "source": "385768ec-cbc4-4893-ba7d-8bcebe06e8cf",
+          "sourceHandle": "out",
+          "target": "5f9cb8cc-82f6-4baf-bbac-c6820c76dc2a",
+          "targetHandle": "in"
+        },
+        "5a63d8ed-10e0-4e7b-b26d-4667ce8838be": {
+          "choiceLineId": "F2_FORD_5a63d8_M",
+          "choiceText": "Wade across",
+          "id": "5a63d8ed-10e0-4e7b-b26d-4667ce8838be",
+          "order": 2,
+          "source": "4d0ba46f-1084-420b-a267-3c970fc6bb5a",
+          "sourceHandle": "out",
+          "target": "ce363dcb-79da-441e-a9ec-a229a7328c3f",
+          "targetHandle": "in"
+        },
+        "5debf618-48e0-4f0f-a0bc-0bb4edaa4636": {
+          "id": "5debf618-48e0-4f0f-a0bc-0bb4edaa4636",
+          "order": 0,
+          "source": "cbe41e10-f966-4c3d-be9c-28e8065c93f6",
+          "sourceHandle": "true",
+          "target": "488c9408-f6ff-4842-8b53-e5a4dcbd1494",
+          "targetHandle": "in"
+        },
+        "677dabdb-2514-4b29-aa1a-c5ffbecca203": {
+          "id": "677dabdb-2514-4b29-aa1a-c5ffbecca203",
+          "order": 0,
+          "source": "12d75888-e089-4e75-9937-f16699ba2fa7",
+          "sourceHandle": "false",
+          "target": "2286085b-c14f-4461-be77-04ac3a8146a6",
+          "targetHandle": "in"
+        },
+        "6b5636d1-4a5b-4bec-a5d3-915b7e5a9128": {
+          "id": "6b5636d1-4a5b-4bec-a5d3-915b7e5a9128",
+          "order": 0,
+          "source": "d9fdfc92-3fdd-4b76-bf85-ad7e074e663d",
+          "sourceHandle": "out",
+          "target": "c94f143a-102f-40e8-a90c-05fe11831233",
+          "targetHandle": "in"
+        },
+        "6d6737fb-c6a2-4bcd-b631-85120c678936": {
+          "id": "6d6737fb-c6a2-4bcd-b631-85120c678936",
+          "order": 0,
+          "source": "2286085b-c14f-4461-be77-04ac3a8146a6",
+          "sourceHandle": "out",
+          "target": "4b7d0113-dc3a-4122-a887-92e39009c450",
+          "targetHandle": "in"
+        },
+        "7b354be6-34d4-4dab-afac-041eddefac34": {
+          "id": "7b354be6-34d4-4dab-afac-041eddefac34",
+          "order": 0,
+          "source": "5acdc2af-a652-4d40-ac99-ea67c87a0929",
+          "sourceHandle": "true",
+          "target": "619e74f6-3cb9-4da1-be65-ee95b3de1488",
+          "targetHandle": "in"
+        },
+        "7fb0f4e3-3901-4ef8-ac6a-e283ad219610": {
+          "id": "7fb0f4e3-3901-4ef8-ac6a-e283ad219610",
+          "order": 0,
+          "source": "4b7d0113-dc3a-4122-a887-92e39009c450",
+          "sourceHandle": "out",
+          "target": "50a1001b-d6d8-436a-9552-3cfb6e7e2065",
+          "targetHandle": "in"
+        },
+        "80b52934-3b95-41b7-af5a-1e429303c125": {
+          "id": "80b52934-3b95-41b7-af5a-1e429303c125",
+          "order": 0,
+          "source": "488c9408-f6ff-4842-8b53-e5a4dcbd1494",
+          "sourceHandle": "out",
+          "target": "12d75888-e089-4e75-9937-f16699ba2fa7",
+          "targetHandle": "in"
+        },
+        "b08656e0-680f-4b44-b157-f85506eac984": {
+          "id": "b08656e0-680f-4b44-b157-f85506eac984",
+          "order": 0,
+          "source": "bf4a8c69-d62d-4b77-8228-7773cfd757bf",
+          "sourceHandle": "out",
+          "target": "55495cb0-a185-4714-bc0b-78e71da5387d",
+          "targetHandle": "in"
+        },
+        "b636b9bf-b8a7-4fbc-8595-9f1df3c808e6": {
+          "choiceLineId": "F2_FORD_8cf316_M",
+          "choiceText": "Tell her a story",
+          "id": "b636b9bf-b8a7-4fbc-8595-9f1df3c808e6",
+          "order": 1,
+          "requires": "Seen.OldRoad",
+          "source": "4d0ba46f-1084-420b-a267-3c970fc6bb5a",
+          "sourceHandle": "out",
+          "target": "8cf316e7-9018-436c-8485-c74eeef0c19f",
+          "targetHandle": "in"
+        },
+        "b96ed3b0-27ee-4f7d-963b-c4beb380b590": {
+          "id": "b96ed3b0-27ee-4f7d-963b-c4beb380b590",
+          "order": 0,
+          "source": "55495cb0-a185-4714-bc0b-78e71da5387d",
+          "sourceHandle": "false",
+          "target": "12d75888-e089-4e75-9937-f16699ba2fa7",
+          "targetHandle": "in"
+        },
+        "c87e773c-d0ce-4b41-b8e1-58026483162b": {
+          "id": "c87e773c-d0ce-4b41-b8e1-58026483162b",
+          "order": 0,
+          "source": "7fe2d4ab-e2cb-4430-8c68-8a6afb88ea56",
+          "sourceHandle": "out",
+          "target": "3c4caf9e-ca01-4cf3-beaa-0e8b9f4f3b12",
+          "targetHandle": "in"
+        },
+        "ca8d625a-2005-45fe-a8f5-45a6d67056a0": {
+          "id": "ca8d625a-2005-45fe-a8f5-45a6d67056a0",
+          "order": 0,
+          "source": "5acdc2af-a652-4d40-ac99-ea67c87a0929",
+          "sourceHandle": "false",
+          "target": "4d221a69-9c7c-4392-82c3-ff2e7f5ffd88",
+          "targetHandle": "in"
+        },
+        "d9bb49a7-3594-4b7f-80b0-ff213389fc23": {
+          "id": "d9bb49a7-3594-4b7f-80b0-ff213389fc23",
+          "order": 0,
+          "source": "50a1001b-d6d8-436a-9552-3cfb6e7e2065",
+          "sourceHandle": "out",
+          "target": "5acdc2af-a652-4d40-ac99-ea67c87a0929",
+          "targetHandle": "in"
+        }
+      },
+      "folderId": "1227bea0-5f4e-487e-a69b-76c67de67f2b",
+      "frames": {
+        "56cc0b54-3370-4bae-8ce2-8cf23d313e9c": {
+          "color": "indigo",
+          "height": 1690,
+          "id": "56cc0b54-3370-4bae-8ce2-8cf23d313e9c",
+          "label": "The ferry",
+          "position": {
+            "x": -32,
+            "y": -56
+          },
+          "width": 1276
+        },
+        "8aaf32db-4136-47f9-8cef-9ca393f47d9f": {
+          "color": "violet",
+          "height": 1482,
+          "id": "8aaf32db-4136-47f9-8cef-9ca393f47d9f",
+          "label": "The far bank",
+          "position": {
+            "x": 128,
+            "y": 1664
+          },
+          "width": 956
+        }
+      },
+      "id": "f665052e-c06e-47b9-83cb-59b997822795",
+      "maxLength": 160,
+      "name": "2 · The Ford",
+      "nodes": {
+        "12d75888-e089-4e75-9937-f16699ba2fa7": {
+          "data": {
+            "expression": "Seen.HeardRiver",
+            "note": "Listened at the campfire (Sixth Sense)? Then you know where the hound waits."
+          },
+          "id": "12d75888-e089-4e75-9937-f16699ba2fa7",
+          "position": {
+            "x": 472,
+            "y": 1720
+          },
+          "type": "condition"
+        },
+        "2286085b-c14f-4461-be77-04ac3a8146a6": {
+          "data": {
+            "lineId": "F2_FORD_228608",
+            "text": "The reeds part. A Hollow Hound, all smoke and teeth, steps onto the path."
+          },
+          "id": "2286085b-c14f-4461-be77-04ac3a8146a6",
+          "position": {
+            "x": 632,
+            "y": 1928
+          },
+          "type": "dialogue"
+        },
+        "385768ec-cbc4-4893-ba7d-8bcebe06e8cf": {
+          "data": {
+            "lineId": "F2_FORD_385768",
+            "text": "You remember the breathing in the dark and give the reeds a wide berth. Something huge turns its head, and loses interest."
+          },
+          "id": "385768ec-cbc4-4893-ba7d-8bcebe06e8cf",
+          "position": {
+            "x": 160,
+            "y": 2768
+          },
+          "type": "dialogue"
+        },
+        "3c4caf9e-ca01-4cf3-beaa-0e8b9f4f3b12": {
+          "data": {
+            "lineId": "F2_FORD_3c4caf",
+            "speakerId": "d3e59222-b05c-4ceb-b315-20bce3a19bf4",
+            "text": "Crossing costs a herb, or a story, or a swim. Do me a favor and pick quickly, lantern-bearer."
+          },
+          "id": "3c4caf9e-ca01-4cf3-beaa-0e8b9f4f3b12",
+          "position": {
+            "x": 320,
+            "y": 208
+          },
+          "type": "dialogue"
+        },
+        "488c9408-f6ff-4842-8b53-e5a4dcbd1494": {
+          "data": {
+            "lineId": "F2_FORD_488c94",
+            "text": "Cold to the chest, but your footing holds."
+          },
+          "id": "488c9408-f6ff-4842-8b53-e5a4dcbd1494",
+          "position": {
+            "x": 632,
+            "y": 1048
+          },
+          "type": "dialogue"
+        },
+        "4b7d0113-dc3a-4122-a887-92e39009c450": {
+          "data": {
+            "note": "Sets up the fight: who, and how many blows it takes. The Play flow node after this runs Combat, then comes back.",
+            "script": "Combat.Foe = HollowHound\nCombat.FoeHits = HollowHound.Hits"
+          },
+          "id": "4b7d0113-dc3a-4122-a887-92e39009c450",
+          "position": {
+            "x": 632,
+            "y": 2144
+          },
+          "type": "instruction"
+        },
+        "4d0ba46f-1084-420b-a267-3c970fc6bb5a": {
+          "data": {
+            "label": "The ford",
+            "lineId": "F2_FORD_4d0ba4"
+          },
+          "id": "4d0ba46f-1084-420b-a267-3c970fc6bb5a",
+          "position": {
+            "x": 320,
+            "y": 424
+          },
+          "type": "hub"
+        },
+        "4d221a69-9c7c-4392-82c3-ff2e7f5ffd88": {
+          "data": {
+            "lineId": "F2_FORD_4d221a",
+            "text": "It comes apart like mist in sunlight. The tower is close now."
+          },
+          "id": "4d221a69-9c7c-4392-82c3-ff2e7f5ffd88",
+          "position": {
+            "x": 472,
+            "y": 2768
+          },
+          "type": "dialogue"
+        },
+        "50a1001b-d6d8-436a-9552-3cfb6e7e2065": {
+          "data": {
+            "flowId": "6665b945-36d4-40f7-8ae7-a4670a29f3e3"
+          },
+          "id": "50a1001b-d6d8-436a-9552-3cfb6e7e2065",
+          "position": {
+            "x": 632,
+            "y": 2352
+          },
+          "type": "call"
+        },
+        "55495cb0-a185-4714-bc0b-78e71da5387d": {
+          "data": {
+            "expression": "Scout.Endurance <= 0"
+          },
+          "id": "55495cb0-a185-4714-bc0b-78e71da5387d",
+          "position": {
+            "x": 952,
+            "y": 1264
+          },
+          "type": "condition"
+        },
+        "5acdc2af-a652-4d40-ac99-ea67c87a0929": {
+          "data": {
+            "expression": "Scout.Endurance <= 0"
+          },
+          "id": "5acdc2af-a652-4d40-ac99-ea67c87a0929",
+          "position": {
+            "x": 632,
+            "y": 2560
+          },
+          "type": "condition"
+        },
+        "5f9cb8cc-82f6-4baf-bbac-c6820c76dc2a": {
+          "data": {
+            "note": "On to 3 · The Watchtower.",
+            "targetFlowId": "8d686ab4-d869-41d6-a8e5-2d759d31e1d7"
+          },
+          "id": "5f9cb8cc-82f6-4baf-bbac-c6820c76dc2a",
+          "position": {
+            "x": 320,
+            "y": 2984
+          },
+          "type": "jump"
+        },
+        "619e74f6-3cb9-4da1-be65-ee95b3de1488": {
+          "data": {
+            "isEnd": true,
+            "lineId": "F2_FORD_619e74",
+            "note": "Ending: the lantern goes out.",
+            "text": "Your lantern gutters out. Somewhere ahead, Greyford Tower waits for a warning that will not come."
+          },
+          "id": "619e74f6-3cb9-4da1-be65-ee95b3de1488",
+          "position": {
+            "x": 792,
+            "y": 2768
+          },
+          "type": "dialogue"
+        },
+        "7fe2d4ab-e2cb-4430-8c68-8a6afb88ea56": {
+          "data": {
+            "isStart": true,
+            "lineId": "F2_FORD_7fe2d4",
+            "note": "This chapter has a character limit of 160 (in the flow’s inspector), as if the game’s text box were small.",
+            "text": "The river runs high and black. A lantern bobs on the near bank: a ferry, and a woman older than the ferry."
+          },
+          "id": "7fe2d4ab-e2cb-4430-8c68-8a6afb88ea56",
+          "position": {
+            "x": 320,
+            "y": 0
+          },
+          "type": "dialogue"
+        },
+        "8cf316e7-9018-436c-8485-c74eeef0c19f": {
+          "data": {
+            "lineId": "F2_FORD_8cf316",
+            "speakerId": "169a2dec-6ca4-4e3b-8ab9-1a6ad66249b8",
+            "text": "Have I told you about the thornwolf on the old road?"
+          },
+          "id": "8cf316e7-9018-436c-8485-c74eeef0c19f",
+          "position": {
+            "x": 320,
+            "y": 632
+          },
+          "type": "dialogue"
+        },
+        "95bea857-2b92-44fe-9a0f-4ca54d7245f5": {
+          "data": {
+            "effects": "Scout.Herbs -= 1",
+            "lineId": "F2_FORD_95bea8",
+            "speakerId": "d3e59222-b05c-4ceb-b315-20bce3a19bf4",
+            "text": "Yarrow. Good. My knees thank you. Get in."
+          },
+          "id": "95bea857-2b92-44fe-9a0f-4ca54d7245f5",
+          "position": {
+            "x": 0,
+            "y": 840
+          },
+          "type": "dialogue"
+        },
+        "bf4a8c69-d62d-4b77-8228-7773cfd757bf": {
+          "data": {
+            "effects": "Scout.Endurance -= 3\nScout.HasLetter = false",
+            "lineId": "F2_FORD_bf4a8c",
+            "text": "The river takes your feet, then your pack. You crawl out on the far bank, coughing, one letter lighter."
+          },
+          "id": "bf4a8c69-d62d-4b77-8228-7773cfd757bf",
+          "position": {
+            "x": 952,
+            "y": 1048
+          },
+          "type": "dialogue"
+        },
+        "c5f0ef73-fa63-4790-934a-5ff00afdfa84": {
+          "data": {
+            "isEnd": true,
+            "lineId": "F2_FORD_c5f0ef",
+            "note": "Ending: the lantern goes out.",
+            "text": "Your lantern gutters out. Somewhere ahead, Greyford Tower waits for a warning that will not come."
+          },
+          "id": "c5f0ef73-fa63-4790-934a-5ff00afdfa84",
+          "position": {
+            "x": 952,
+            "y": 1472
+          },
+          "type": "dialogue"
+        },
+        "c94f143a-102f-40e8-a90c-05fe11831233": {
+          "data": {
+            "lineId": "F2_FORD_c94f14",
+            "note": "Only for those who take the ferry. Tagged TamsinTalk: the tower gate offers a choice that requires Seen.TamsinTalk.",
+            "speakerId": "d3e59222-b05c-4ceb-b315-20bce3a19bf4",
+            "tag": "TamsinTalk",
+            "text": "Halfway over: Brannoc keeps Greyford Tower. He trusts nobody. If he gives you trouble, tell him the river still remembers his name."
+          },
+          "id": "c94f143a-102f-40e8-a90c-05fe11831233",
+          "position": {
+            "x": 160,
+            "y": 1048
+          },
+          "type": "dialogue"
+        },
+        "cbe41e10-f966-4c3d-be9c-28e8065c93f6": {
+          "data": {
+            "expression": "Road.Footing >= 3",
+            "note": "3 or more and you keep your feet: two chances in three."
+          },
+          "id": "cbe41e10-f966-4c3d-be9c-28e8065c93f6",
+          "position": {
+            "x": 792,
+            "y": 840
+          },
+          "type": "condition"
+        },
+        "ce363dcb-79da-441e-a9ec-a229a7328c3f": {
+          "data": {
+            "note": "Dice: a number from 1 to 6, like the die (or the Random Number Table) a gamebook asks you to roll. Explore tries all six.",
+            "script": "Road.Footing = roll(1, 6)"
+          },
+          "id": "ce363dcb-79da-441e-a9ec-a229a7328c3f",
+          "position": {
+            "x": 792,
+            "y": 632
+          },
+          "type": "instruction"
+        },
+        "d9fdfc92-3fdd-4b76-bf85-ad7e074e663d": {
+          "data": {
+            "effects": "Road.Delay += 1",
+            "lineId": "F2_FORD_d9fdfc",
+            "speakerId": "d3e59222-b05c-4ceb-b315-20bce3a19bf4",
+            "text": "You have now, at length. Get in."
+          },
+          "id": "d9fdfc92-3fdd-4b76-bf85-ad7e074e663d",
+          "position": {
+            "x": 320,
+            "y": 840
+          },
+          "type": "dialogue"
+        }
+      },
+      "order": 1
+    }
+  },
+  "folders": {
+    "0e904d97-10ef-4899-b584-8a4a41864a38": {
+      "id": "0e904d97-10ef-4899-b584-8a4a41864a38",
+      "name": "Foes",
+      "order": 1,
+      "parentId": null,
+      "section": "entities"
+    },
+    "1227bea0-5f4e-487e-a69b-76c67de67f2b": {
+      "id": "1227bea0-5f4e-487e-a69b-76c67de67f2b",
+      "name": "The Lantern Road",
+      "order": 0,
+      "parentId": null,
+      "section": "flows"
+    },
+    "775f0e28-fa92-4e17-bad5-f3de8ee6c3e2": {
+      "id": "775f0e28-fa92-4e17-bad5-f3de8ee6c3e2",
+      "name": "Characters",
+      "order": 0,
+      "parentId": null,
+      "section": "entities"
+    },
+    "9225471f-c6ad-4daf-85f4-b05f639ab329": {
+      "id": "9225471f-c6ad-4daf-85f4-b05f639ab329",
+      "name": "Shared scenes",
+      "order": 1,
+      "parentId": null,
+      "section": "flows"
+    }
+  },
+  "format": "skein.project",
+  "languages": {
+    "source": "en-US",
+    "targets": [
+      "en-GB"
+    ]
+  },
+  "media": {
+    "195b8324-c391-4b16-ac37-329364799504": {
+      "data": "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",
+      "file": "media/brannoc-on-the-wall.90302854.webp",
+      "hash": "903028543e3acd158ce4e609cb1f8c69c1fd4d30998fc59aee16fe174422893c",
+      "height": 256,
+      "id": "195b8324-c391-4b16-ac37-329364799504",
+      "kind": "image",
+      "name": "Brannoc on the wall",
+      "type": "image/webp",
+      "width": 256
+    },
+    "4c1a1beb-e71b-4811-bf0e-5c5016192bda": {
+      "data": "UklGRqYFAABXRUJQVlA4IJoFAADwKgCdASoAAQABPmEwlkekIyIhIlVZYIAMCWdu4XHhB508SuWgD2vnp+8ADqq94B7z+m9/pn08Xs2eSrqqt/lUE7rJhzSffMMiVlTJsQCdkBOyAnZATCfc1jz1QVVDWVMmw0wYpICdkBOyAnZATsgJ2QE7ICdkBOyAnZATsfMQ1mtMR7+Xoer+zB/LNryDx3np94djZJQIj8pHRqbpU2y3FJATqIKdf+zLOlqRw8K4SqhScKXR3YDyypk1voceX/1NSbbdkCSASMZJiJHbRvmp56MSTRGrLfZFlR7EAmErCdUlWNDOnZeYV9ziW418mSscazx3CkBYbt6uKRNzl3miPoWrveIYUV8b02/VATpHJPXTSqDXIjNeZYBrnlpwF79N9ax4Sz7i1hTC7Nfj7vM1nM/UIcJrjMF7Q6eOj+7n5WmwYTXGQpDho86lSS+RamL7XI8kwTFODjvPT71lTJgAAP7/FcVyKuAAKX+T9/OvpC65ncjxqDfPInJVlp05FGnJjKUw5ejDcZ6YU8tiJYtES2AAAAAF5tqdsZxCCcLfXE3V12qalVma1nTdMW56ADcZz3WIMvEXICuOaEzjNnvxdg0Ny4nf3tYAySJEaTNzTzUsIlxfWTCGedX3wQ8SCShasRwoEQg3SfWCcPE8KY2wMc6ooTkTGjWvXg/zCL72MZ8V2tfe4JDZSe7SEgWvnlBYMtgnkP/+Fhkvy2kexatFlkv0KC9THVLr0eVyPxsxza9gA1XK//b8F4sncY2QiaLSHGiw36ZqLHu8kGay/FW8V+8wyZdBmFpQF6w/+9fKzsj+HOTmeeO0BTl64/kATq8n+z3s/8cdZ/6ebcR54xGLYly/c+FTri9Q1nrALgvKkW00RSNtp2o8Z+d96I6KRrYBk8ORHNDcKX0//o5ZF4qOQ/5zAfaZaW12f+/Ov/jjnv/RCiPmqfV/t+LDmYlXyrH8KEy4Xs7FwA60cJjnlTmjKMucPdhXzwEN64BVkrEx3//vOC7czwQb3ZLpraV2JRbApSKFxAjzrq9AXjjRiFpffhHRn/NzCkQSYv5HCC3jYYgBBew/TrH3X+FJnDVMWSxdr06qCfQu8GIN7G8KbY87s0kzbDAn0fT0DZNYde1iQUynIrrrplMbzmSvKp8yONuZewYr/yiS1Xkw9QfiipmhZqcyk9Pj1+uHwzp/nQHCmM7f3DcoXKxHmYUJVS+uvNOPiEE/qhuWTTvVOQ7UxgUCW1Enem0kUEhzBw8QXCq0ib5CHLYZHvscy4nFcGCCIf/TeUAsMBcPzMDqcFiKFt9MULF8OkvghdrG0QxWthYIS2oIVRuEd/SLyUHWC+YfHwbHoez6pB2VDHZN892TbdHQVFsvV/fe1s11DDIN94sCmlngI4sk2qOY3vEWp7NcX0/omaXmbckZwvbHu4ZfficYru68otXLkr2dtjayvskhPgNwO0hhwQs8AL/21s2Txv/I8vTxkYADLA/kBL2DEyxuMgVlombY8jIyY0X80XNTy6C5FREascv7MuqiBMMCr0RR2CnSaf7cqdyCXCgp0PHLCquYeir7V4PHN1c2XNMm38TLPqCpvob74Aqx+neLaWSf8bsFA48LVmAl066c4eY6ub+OHBNtv0znx3PzrMzHTyIhU2ZbXhSwo1HN1Zwo8yJMF62lYG8H0Dzqv+V/y4KWKf1w0Dwf3PgLzzz5FDo9cTNLCDBqiDryZPdvHsTj27v1XqC7TyRbYPPh3vNphFO4tPf+OhyuP9NM6pEeW8d2kfLFUGHrLMDccSNgjUDV087uZKPo/VSFArAicsAggrn+N+QTu/dSIO7BNyBUGFzoBNz3f4vMn9rK+lE6M4g8Y4xJytMPB7FVRRqgv0QIO+P49fmPQL7jEivht2deCL+Y6xtwkI5tLKAAAAA=",
+      "file": "media/a-thornwolf.6bdabe1e.webp",
+      "hash": "6bdabe1e6f6cea6a05479d42d72355764c10e9abbf344f8130be51c20d5e7a01",
+      "height": 256,
+      "id": "4c1a1beb-e71b-4811-bf0e-5c5016192bda",
+      "kind": "image",
+      "name": "A thornwolf",
+      "type": "image/webp",
+      "width": 256
+    },
+    "596d34a8-cf52-48e5-a8f2-78a986fcfc33": {
+      "data": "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",
+      "file": "media/a-hollow-hound.15cc337d.webp",
+      "hash": "15cc337dc6d4a5ca6565f32b13114f8f91aabedd0d2b0646446aa38cc45d98c5",
+      "height": 256,
+      "id": "596d34a8-cf52-48e5-a8f2-78a986fcfc33",
+      "kind": "image",
+      "name": "A Hollow Hound",
+      "type": "image/webp",
+      "width": 256
+    },
+    "5fe8d064-e28e-4ee3-966e-481da6d0485f": {
+      "data": "UklGRsoJAABXRUJQVlA4IL4JAADwPQCdASoAAQABPmEwlEakIyIhJ1bpiIAMCWVu4XEeABl8CkwHzt/g8xx7eBzz15MvVjtwfMZ5rn/N/YD3mf437QPjA88j2W/Qw6XrIXvSnZ75V2PdvbsllbQ7/kB6V6bPGT6PGlj9s9EAn1cMNuqryfSD4ALcMNXrAV9IaL8c4StrtHDDbqqg4ugnOU/iAymB0VXk3xdjN1VdJs9jZPl5lRKsca0WU4E7+nHzLfIaGAGPy/RBJ16ggoigj2MDaKN3tldVWcArrjmi0Fx89XwP72W9fxHGutlhS4P+HlaP8w7MXBip0dUGzW67XLc6sq54TFjKW7qDxLycUQQYLVspTK98rhnOsx4YILnkYYrAjwa1XGBIUdhH8kqmvI1YAHaYIpU6aTu8iZFw6C2K9FFYXx60qZPfZh31X+X1CF5YI+jTSr5WM8dxznNC+9EHZO3NdcMyufdnB8AFpQNc45qKchvvslZoZRUJNcr9DxaAYzim1IPgAs+M28l2ox7rTgchacdYDQFuGArwgQ73xlX3lDSkel6Iz6u83wRtTC4geE3DCfwCdMCudVTfm5MkwG6cphEZ/tefs9K8334dWmYnnSNX/SCyinpB0xEG2JSu8BDnHtZXJtqr6qW1Ns7jb6Y4AW4YaU7sw032pqC5lCmLVwmNckrqfoAA/u9LBkxBO0cWh+6AAAABGWzcT75tdLvmGKO//hgf74VHE5U/rn2iiyNBqUeGuquVqQyuwbeoNfRxHkvwgGkHKPGiHDehaqnbkZfKaCNz3gfU4SJh0d5d8v4Ot1jq2LJ6ny3w9v8RyPqsyIFlJdESX4crhU3otIry+diErkY4tCx3IAadIkcpdyOqsVFvjlzLvQbkNMFrl74BEpyMhujRD/PuKvd6s/1c493Q1qocIZIxPn36pWkJv9QZq/4Z1ak//oey2bRNzzqnZ3XpzZbOU/WZssBBhLurV41JDQLeqkxCG8pDDj6j4P7ZdT3U04pWH8cCd0n6RuMzQW125WfS6jePYnMULQJvZEls30wIwHlUmSX/eRh+v+1X5rMIrEeLkYQa2xrEu7KC9AfWn0eCiwEHXFVeqc3n+afyg8e8ZuErpTOagNthI0Lgri3PQQlGz+NmJLlwA/DuFPmMpJA9PRgfkzCW6h2ZaS16g3quABEigdaAWe6xmz9nNpBr+mJ3Ylpgg0ewNpDzTvezEx97t/AAa4UJ0j/jiyhhJ2yYMvq8TCvVnWwZ5sI2X3ik2Vn/Kx2n4vQMKusxXwIHDrBHw702IThdflFd3h/C/+7bu3j2/plQmjYpxsxOwAjIUC3MJP+DfVd8yFQ45Wsfb74S57HCkv0N7QyBYTLWqwwabI5v0Opllm9/chwL3Db6NCqxFDd9S/NGLj2iZD+2KJ2VWBU6jsdW39bt5JzeOdHVysWN5yJ92hYFGThF9rtj1McIXwNoR3l16WQ/jvJqQYLpLPQOapJVIJJqfzmUvQ+EoXBDBFOdxMhSUwC5dRlocXt6nfhuBwKCfarEBJm4vH8ljnJe498mCsY3zaqsCDttGgOTTEfTupSt6lt0e54KIAOtSw/7rZ2jecvfDkNDkUBqDSG0GnCpo1bOyxks4ohUTkhw5KDSN9TzlKWhm3Z/t26XMvvuNdHjzydjxkSCcpB04VFp7hyIA8ohmDl58S6U4YjozPWX1I4s00c+MCCEzSAfqb4X/vANkVT8EvFK7b6U0SF9NazQIajCpr1I1Tmw2ULfGz7oqyH7wxnTFanpc6lx2092ci7swkzzo6j3ASqK9Id5m7PjT/X1qH/jckrlGRscoFN+pb6nfcYSt4jBOyLjYPytg0DtR+1nYt7yQUzwdbetbBqUtRJ8OG9cLyyAa1hjLkmXlpAEwT7Ot1eajytNSoiUrsyo8+WkHAT1nUnw4t4QrlVtZhnkZlJYH1Gxxl5bEgt8FEn7ZHAtrN2fMCkKVSfuvof2D3ZQyDqlWfb7+CDuSRYi3wHyLP3ElYbJfuY95YbLEYA3/gNMRrssSee7zrVNDR2Gn/aD03T0cMYFayr7HSU5W1cQU5SvSHuJTzsbpY0NKeKIOUZVoaUTStW9il/86DcUg35NVGoIF0vtB9f0SU+8q3i6Z6qvZp3lkGhJnHgSSrh+4/wSsY2jTdebneJymBCYmWesgnSihiNOPGYmcbEosTp7WHZAAdQXz9R6NECr0Hetm5GrIRUrS01sAFuF4AesLW4nzLDK9sOxdK+R2oMPjcy9dKFtNAb2S8JzYC7FiTQXfVUXeCgf9Q8/R/9r3en6jo6/Msc8xd7syvbi/94nyBUsKBlQDqM1kRYg+eAWBzBWQ/6PrXoKySJcZ6Nrfz1+q+0yHjLMxo1h71HCbyizVFSIuFZjLdNNYMdFqZi16QJhw/QNSwjTKAVMfcsACh3PO7dIQFjH39zJOQKFPe6zTN9p4+6j42bPKPJSRoBLU83yeER+f0Ns/l3Z/EzTAoTy4N8quln8rc27YHVdia4lTrJ3/2QX4N0dBXqnI+gPBhVxepvFm3BCNj6nGTGru1DstAY8Lzj+3OEWm6RK4ZDh8mABhg9WYiuwYOCN6KY5RZ7oiAGXCEVAEhl+3Br/q00QwBY9A2coKMZ3+igrh+z4kJQFlgj9bsLHuiJh182DJznnTULDX7Frvmm49gdf4zonL8gjyAfOb2gDCF20bn8QazlUY2kserxiA1GDAG90EJV5zr2vYkob2turPqIZRLt8z5yTDSsCMTlYEWrLRlhgq21heYSz9cZWh7PevrOmuRAFxQls+KAstZT7dluqw53ygScOgayBAMd94OEkyFSxVIFrRz1tiENEi8J8nDp/R23ef6xC3HnBJl7jQuxsJ6OnLeiAWFXcIHyHTvSDH3Bef0gyoqXMqjvKnlSzWwdRxXg5GgpTNQpS1Uiba6OTqwNo31LWN8bwiHMr5xoejB9hmFv2q5VMu4Bc3xQwSO7ma7kjrEF9rBqzmkG930NmLuvu8rF1GmqoJepohG2IN7kU88p37m33xQz0J6PZQFZI8MczOabTgKkrexaYKwOzG9S6smVf0jl34DamvyUiDJHaAxyrilhD/D8+ftNoPwkvF11OyChlkjKedZNnaCkbwZ3w7H1nUD4he2qH2vrPUgYSYhpXK/25pMiIvwqlkQgbIiuiMQCX2zNJj/V3nthIaymSEn7M8Igw0Eyr+fP7TRADxmgW0NRTFAAPVQAsQGMZNz9qACrTAEb4tWC8HKbNMOb5/j0SUQSTfpgAOS3IZlfTH8l3fT3JKcnK9/D8NhZq6CxpSIp1TyrsEHNElXwEL8LjpvELRD3ij+29XZeAAAAA",
+      "file": "media/wren-lantern-raised.7ac58ca2.webp",
+      "hash": "7ac58ca25633995365c3abbf74da1356afdf667d14dee3df4e37b474a00b4fb4",
+      "height": 256,
+      "id": "5fe8d064-e28e-4ee3-966e-481da6d0485f",
+      "kind": "image",
+      "name": "Wren, lantern raised",
+      "type": "image/webp",
+      "width": 256
+    },
+    "8a06492c-6ba3-4fb9-93dc-3c3ae799acf2": {
+      "data": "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",
+      "file": "media/captain-maren.53272550.webp",
+      "hash": "53272550f8453334f08a3f8b9dd06d064ddffc717e316bceed6fed4acfdc1278",
+      "height": 256,
+      "id": "8a06492c-6ba3-4fb9-93dc-3c3ae799acf2",
+      "kind": "image",
+      "name": "Captain Maren",
+      "type": "image/webp",
+      "width": 256
+    },
+    "fa73e9be-8e0b-4794-b11a-535013a6a801": {
+      "data": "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",
+      "file": "media/old-tamsin-at-the-ferry.6a5639fb.webp",
+      "hash": "6a5639fb82437f14d5d7199bae952ab01798dbcea61f345f0d8f9838d8050143",
+      "height": 256,
+      "id": "fa73e9be-8e0b-4794-b11a-535013a6a801",
+      "kind": "image",
+      "name": "Old Tamsin at the ferry",
+      "type": "image/webp",
+      "width": 256
+    }
+  },
+  "meta": {
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "description": "A short gamebook. Carry a warning through a haunted forest to Greyford Tower before dawn. Shows a skill chosen at the start, dice (a hit chance in every fight, a roll to wade the river), one Combat flow played from every fight with Play flow, chapters that hand off to the next, Visits counting how often you have been somewhere, frames grouping each scene, and a UK English translation part-way done. Play 1 · The Forest: the other chapters follow on their own.",
+    "id": "296bc30e-4364-48d7-b156-b6bac53d7a0a",
+    "name": "Demo · The Lantern Road"
+  },
+  "scenarios": {
+    "14e7a943-886d-4f2c-b748-3ab3c3d57ff2": {
+      "id": "14e7a943-886d-4f2c-b748-3ab3c3d57ff2",
+      "name": "Worn out",
+      "order": 0,
+      "setup": "Scout.Endurance = 4"
+    }
+  },
+  "schemaVersion": 10,
+  "state": {
+    "relationships": {},
+    "rules": {},
+    "time": {
+      "dayStart": 300,
+      "enabled": false,
+      "phases": {
+        "6bab262b-b6f5-4278-9b90-005e692b0223": {
+          "id": "6bab262b-b6f5-4278-9b90-005e692b0223",
+          "label": "Dusk",
+          "minutes": 120,
+          "order": 2,
+          "technicalName": "Dusk"
+        },
+        "7a7278b2-dcf2-49a5-bc94-9598a09394ee": {
+          "id": "7a7278b2-dcf2-49a5-bc94-9598a09394ee",
+          "label": "Night",
+          "minutes": 540,
+          "order": 3,
+          "technicalName": "Night"
+        },
+        "cb32062f-e138-452d-9496-ac11651286c4": {
+          "id": "cb32062f-e138-452d-9496-ac11651286c4",
+          "label": "Dawn",
+          "minutes": 120,
+          "order": 0,
+          "technicalName": "Dawn"
+        },
+        "d4ec826d-8a39-402f-b4f7-efd38dd5c4f5": {
+          "id": "d4ec826d-8a39-402f-b4f7-efd38dd5c4f5",
+          "label": "Day",
+          "minutes": 660,
+          "order": 1,
+          "technicalName": "Day"
+        }
+      },
+      "speakingRate": 150,
+      "startDay": 1,
+      "startPhaseId": "cb32062f-e138-452d-9496-ac11651286c4"
+    },
+    "variables": {
+      "142e4832-1a60-42f5-9de2-c55cbba4d6d8": {
+        "defaultValue": 12,
+        "description": "Your strength. Fights, thorns and the river take it; rest and herbs give it back. At 0, your journey ends.",
+        "id": "142e4832-1a60-42f5-9de2-c55cbba4d6d8",
+        "integer": true,
+        "max": 12,
+        "min": 0,
+        "name": "Endurance",
+        "namespace": "Scout",
+        "order": 0,
+        "showInPlay": true,
+        "technicalName": "Endurance",
+        "type": "number"
+      },
+      "2a92a708-8d8a-4360-9dc4-2d65db25cec6": {
+        "defaultValue": 0,
+        "description": "Time lost on the way. At 2 or more, dawn beats you to the tower.",
+        "id": "2a92a708-8d8a-4360-9dc4-2d65db25cec6",
+        "integer": true,
+        "min": 0,
+        "name": "Delay",
+        "namespace": "Road",
+        "order": 20,
+        "showInPlay": true,
+        "technicalName": "Delay",
+        "type": "number"
+      },
+      "31baa1da-608a-4fc3-890c-2a2e970f983e": {
+        "defaultValue": false,
+        "description": "",
+        "id": "31baa1da-608a-4fc3-890c-2a2e970f983e",
+        "name": "Healing",
+        "namespace": "Skill",
+        "order": 11,
+        "technicalName": "Healing",
+        "type": "boolean"
+      },
+      "399bfb90-c3a3-472f-8ee8-e1212b41da56": {
+        "defaultValue": 0,
+        "description": "Blows still needed to drive the foe off.",
+        "id": "399bfb90-c3a3-472f-8ee8-e1212b41da56",
+        "integer": true,
+        "min": 0,
+        "name": "Foe Hits",
+        "namespace": "Combat",
+        "order": 31,
+        "technicalName": "FoeHits",
+        "type": "number"
+      },
+      "3b499a31-04dc-48bf-9626-f5c81892e4f3": {
+        "defaultValue": true,
+        "description": "The Captain’s sealed letter. The river can take it.",
+        "id": "3b499a31-04dc-48bf-9626-f5c81892e4f3",
+        "name": "Has Letter",
+        "namespace": "Scout",
+        "order": 2,
+        "technicalName": "HasLetter",
+        "type": "boolean"
+      },
+      "62ba181e-1081-455c-8222-209c3342697b": {
+        "defaultValue": 0,
+        "description": "Yarrow, for tea or for paying a ferrywoman.",
+        "id": "62ba181e-1081-455c-8222-209c3342697b",
+        "integer": true,
+        "min": 0,
+        "name": "Herbs",
+        "namespace": "Scout",
+        "order": 1,
+        "showInPlay": true,
+        "technicalName": "Herbs",
+        "type": "number"
+      },
+      "6bd0a622-d246-4737-8c69-61ef3858ab7e": {
+        "defaultValue": null,
+        "description": "Who you are fighting: set just before Play flow runs Combat.",
+        "id": "6bd0a622-d246-4737-8c69-61ef3858ab7e",
+        "name": "Foe",
+        "namespace": "Combat",
+        "order": 30,
+        "referenceTemplateId": "c61fd387-9f06-4fc9-9faf-9532d326e2f3",
+        "technicalName": "Foe",
+        "type": "reference"
+      },
+      "aa741bcf-5123-43b4-bbb7-72655b32e358": {
+        "defaultValue": 0,
+        "description": "Your roll at the ford, 1 to 6.",
+        "id": "aa741bcf-5123-43b4-bbb7-72655b32e358",
+        "integer": true,
+        "max": 6,
+        "min": 0,
+        "name": "Footing",
+        "namespace": "Road",
+        "order": 21,
+        "technicalName": "Footing",
+        "type": "number"
+      },
+      "ae6f8ea5-ddda-48a9-8df0-a1580b5bdec1": {
+        "defaultValue": false,
+        "description": "",
+        "id": "ae6f8ea5-ddda-48a9-8df0-a1580b5bdec1",
+        "name": "Sixth Sense",
+        "namespace": "Skill",
+        "order": 13,
+        "technicalName": "SixthSense",
+        "type": "boolean"
+      },
+      "d030ece4-0626-4fbd-815b-03a674687a3b": {
+        "defaultValue": false,
+        "description": "",
+        "id": "d030ece4-0626-4fbd-815b-03a674687a3b",
+        "name": "Stealth",
+        "namespace": "Skill",
+        "order": 12,
+        "technicalName": "Stealth",
+        "type": "boolean"
+      },
+      "dca6b3c5-99fa-4434-bf5b-846f832a32fe": {
+        "defaultValue": false,
+        "description": "",
+        "id": "dca6b3c5-99fa-4434-bf5b-846f832a32fe",
+        "name": "Swordcraft",
+        "namespace": "Skill",
+        "order": 14,
+        "technicalName": "Swordcraft",
+        "type": "boolean"
+      },
+      "e710e583-4a81-452d-9342-c453810202e5": {
+        "defaultValue": false,
+        "description": "",
+        "id": "e710e583-4a81-452d-9342-c453810202e5",
+        "name": "Tracking",
+        "namespace": "Skill",
+        "order": 10,
+        "technicalName": "Tracking",
+        "type": "boolean"
+      }
+    }
+  },
+  "templates": {
+    "769a6042-8d4e-493e-ac19-2c497d1df3de": {
+      "color": "#f59e0b",
+      "description": "",
+      "folderId": null,
+      "icon": "user",
+      "id": "769a6042-8d4e-493e-ac19-2c497d1df3de",
+      "name": "Character",
+      "order": 0,
+      "properties": {
+        "a4a08b60-c02b-4c51-a699-2797b4f3b0d2": {
+          "description": "Shown in the game’s character list, so it is translated (see the Translatable switch).",
+          "id": "a4a08b60-c02b-4c51-a699-2797b4f3b0d2",
+          "name": "Bio",
+          "order": 0,
+          "technicalName": "Bio",
+          "translatable": true,
+          "type": "longText"
+        }
+      },
+      "technicalName": "Character"
+    },
+    "c61fd387-9f06-4fc9-9faf-9532d326e2f3": {
+      "color": "#a78bfa",
+      "description": "",
+      "folderId": null,
+      "icon": "skull",
+      "id": "c61fd387-9f06-4fc9-9faf-9532d326e2f3",
+      "name": "Foe",
+      "order": 1,
+      "properties": {
+        "240dc238-a18b-48c1-ae19-0c925843d924": {
+          "description": "",
+          "id": "240dc238-a18b-48c1-ae19-0c925843d924",
+          "name": "Lore",
+          "order": 1,
+          "technicalName": "Lore",
+          "type": "longText"
+        },
+        "f3490718-d044-450e-9f1a-6415ea9c994f": {
+          "defaultValue": 1,
+          "description": "How many blows it takes to drive it off.",
+          "id": "f3490718-d044-450e-9f1a-6415ea9c994f",
+          "integer": true,
+          "max": 5,
+          "min": 1,
+          "name": "Hits",
+          "order": 0,
+          "technicalName": "Hits",
+          "type": "number"
+        }
+      },
+      "technicalName": "Foe"
+    }
+  },
+  "tests": {
+    "6c414625-bd2c-44d5-a7c6-635bedbdb2e5": {
+      "allEnd": true,
+      "allReached": true,
+      "checks": "Scout.Endurance >= 0\nScout.Endurance <= 12",
+      "flowId": "26a73125-93ae-4a00-ad93-18ce56b4b8e6",
+      "id": "6c414625-bd2c-44d5-a7c6-635bedbdb2e5",
+      "kind": "explore",
+      "name": "Every road ends, and every ending can happen",
+      "order": 0,
+      "reach": [
+        "164014f2-0ea8-49d7-a88a-d54bf84b2541",
+        "619e74f6-3cb9-4da1-be65-ee95b3de1488",
+        "b9e55767-9786-4f94-b714-6e18f3c02f4f",
+        "d9e1f941-1170-4cad-92d2-9af2a68ff3f0"
+      ],
+      "scenarioId": null
+    },
+    "8f30691f-5ab3-4edc-a57b-c431c307ffd1": {
+      "checks": "not Scout.HasLetter\nScout.Endurance == 9",
+      "ends": true,
+      "flowId": "26a73125-93ae-4a00-ad93-18ce56b4b8e6",
+      "id": "8f30691f-5ab3-4edc-a57b-c431c307ffd1",
+      "kind": "play",
+      "name": "The river takes the letter: pleading is all that’s left",
+      "order": 2,
+      "route": [
+        {
+          "choose": "71fe6a47-5324-400e-a142-d840304d5e1a"
+        },
+        {
+          "choose": "feef7692-1433-4d75-95c8-873d58b68713"
+        },
+        {
+          "choose": "b67126cc-ba86-46a1-93b7-95be78a68b89"
+        },
+        {
+          "dice": 0
+        },
+        {
+          "choose": "91b37f09-2085-4ba4-9a4a-eb06617ab343"
+        },
+        {
+          "choose": "ce363dcb-79da-441e-a9ec-a229a7328c3f"
+        },
+        {
+          "dice": 0
+        },
+        {
+          "choose": "b67126cc-ba86-46a1-93b7-95be78a68b89"
+        },
+        {
+          "dice": 0
+        },
+        {
+          "choose": "b67126cc-ba86-46a1-93b7-95be78a68b89"
+        },
+        {
+          "dice": 0
+        }
+      ],
+      "scenarioId": null,
+      "stopsAt": "164014f2-0ea8-49d7-a88a-d54bf84b2541"
+    },
+    "ba0fc3b4-dccc-4f29-8f9a-657db03f764d": {
+      "allEnd": true,
+      "checks": "",
+      "flowId": "26a73125-93ae-4a00-ad93-18ce56b4b8e6",
+      "id": "ba0fc3b4-dccc-4f29-8f9a-657db03f764d",
+      "kind": "explore",
+      "name": "Worn out: the lantern can go out",
+      "order": 3,
+      "reach": [
+        "619e74f6-3cb9-4da1-be65-ee95b3de1488"
+      ],
+      "scenarioId": "14e7a943-886d-4f2c-b748-3ab3c3d57ff2"
+    },
+    "f84f7c94-2283-4c16-9b66-ff597697d07e": {
+      "checks": "Scout.Endurance == 12\nScout.Herbs == 0\nRoad.Delay == 0\nSeen.TamsinTalk",
+      "ends": true,
+      "flowId": "26a73125-93ae-4a00-ad93-18ce56b4b8e6",
+      "id": "f84f7c94-2283-4c16-9b66-ff597697d07e",
+      "kind": "play",
+      "name": "By the book: Tracking, the ferry, two good blows, the letter",
+      "order": 1,
+      "route": [
+        {
+          "choose": "081ef1d4-fdd5-4491-bc8b-2d4302e16b65"
+        },
+        {
+          "choose": "c1fcaf72-619d-44eb-aa81-d4e3dc83fbd8"
+        },
+        {
+          "choose": "91b37f09-2085-4ba4-9a4a-eb06617ab343"
+        },
+        {
+          "choose": "95bea857-2b92-44fe-9a0f-4ca54d7245f5"
+        },
+        {
+          "choose": "b67126cc-ba86-46a1-93b7-95be78a68b89"
+        },
+        {
+          "dice": 0
+        },
+        {
+          "choose": "b67126cc-ba86-46a1-93b7-95be78a68b89"
+        },
+        {
+          "dice": 0
+        },
+        {
+          "choose": "5956dfa5-e3df-44a2-89c0-ef3fc0d7ada0"
+        }
+      ],
+      "scenarioId": null,
+      "stopsAt": "b9e55767-9786-4f94-b714-6e18f3c02f4f"
+    }
+  },
+  "translations": {
+    "en-GB": {
+      "entries": {
+        "Brannoc.Bio": {
+          "source": "74f170b7",
+          "state": "final",
+          "text": "Gatewarden of Greyford Tower. Sleeps in his armour, trusts nobody, and is usually right not to."
+        },
+        "F1_FOREST_11b378": {
+          "source": "4569a9e3",
+          "state": "final",
+          "text": "Wren. This letter goes to Brannoc at Greyford Tower, and it goes before dawn. If the beacon isn’t lit by first light, the valley wakes to the Hollow-born at its doors."
+        },
+        "F1_FOREST_7719bb": {
+          "source": "16497ccb",
+          "state": "final",
+          "text": "Dusk on the Lantern Road. Ash drifts between the pines like grey snow."
+        },
+        "F1_FOREST_edafbc": {
+          "source": "99136655",
+          "state": "final",
+          "text": "I will get it there, Captain."
+        },
+        "F2_FORD_3c4caf": {
+          "source": "f616e738",
+          "state": "draft",
+          "text": "Crossing costs a herb, or a story, or a swim. Do me a favour and pick quickly, lantern-bearer."
+        },
+        "F3_WATCHTOWER_d9e1f9": {
+          "source": "030a95de",
+          "state": "final",
+          "text": "By the time you reach the tower, the sky over the hills is the colour of ash. Bells already ring down the valley: they saw the Hollow-born without you. You weren’t wrong. Just late."
+        }
+      }
+    }
+  }
+}

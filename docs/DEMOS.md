@@ -1,6 +1,6 @@
 # Demo projects and their coin matrices
 
-Skein ships with two demos on the Welcome screen (**Try a demo**). Both track the player's
+Skein ships with three demos on the Welcome screen (**Try a demo**). The first two track the player's
 money in one world variable, `Player.Coins`, with **Show in Play** switched on, so the live
 amount sits at the top of the Play panel.
 
@@ -21,7 +21,7 @@ Regenerate the demos with `npm run make:demos`.
 
 ## Pictures
 
-Both demos show portraits and images (Phase 10). The art is original, drawn for the demos
+All three demos show portraits and images (Phase 10). The art is original, drawn for the demos
 as SVG in [`scripts/demo-art`](../scripts/demo-art) and rendered to small 256 px WebP files,
 which `npm run make:demos` embeds in the demo files.
 
@@ -32,6 +32,9 @@ which `npm run make:demos` embeds in the demo files.
   templates leave **Portraits on nodes** off, so theirs show in the explorer and on their
   sheets, never on lines. One picture, an early sketch of the van, isn't on any entity:
   Problems lists it as a note, so **Delete unused** has something to tidy.
+- **The Lantern Road:** Wren, Captain Maren, Old Tamsin and Brannoc have portraits, shown
+  on their lines. The two foes have portraits too, in the explorer and on their sheets (the
+  fight's lines are narration, so no portrait shows on them).
 
 ## The Coffee Order (simple)
 
@@ -112,3 +115,52 @@ budget decision the demo is built around.
 | Hidden in Plain Suds | Sirens, and 2+ coins left to pay the car wash |
 | Close Shave | Sirens, floor it, and Bruno's nerve is 4+ (a pep talk in The Plan) |
 | Caught | Sirens, floor it, and Bruno's nerve is under 4 |
+
+## The Lantern Road (a gamebook)
+
+An original, short gamebook in the spirit of the choose-your-path books with a die and a
+stat sheet. You are Wren, a lantern-bearer of the Watch, carrying a letter to Greyford
+Tower: if the beacon isn't lit by dawn, the valley wakes to the Hollow-born. Play
+**1 · The Forest**; jumps hand off to **2 · The Ford** and **3 · The Watchtower**.
+
+What it shows that the other demos don't:
+
+- **A skill chosen at the start.** Tracking, Healing, Stealth, Sixth Sense or Swordcraft
+  sets a switch (`Skill.Tracking`…) that later choices require.
+- **Dice.** Each round of a fight is a Condition node with `chance(50)`, or `chance(70)`
+  with Swordcraft. Wading the river is `Road.Footing = roll(1, 6)`, then `Road.Footing >= 3`.
+  Play rolls from a seed; Explore tries every outcome and weighs the endings by their odds.
+- **One fight, written once.** **Combat** (under Shared scenes) is played from every fight
+  by a **Play flow** node. Just before it, an instruction sets `Combat.Foe` (a reference to
+  a Foe entity, which `{Combat.Foe}` in a line shows by name) and `Combat.FoeHits`.
+  *Raise the lantern high* requires `not Seen.LanternFlare`: it works once in the whole
+  journey, whichever fight you spend it in.
+- **Chapters that hand off.** A jump with a flow as its target carries on at that flow's
+  start, so Play and Explore follow the whole book from the first chapter.
+- **Visits.** The campfire hub is tagged `Campfire`; what you find there depends on
+  `Visits.Campfire` (0, 1, or 2 and more).
+- **Frames.** Each chapter's scenes (*The Captain's orders*, *The fallen oak*, *The
+  campfire*…) are boxed and labelled.
+- **A translation in progress.** Written in US English, translated into British English:
+  four texts final (including Brannoc's Bio, a Translatable property), one draft, one
+  outdated (translated from an earlier wording of Wren's promise), the rest not yet. *2 ·
+  The Ford* has a 160-character limit.
+
+**Endings** (Explore from 1 · The Forest: 6,799 paths, every one ending)
+
+| Ending | How you get there | Share |
+| --- | --- | --- |
+| The beacon burns | Reach the gate in time and get in: the Captain's letter, Tamsin's password (take the ferry) or Stealth | 37% |
+| Locked out | Reach the gate in time with no way in (the river took the letter, and you waded) | 30% |
+| The lantern goes out | Endurance reaches 0: a lost fight, or a fall in the river when already hurt | 19% |
+| A grey dawn | Lose time twice on the way: the bramble without Stealth, a rest, a long story for Tamsin | 14% |
+
+Shares count every choice as equally likely and dice by their odds.
+
+**Ways across the ford**
+
+| Way | Needs | Cost |
+| --- | --- | --- |
+| Pay with a herb | A herb (Healing starts with one; the deer trail gives one) | The herb. Tamsin tells you the tower password on the way |
+| Tell her a story | You took the old road (`Seen.OldRoad`) | 1 delay. Tamsin tells you the password |
+| Wade across | Nothing | Roll 1–6: on 1 or 2 the river takes 3 Endurance and the letter |

@@ -80,7 +80,7 @@ npm run build      # a static site in dist/, for any web server
 
 ## 🎬 A five-minute tour
 
-The two built-in demos have nothing to do with any particular game, so they're a safe
+The three built-in demos have nothing to do with any particular game, so they're a safe
 place to poke around. Demos open as unsaved copies, so experiment freely, and each one
 shows a short **Things to try** list beside the canvas. **Home** (top
 left) takes you back to the Welcome screen at any time.
@@ -107,18 +107,26 @@ off, then make the getaway. It shows items, trust between characters, a stat tha
 drops at dawn, time phases with rules, and five endings. With 5 coins you can afford
 cat treats **or** a bribe for the guard, but not both.
 
-**4. 🧮 Look under the hood.** Open **State › World variables** to see how `Player.Coins`
+**4. 🏮 The Lantern Road (a gamebook).** A short choose-your-path story in the spirit of the
+classic gamebooks: pick one skill, then carry a warning through a haunted forest to
+Greyford Tower before dawn. Fights roll dice, and every fight plays the same **Combat**
+flow through a **Play flow** node. The river is a roll of a six-sided die, and the chapters
+hand off to each other. Explore from the first chapter walks the whole book and shows the
+odds of each of its four endings. It's also part-translated into UK English: pick
+**British English** in the language switch above the flow.
+
+**5. 🧮 Look under the hood.** Open **State › World variables** to see how `Player.Coins`
 is defined. **Show in Play** is what puts it in the HUD.
 
 <img src="docs/images/state.png" alt="The World variables page with Coins expanded: technical name, starting value 5, namespace Player, the Show in Play switch turned on, and a 0 to 20 range" width="860">
 
-**5. ✍️ Write a few lines.** Select Pip's last line (*Enjoy! See you tomorrow.*) and press
+**6. ✍️ Write a few lines.** Select Pip's last line (*Enjoy! See you tomorrow.*) and press
 **Enter**: a new line appears below for **You**, with the cursor in it. Type, press Enter
 again, and Pip answers. Then switch the flow to **Script** (top right) to read the whole
 conversation as a screenplay. Press **?** for every shortcut.
 
-The full coin matrix for both demos (what's offered at every coin amount) is in
-[docs/DEMOS.md](docs/DEMOS.md).
+The full coin matrix for the Coffee Order and the Heist (what's offered at every coin
+amount), and the Lantern Road's routes and odds, are in [docs/DEMOS.md](docs/DEMOS.md).
 
 ## ✍️ Writing logic
 
@@ -223,7 +231,7 @@ See what's changed recently in the [changelog](CHANGELOG.md).
 | --- | --- |
 | [User guide](docs/GUIDE.md) | Templates, entities, flows, state, the expression language, time, export |
 | [Play and Explore](docs/PLAY.md) | Testing flows, start states, path exploration |
-| [Demos](docs/DEMOS.md) | The two demos, their pictures, and their full choice matrices |
+| [Demos](docs/DEMOS.md) | The three demos, their pictures, choice matrices and the gamebook's routes |
 | [Export format](docs/EXPORT.md) | The game export, and exactly how a story runs |
 | [Architecture](docs/ARCHITECTURE.md) | Code layout, project folders and files, and why they merge cleanly |
 | [Versions](docs/VERSIONING.md) | Editor, project and export versions, and what each one promises |

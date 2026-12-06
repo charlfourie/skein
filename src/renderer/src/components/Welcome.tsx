@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Coffee, FilePlus2, FileWarning, FolderOpen, Gem, LifeBuoy, X } from 'lucide-react'
+import { BookOpen, Coffee, FilePlus2, FileWarning, FolderOpen, Gem, LifeBuoy, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { RecentProject } from '@shared/bridge'
 import { DEMOS, type Demo } from '../demos'
@@ -100,7 +100,7 @@ export function Welcome() {
           <h2 className="mb-2 text-2xs font-semibold uppercase tracking-wider text-faint">Try a demo</h2>
           <div className="grid grid-cols-2 gap-3">
             {DEMOS.map((demo, i) => (
-              <DemoCard key={demo.id} demo={demo} delay={0.15 + i * 0.05} />
+              <DemoCard key={demo.id} demo={demo} delay={0.15 + i * 0.05} wide={i === DEMOS.length - 1 && DEMOS.length % 2 === 1} />
             ))}
           </div>
         </section>
@@ -225,9 +225,9 @@ function ActionCard({
   )
 }
 
-const DEMO_ICONS: Record<string, typeof Coffee> = { 'coffee-order': Coffee, 'museum-heist': Gem }
+const DEMO_ICONS: Record<string, typeof Coffee> = { 'coffee-order': Coffee, 'museum-heist': Gem, 'lantern-road': BookOpen }
 
-function DemoCard({ demo, delay }: { demo: Demo; delay: number }) {
+function DemoCard({ demo, delay, wide }: { demo: Demo; delay: number; wide?: boolean }) {
   const Icon = DEMO_ICONS[demo.id] ?? Gem
   return (
     <motion.button
@@ -238,7 +238,7 @@ function DemoCard({ demo, delay }: { demo: Demo; delay: number }) {
       transition={{ delay, type: 'spring', stiffness: 400, damping: 30 }}
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.98 }}
-      className="group flex flex-col gap-2 rounded-xl border border-dashed border-line bg-panel/50 p-4 text-left transition-colors hover:border-accent/50 hover:bg-raised/70 focus-visible:ring-2 focus-visible:ring-accent/60"
+      className={`${wide ? 'col-span-2 ' : ''}group flex flex-col gap-2 rounded-xl border border-dashed border-line bg-panel/50 p-4 text-left transition-colors hover:border-accent/50 hover:bg-raised/70 focus-visible:ring-2 focus-visible:ring-accent/60`}
     >
       <span className="flex items-center justify-between">
         <Icon size={18} strokeWidth={1.6} className="text-accent transition-transform group-hover:scale-110" />

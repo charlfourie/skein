@@ -4,6 +4,7 @@ import { buildExport } from './export/build'
 import { SkeinStory, SkeinWorld } from './export/runtime'
 import { parseProject } from './parse'
 import { runStoryTests } from './play/storyTests'
+import { sourceTexts, translationStatus } from './translations'
 
 const load = (name: string) => {
   const parsed = parseProject(readFileSync(`src/renderer/src/demos/${name}.skein.json`, 'utf8'))
@@ -13,7 +14,7 @@ const load = (name: string) => {
 }
 
 describe('bundled demos', () => {
-  for (const name of ['coffee-order', 'museum-heist']) {
+  for (const name of ['coffee-order', 'museum-heist', 'lantern-road']) {
     it(`${name} ships with story tests, and they pass`, () => {
       const parsed = parseProject(readFileSync(`src/renderer/src/demos/${name}.skein.json`, 'utf8'))
       if (!parsed.ok) throw new Error(parsed.error)
@@ -30,6 +31,23 @@ describe('bundled demos', () => {
       expect(file.state.variables['Player.Coins'].hud).toBe(true)
     })
   }
+
+  it('the Lantern Road: one Combat flow for every fight, chapters that hand off, and a translation part-way done', () => {
+    const parsed = parseProject(readFileSync('src/renderer/src/demos/lantern-road.skein.json', 'utf8'))
+    if (!parsed.ok) throw new Error(parsed.error)
+    const p = parsed.project
+    const { file, problems } = buildExport(p)
+    expect(problems).toEqual([])
+    expect(file.state.variables['Scout.Endurance'].hud).toBe(true)
+    const combat = Object.values(file.flows).find((f) => f.name === 'Combat')!
+    const calls = Object.values(file.flows).flatMap((f) => Object.values(f.nodes)).filter((n) => n.type === 'call')
+    expect(calls.length).toBe(2)
+    expect(calls.every((n) => n.type === 'call' && n.flow === combat.id)).toBe(true)
+    const handOffs = Object.values(file.flows).flatMap((f) => Object.values(f.nodes)).filter((n) => n.type === 'jump' && n.jumpFlow)
+    expect(handOffs).toHaveLength(2)
+    const states = [...sourceTexts(p).keys()].map((k) => translationStatus(p, 'en-GB', k))
+    expect(new Set(states)).toEqual(new Set(['final', 'draft', 'outdated', 'missing']))
+  })
 
   it('offers the whole coffee menu, and says so when you come up short', () => {
     const { file } = load('coffee-order')

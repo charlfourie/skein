@@ -58,8 +58,8 @@ npm run preview    # serve the build locally
 
 The site has two pages. The **front page** at `/` (`web/index.html`, with its CSS and
 fonts in `web/landing/`) says what Skein is, in plain HTML and CSS with none of the
-editor's code. The **editor** is at `/app/` (`web/app/index.html`). `/app/?demo=coffee-order`
-or `?demo=museum-heist` opens a demo straight away; the front page links to both.
+editor's code. The **editor** is at `/app/` (`web/app/index.html`). `/app/?demo=coffee-order`,
+`?demo=museum-heist` or `?demo=lantern-road` opens a demo straight away; the front page links to all three.
 
 `src/renderer/src/web/browserApi.ts` is the bridge between the editor and the browser
 (files, Recent, shortcuts); `src/renderer/src/web/main.tsx` installs it and starts the editor.

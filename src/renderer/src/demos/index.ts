@@ -1,5 +1,6 @@
 import coffeeOrder from './coffee-order.skein.json?raw'
 import museumHeist from './museum-heist.skein.json?raw'
+import lanternRoad from './lantern-road.skein.json?raw'
 
 /**
  * Demo projects bundled with the app, shown on the Welcome screen.
@@ -8,7 +9,7 @@ import museumHeist from './museum-heist.skein.json?raw'
 export interface Demo {
   id: string
   title: string
-  level: 'Simple' | 'Advanced'
+  level: 'Simple' | 'Advanced' | 'Gamebook'
   blurb: string
   /** A few things worth trying, shown beside the canvas while the demo is open. */
   tryThis: string[]
@@ -51,5 +52,22 @@ export const DEMOS: readonly Demo[] = [
       'Try to break it! Odd wording, dead ends, anything that feels off.'
     ],
     text: museumHeist
+  },
+  {
+    id: 'lantern-road',
+    title: 'The Lantern Road',
+    level: 'Gamebook',
+    blurb: 'A short gamebook: pick a skill, roll dice in fights and at the river, and race dawn to the tower. Four endings, part-translated into UK English.',
+    tryThis: [
+      'Play “1 · The Forest” and pick a skill. The other chapters follow on their own (jumps hand off to the next flow).',
+      'Fights roll dice: Strike hits 50% of the time, or 70% with Swordcraft. Endurance is at the top of the Play panel.',
+      'Every fight plays the one “Combat” flow, through a Play flow node. Open it: it’s written once.',
+      'Explore all paths from “1 · The Forest”: it follows the whole book, and shows the odds of each ending.',
+      'Come back to the campfire a few times: Visits.Campfire changes what you find there.',
+      'Switch the language (above the flow) to British English: a few lines are done, one is a draft, one is outdated, the rest are waiting.',
+      '“2 · The Ford” has a 160-character limit (its inspector). Try writing a long translation.',
+      'Try to break it! Odd wording, dead ends, anything that feels off.'
+    ],
+    text: lanternRoad
   }
 ]

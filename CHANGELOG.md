@@ -34,6 +34,14 @@ In progress on `next`. Project format 10 (see [VERSIONING.md](docs/VERSIONING.md
   final** and **Back to draft** set where a translation stands.
 - **Character limits.** A flow can set the most characters a line or choice may have, and
   a line its own. Lengths show against the limit; translations over it are flagged.
+- **A third demo: The Lantern Road**, a short original gamebook. Pick a skill, then carry
+  a warning to Greyford Tower before dawn. It shows what the other two don't: dice (a hit
+  chance each round of a fight, a d6 to wade the river), one Combat flow played from every
+  fight with Play flow, chapters that hand off to each other, `Visits` at a campfire,
+  frames around each scene, and a UK English translation part-way done (final, draft,
+  outdated and untranslated lines, a Translatable Bio, a character limit). Four endings;
+  Explore from the first chapter walks the whole book. On the Welcome screen and the front
+  page.
 - **The demos are written in US English** (`en-US`), ready for a UK English translation.
 
 ## 2026-12-06 · 0.10.2 · Demo fix
