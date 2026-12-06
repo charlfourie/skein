@@ -54,7 +54,11 @@ const MIGRATIONS: Record<number, (raw: Record<string, unknown>) => Record<string
   7: migrateV7toV8,
   // v8 → v9: a media library (`media`) and portraits and images on entities
   // (`portraitId`, `portraitFocus`, `imageIds`). Older files have none.
-  8: (raw) => raw
+  8: (raw) => raw,
+  // v9 → v10: languages (`languages`: the source language, defaulting to
+  // English, and no targets) and translations (`translations`), plus
+  // `translatable` on text properties. Older files have no translations.
+  9: (raw) => raw
 }
 
 function migrateV7toV8(raw: Record<string, unknown>): Record<string, unknown> {
@@ -574,6 +578,21 @@ export function repairIntegrity(project: Project): string[] {
       t.id = key
     }
   }
+
+  // Languages: targets listed once each, never the source; translations only under real language tags.
+  const langs = project.languages
+  const targets = [...new Set(langs.targets)].filter((t) => t !== langs.source)
+  if (targets.length !== langs.targets.length) {
+    repairs.push('The list of languages had a duplicate (or the source language listed as a translation); tidied.')
+    langs.targets = targets
+  }
+  for (const language of Object.keys(project.translations ?? {})) {
+    if (!/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(language)) {
+      repairs.push(`Translations filed under "${language}", which isn't a language tag, were left out.`)
+      delete project.translations![language]
+    }
+  }
+  if (project.translations && !Object.keys(project.translations).length) delete project.translations
 
   return repairs
 }

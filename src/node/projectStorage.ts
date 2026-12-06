@@ -1,7 +1,7 @@
 import { promises as fs } from 'fs'
 import { join } from 'path'
 import { MEDIA_DIR, base64Size, base64ToBytes, bytesToBase64 } from '../shared/media'
-import { FLOWS_DIR, PROJECT_FILE, isMediaPath, planWrite, splitProject, type ProjectFiles } from '../shared/projectFiles'
+import { FLOWS_DIR, PROJECT_FILE, TRANSLATIONS_DIR, isMediaPath, isTranslationPath, planWrite, splitProject, type ProjectFiles } from '../shared/projectFiles'
 import type { Project } from '../shared/schema'
 import { hashText, readTextFile, writeFileAtomic } from './storage'
 
@@ -25,6 +25,10 @@ export async function readProjectFolder(dir: string, options: { media?: 'content
   for (const name of await listDir(join(dir, FLOWS_DIR))) {
     if (name.startsWith('.') || !name.toLowerCase().endsWith('.json')) continue
     files[`${FLOWS_DIR}/${name}`] = await readTextFile(join(dir, FLOWS_DIR, name))
+  }
+  for (const name of await listDir(join(dir, TRANSLATIONS_DIR))) {
+    if (name.startsWith('.') || !name.toLowerCase().endsWith('.json')) continue
+    files[`${TRANSLATIONS_DIR}/${name}`] = await readTextFile(join(dir, TRANSLATIONS_DIR, name))
   }
   for (const name of await listDir(join(dir, MEDIA_DIR))) {
     if (name.startsWith('.') || name.endsWith('.tmp')) continue
@@ -64,6 +68,7 @@ export async function writeProjectFolder(
   }
   const { write, remove } = planWrite(next, existing, options.pruneMedia)
   if (Object.keys(write).some(isMediaPath)) await fs.mkdir(join(dir, MEDIA_DIR), { recursive: true })
+  if (Object.keys(write).some(isTranslationPath)) await fs.mkdir(join(dir, TRANSLATIONS_DIR), { recursive: true })
   // Flows and media first, project.json last.
   const order = Object.keys(write).sort((a, b) => (a === PROJECT_FILE ? 1 : b === PROJECT_FILE ? -1 : a < b ? -1 : 1))
   for (const path of order) await writeFileAtomic(join(dir, ...path.split('/')), isMediaPath(path) ? base64ToBytes(write[path]) : write[path])
@@ -76,7 +81,7 @@ export async function writeProjectFolder(
 export async function folderIsUsable(dir: string): Promise<boolean> {
   try {
     const entries = await fs.readdir(dir)
-    return entries.filter((e) => !e.startsWith('.')).every((e) => e === PROJECT_FILE || e === FLOWS_DIR || e === MEDIA_DIR)
+    return entries.filter((e) => !e.startsWith('.')).every((e) => e === PROJECT_FILE || e === FLOWS_DIR || e === MEDIA_DIR || e === TRANSLATIONS_DIR)
   } catch (err) {
     return (err as NodeJS.ErrnoException).code === 'ENOENT'
   }

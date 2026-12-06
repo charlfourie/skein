@@ -2,6 +2,21 @@
 
 What's new in Skein, newest first. Dates are when the work landed on `main`.
 
+## Unreleased · 0.11.0 · Phase 11a: translating in Skein
+
+In progress on `next`. Project format 10 (see [VERSIONING.md](docs/VERSIONING.md)).
+
+### Added
+- **Languages and translations, in the project format.** A project now has a source
+  language (English unless you say otherwise) and can list languages it's translated into.
+  Translations are kept per language: in a project folder, one file each in
+  `translations/` (`translations/en-GB.json`), so translators and writers rarely edit the
+  same file. Each translation is filed under its line's ID (or `Pip.name` for a
+  character's name) and remembers the source it was made from, so a line edited after
+  translating shows as outdated. Text properties can be marked translatable. The editor
+  for all this comes next. Older projects open unchanged.
+- **The demos are written in US English** (`en-US`), ready for a UK English translation.
+
 ## 2026-12-06 · 0.10.1 · Voice preview and review notes
 
 No format changes: projects and exports are the same as 0.10.0.

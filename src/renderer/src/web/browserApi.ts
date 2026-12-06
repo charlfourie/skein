@@ -9,7 +9,7 @@ import type {
   WriteResult
 } from '@shared/bridge'
 import { MEDIA_DIR, base64Size, base64ToBytes, bytesToBase64 } from '@shared/media'
-import { FLOWS_DIR, FOLDER_SUFFIX, PROJECT_FILE, isFolderProjectPath, isMediaPath, planWrite, splitProject, type ProjectFiles } from '@shared/projectFiles'
+import { FLOWS_DIR, FOLDER_SUFFIX, PROJECT_FILE, TRANSLATIONS_DIR, isFolderProjectPath, isMediaPath, isTranslationPath, planWrite, splitProject, type ProjectFiles } from '@shared/projectFiles'
 import { serializeProject } from '@shared/serialize'
 
 /**
@@ -222,6 +222,11 @@ async function readFolder(dir: FsDirHandle, options: { media?: 'contents' | 'nam
     files[`${FLOWS_DIR}/${entry.name}`] = await file.text()
     stamp.push(`${entry.name}:${file.lastModified}`)
   }
+  for (const entry of await filesIn(await subfolder(dir, TRANSLATIONS_DIR), (n) => n.toLowerCase().endsWith('.json'))) {
+    const file = await entry.getFile()
+    files[`${TRANSLATIONS_DIR}/${entry.name}`] = await file.text()
+    stamp.push(`${TRANSLATIONS_DIR}/${entry.name}:${file.lastModified}`)
+  }
   for (const entry of await filesIn(await subfolder(dir, MEDIA_DIR), (n) => !n.endsWith('.crswap'))) {
     files[`${MEDIA_DIR}/${entry.name}`] = options.media === 'names' ? '' : bytesToBase64(new Uint8Array(await (await entry.getFile()).arrayBuffer()))
     stamp.push(`${MEDIA_DIR}/${entry.name}`)
@@ -241,11 +246,12 @@ async function writeFolder(key: string, dir: FsDirHandle, files: ProjectFiles, p
     const { write, remove } = planWrite(files, existing, pruneMedia)
     const flows = await dir.getDirectoryHandle(FLOWS_DIR, { create: true })
     const media = Object.keys(write).some(isMediaPath) ? await dir.getDirectoryHandle(MEDIA_DIR, { create: true }) : null
+    const translations = Object.keys(write).some(isTranslationPath) || remove.some(isTranslationPath) ? await dir.getDirectoryHandle(TRANSLATIONS_DIR, { create: true }) : null
     // project.json last, so a save that stops part-way never points at flows or images it doesn't have.
     const order = Object.keys(write).sort((a, b) => (a === PROJECT_FILE ? 1 : b === PROJECT_FILE ? -1 : a < b ? -1 : 1))
     for (const path of order) {
       const inMedia = isMediaPath(path)
-      const target = path === PROJECT_FILE ? dir : inMedia ? media! : flows
+      const target = path === PROJECT_FILE ? dir : inMedia ? media! : isTranslationPath(path) ? translations! : flows
       const handle = await target.getFileHandle(path === PROJECT_FILE ? PROJECT_FILE : path.slice(path.indexOf('/') + 1), { create: true })
       const writable = await handle.createWritable()
       await writable.write(inMedia ? base64ToBytes(write[path]) : write[path])
@@ -258,6 +264,7 @@ async function writeFolder(key: string, dir: FsDirHandle, files: ProjectFiles, p
           .then((m) => m.removeEntry(path.slice(MEDIA_DIR.length + 1)))
           .catch(() => undefined)
       }
+      else if (isTranslationPath(path)) await translations!.removeEntry(path.slice(TRANSLATIONS_DIR.length + 1)).catch(() => undefined)
       else await flows.removeEntry(path.slice(FLOWS_DIR.length + 1)).catch(() => undefined)
     }
     folderStamps.set(key, (await readFolder(dir, { media: 'names' })).stamp)
@@ -490,7 +497,7 @@ export const browserApi: SkeinApi = {
         if (parent.name.toLowerCase().endsWith(FOLDER_SUFFIX)) dir = parent // picked an existing project folder
         else dir = await parent.getDirectoryHandle(`${base}${FOLDER_SUFFIX}`, { create: true })
         for await (const entry of dir.values()) {
-          if (entry.name.startsWith('.') || entry.name === PROJECT_FILE || entry.name === FLOWS_DIR || entry.name === MEDIA_DIR) continue
+          if (entry.name.startsWith('.') || entry.name === PROJECT_FILE || entry.name === FLOWS_DIR || entry.name === MEDIA_DIR || entry.name === TRANSLATIONS_DIR) continue
           throw new Error(`${dir.name} already holds other files. Choose a new name, or an existing Skein project folder.`)
         }
         const key = folderKey(dir)

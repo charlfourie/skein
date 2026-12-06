@@ -92,4 +92,19 @@ describe('project folders on disk', () => {
     await writeProjectFolder(dir, cleaned, { pruneMedia: prune })
     expect(readdirSync(join(dir, 'media'))).toEqual([])
   })
+
+  it('writes and reads translation files in translations/', async () => {
+    const dir = join(mkdtempSync(join(tmpdir(), 'skein-')), 'Coffee.skein')
+    const p = produce(coffee(), (d) => {
+      d.languages.targets = ['en-GB']
+      d.translations = { 'en-GB': { entries: { 'Pip.name': { text: 'Pip', state: 'draft', source: '00000000' } } } }
+    })
+    await writeProjectFolder(dir, p)
+    expect(readdirSync(join(dir, 'translations'))).toEqual(['en-GB.json'])
+    const back = parseProjectFiles(await readProjectFolder(dir))
+    if (!back.ok) throw new Error(back.error)
+    expect(back.project.translations?.['en-GB'].entries['Pip.name'].text).toBe('Pip')
+    await writeProjectFolder(dir, produce(p, (d) => void delete d.translations))
+    expect(readdirSync(join(dir, 'translations'))).toEqual([])
+  })
 })

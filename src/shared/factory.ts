@@ -156,6 +156,7 @@ export function createEmptyProject(name = 'Untitled Project'): Project {
     flows: { [flowId]: createFlow(flowId, 'Main', null, 0) },
     templates: {},
     entities: {},
+    languages: { source: 'en', targets: [] },
     state: createDefaultState()
   }
 }

@@ -70,12 +70,11 @@ describe('media', () => {
     expect(entityMediaIds({ portraitId: 'a', imageIds: ['b', 'c'] })).toEqual(['a', 'b', 'c'])
   })
 
-  it('opens a format 8 project unchanged, as format 9', () => {
+  it('opens a format 8 project unchanged, as the current format', () => {
     const p = coffee()
     const r = parseRaw({ ...JSON.parse(serializeProject(p)), schemaVersion: 8 })
     if (!r.ok) throw new Error(r.error)
     expect(r.project.schemaVersion).toBe(SCHEMA_VERSION)
-    expect(SCHEMA_VERSION).toBe(9)
     expect(r.project.media).toBeUndefined()
     expect(r.upgraded?.from).toBe(8)
     expect(serializeProject(r.project)).toBe(serializeProject(p))

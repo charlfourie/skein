@@ -1,8 +1,8 @@
 {
-  "$id": "https://raw.githubusercontent.com/charlfourie/skein/main/schemas/skein.project.v9.json",
+  "$id": "https://raw.githubusercontent.com/charlfourie/skein/main/schemas/skein.project.v10.json",
   "$schema": "http://json-schema.org/draft-07/schema#",
   "additionalProperties": true,
-  "description": "A Skein project (format \"skein.project\", version 9): a single .skein.json file, or the project.json of a project folder (whose flows are in flows/*.json, and images in media/*).",
+  "description": "A Skein project (format \"skein.project\", version 10): a single .skein.json file, or the project.json of a project folder (whose flows are in flows/*.json, and images in media/*).",
   "properties": {
     "entities": {
       "additionalProperties": {
@@ -345,6 +345,25 @@
       "const": "skein.project",
       "type": "string"
     },
+    "languages": {
+      "additionalProperties": true,
+      "default": {},
+      "properties": {
+        "source": {
+          "default": "en",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$",
+          "type": "string"
+        },
+        "targets": {
+          "default": [],
+          "items": {
+            "$ref": "#/properties/languages/properties/source"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "media": {
       "additionalProperties": {
         "additionalProperties": true,
@@ -468,7 +487,7 @@
       "type": "object"
     },
     "schemaVersion": {
-      "const": 9,
+      "const": 10,
       "type": "number"
     },
     "state": {
@@ -520,6 +539,9 @@
               },
               "toTemplateId": {
                 "$ref": "#/properties/meta/properties/id"
+              },
+              "translatable": {
+                "$ref": "#/properties/templates/additionalProperties/properties/properties/additionalProperties/properties/translatable"
               },
               "type": {
                 "$ref": "#/properties/templates/additionalProperties/properties/properties/additionalProperties/properties/type"
@@ -758,6 +780,9 @@
               "technicalName": {
                 "$ref": "#/properties/templates/additionalProperties/properties/properties/additionalProperties/properties/technicalName"
               },
+              "translatable": {
+                "$ref": "#/properties/templates/additionalProperties/properties/properties/additionalProperties/properties/translatable"
+              },
               "type": {
                 "$ref": "#/properties/templates/additionalProperties/properties/properties/additionalProperties/properties/type"
               }
@@ -924,6 +949,9 @@
                   "default": "",
                   "type": "string"
                 },
+                "translatable": {
+                  "type": "boolean"
+                },
                 "type": {
                   "enum": [
                     "text",
@@ -1064,6 +1092,40 @@
           "flowId",
           "kind"
         ],
+        "type": "object"
+      },
+      "type": "object"
+    },
+    "translations": {
+      "additionalProperties": {
+        "additionalProperties": true,
+        "properties": {
+          "entries": {
+            "additionalProperties": {
+              "additionalProperties": true,
+              "properties": {
+                "source": {
+                  "default": "",
+                  "type": "string"
+                },
+                "state": {
+                  "default": "draft",
+                  "enum": [
+                    "draft",
+                    "final"
+                  ],
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "default": {},
+            "type": "object"
+          }
+        },
         "type": "object"
       },
       "type": "object"

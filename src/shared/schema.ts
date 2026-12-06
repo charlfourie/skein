@@ -16,7 +16,7 @@ import { z } from 'zod'
  */
 
 export const PROJECT_FORMAT = 'skein.project' as const
-export const SCHEMA_VERSION = 9 as const
+export const SCHEMA_VERSION = 10 as const
 
 export const SECTION_IDS = ['flows', 'entities', 'templates'] as const
 export type SectionId = (typeof SECTION_IDS)[number]
@@ -182,7 +182,9 @@ export const PropertyDefSchema = z
     max: z.number().finite().optional(),
     integer: z.boolean().optional(),
     /** State: the value can change during play (actions, rules). Absent = fixed design data. */
-    mutable: z.boolean().optional()
+    mutable: z.boolean().optional(),
+    /** Format 10, text and long text: players read it, so it's translated with the lines. */
+    translatable: z.boolean().optional()
   })
   .passthrough()
 
@@ -415,6 +417,49 @@ export const StoryTestSchema = z
   })
   .passthrough()
 
+// ---------------------------------------------------------------------------
+// Languages and translations (format 10)
+//
+// A project is written in one source language and translated into any number
+// of target languages. A translation is filed under a stable key: a line's ID
+// (ORDER_3f9a2c), a choice's (ORDER_3f9a2c_M), or Technical.name /
+// Technical.Property for entity text. Each remembers a short hash of the source
+// it was made from, so a translation whose source has changed since shows as
+// outdated without anything stored saying so.
+
+/** A language tag: "en", "en-GB", "pt-BR", "zh-Hant". */
+export const LanguageTagSchema = z.string().regex(/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/, 'a language tag like en, en-GB or pt-BR')
+
+export const LanguagesSchema = z
+  .object({
+    /** The language the story is written in. */
+    source: LanguageTagSchema.default('en'),
+    /** The languages it's translated into, in the order shown. */
+    targets: z.array(LanguageTagSchema).default([])
+  })
+  .passthrough()
+
+export const TRANSLATION_STATES = ['draft', 'final'] as const
+export type TranslationState = (typeof TRANSLATION_STATES)[number]
+
+export const TranslationEntrySchema = z
+  .object({
+    /** The translation. Absent in the source language, where an entry only records proofreading. */
+    text: z.string().optional(),
+    /** draft: translated (or proofread) but not checked; final: checked. */
+    state: z.enum(TRANSLATION_STATES).default('draft'),
+    /** A short hash of the source text this was made from (see sourceHash). */
+    source: z.string().default('')
+  })
+  .passthrough()
+
+export const TranslationFileSchema = z
+  .object({
+    /** Key (line ID, Technical.name …) → its translation. */
+    entries: z.record(TranslationEntrySchema).default({})
+  })
+  .passthrough()
+
 export const ProjectSchema = z
   .object({
     format: z.literal(PROJECT_FORMAT),
@@ -428,6 +473,10 @@ export const ProjectSchema = z
     tags: z.record(TagSchema).optional(),
     /** Format 9: images (and later audio) used by the project. */
     media: z.record(MediaItemSchema).optional(),
+    /** Format 10: the source language and the languages it's translated into. */
+    languages: LanguagesSchema.default({}),
+    /** Format 10: translations, by language tag. The source language's entries record proofreading. */
+    translations: z.record(TranslationFileSchema).optional(),
     state: StateSchema.default({}),
     scenarios: z.record(ScenarioSchema).optional(),
     tests: z.record(StoryTestSchema).optional()
@@ -435,6 +484,9 @@ export const ProjectSchema = z
   .passthrough()
 
 export type Position = z.output<typeof PositionSchema>
+export type Languages = z.output<typeof LanguagesSchema>
+export type TranslationEntry = z.output<typeof TranslationEntrySchema>
+export type TranslationFile = z.output<typeof TranslationFileSchema>
 export type ProjectMeta = z.output<typeof ProjectMetaSchema>
 export type Folder = z.output<typeof FolderSchema>
 export type Tag = z.output<typeof TagSchema>

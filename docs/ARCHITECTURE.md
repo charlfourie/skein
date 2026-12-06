@@ -89,6 +89,16 @@ reported with the file's name. A flow file copied by mistake (the same flow twic
 left out, and the repair report says which file to delete. A single `.skein.json` holds
 exactly the same object in one file.
 
+**Translations** (format 10) go in `translations/<language>.json`, one file per
+language (`translations/en-GB.json`), so a translator and a writer rarely touch the same
+file. Each holds `entries` keyed by line ID (`ORDER_3f9a2c`, `ORDER_3f9a2c_M` for a
+choice) or by entity text (`Pip.name`, `Pip.Bio`): the translated `text`, its `state`
+(`draft` or `final`) and `source`, a short hash of the source text it was made from. A
+translation whose source has changed since is *outdated*; that's worked out when
+needed (`translationStatus` in `src/shared/translations.ts`), never stored. The source
+language's file records proofreading the same way, without `text`. A single
+`.skein.json` keeps the same entries under `translations`.
+
 **Images** (format 9) go in `media/<name>.<hash>.<ext>`, where the hash is the start of
 the image's sha-256. The same image added twice is one file, two people adding
 different images never clash, and renaming an image in Skein never renames its file. A

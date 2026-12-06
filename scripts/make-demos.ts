@@ -134,6 +134,7 @@ function newDemo(name: string, description: string): Project {
   project.meta.description = description
   project.meta.createdAt = CREATED
   project.flows = {}
+  project.languages = { source: 'en-US', targets: [] } // written in US English (Phase 11 adds a UK English translation)
   return project
 }
 

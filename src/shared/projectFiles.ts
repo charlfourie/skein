@@ -22,6 +22,7 @@
  */
 import { describeJsonError, findConflictMarker, isPlainObject, parseRaw, type ParseResult } from './parse'
 import { MEDIA_DIR, MEDIA_FILE_PATTERN } from './media'
+import { isLanguageTag } from './translations'
 import type { Flow, MediaItem, Project, StoryTest } from './schema'
 import { serializeCanonical } from './serialize'
 
@@ -30,6 +31,18 @@ export const FLOWS_DIR = 'flows'
 /** Folder projects are named "<Project>.skein". */
 export const FOLDER_SUFFIX = '.skein'
 export const FLOW_FORMAT = 'skein.flow'
+/** Format 10: one file per language, translations/<tag>.json. */
+export const TRANSLATIONS_DIR = 'translations'
+export const TRANSLATIONS_FORMAT = 'skein.translations'
+
+/** A translation file's path for a language tag ("translations/en-GB.json"). */
+export function translationPath(language: string): string {
+  return `${TRANSLATIONS_DIR}/${language}.json`
+}
+
+export function isTranslationPath(path: string): boolean {
+  return path.startsWith(`${TRANSLATIONS_DIR}/`) && path.toLowerCase().endsWith('.json')
+}
 
 /** Relative path (always with `/`) → file contents. Files under media/ are base64. */
 export type ProjectFiles = Record<string, string>
@@ -89,7 +102,13 @@ export function splitProject(project: Project): ProjectFiles {
     }
   }
 
-  const { flows: _flows, tests: _tests, media: _media, ...rest } = project
+  // Translations: one file per language, so translators and writers rarely touch the same file.
+  for (const [language, file] of Object.entries(project.translations ?? {})) {
+    if (!isLanguageTag(language)) continue // repairIntegrity drops these on load
+    files[translationPath(language)] = serializeCanonical({ format: TRANSLATIONS_FORMAT, language, ...file })
+  }
+
+  const { flows: _flows, tests: _tests, media: _media, translations: _translations, ...rest } = project
   files[PROJECT_FILE] = serializeCanonical({
     ...rest,
     ...(media ? { media } : {}),
@@ -162,6 +181,23 @@ export function parseProjectFiles(files: ProjectFiles): ParseResult {
     raw.media = media
   }
 
+  // Translations: each file's entries, filed under the language it says it's for.
+  const translations: Record<string, unknown> = isPlainObject(raw.translations) ? { ...raw.translations } : {}
+  for (const path of Object.keys(files).filter(isTranslationPath).sort()) {
+    const r = read(path)
+    if (!r.ok) return r
+    const v = r.value
+    const fromName = path.slice(TRANSLATIONS_DIR.length + 1, -'.json'.length)
+    if (!isPlainObject(v) || (v.format !== undefined && v.format !== TRANSLATIONS_FORMAT)) {
+      return { ok: false, error: `${path} isn't a Skein translation file. Move it out of the translations folder, or fix it, then open the project again.` }
+    }
+    const language = typeof v.language === 'string' ? v.language : fromName
+    const { format: _format, language: _language, ...file } = v
+    translations[language] = file
+  }
+  if (Object.keys(translations).length) raw.translations = translations
+  else delete raw.translations
+
   raw.flows = flows
   if (Object.keys(tests).length) raw.tests = tests
   else delete raw.tests
@@ -185,7 +221,7 @@ export function planWrite(
   for (const [path, text] of Object.entries(next)) {
     if (isMediaPath(path) ? !(path in existing) : existing[path] !== text) write[path] = text
   }
-  const remove = Object.keys(existing).filter((p) => p.startsWith(`${FLOWS_DIR}/`) && p.toLowerCase().endsWith('.json') && !(p in next))
+  const remove = Object.keys(existing).filter((p) => ((p.startsWith(`${FLOWS_DIR}/`) && p.toLowerCase().endsWith('.json')) || isTranslationPath(p)) && !(p in next))
   for (const p of [...new Set(pruneMedia)].sort()) if (MEDIA_FILE_PATTERN.test(p) && p in existing && !(p in next)) remove.push(p)
   return { write, remove }
 }
