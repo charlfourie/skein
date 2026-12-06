@@ -19,6 +19,8 @@ On `next`. No format changes.
   step you can undo. Notes find their line even if it moved to another flow; notes already
   there are skipped, and any whose line was deleted are listed before you import. The
   notes spreadsheet gains a Node ID column so notes on stage directions find their place too.
+- **A link preview.** Links to skein.charl.space now show a preview image and description
+  when shared on Discord and elsewhere.
 
 ## 2026-12-05 · 0.10.0 · Phase 10: pictures, counts and review scripts
 
