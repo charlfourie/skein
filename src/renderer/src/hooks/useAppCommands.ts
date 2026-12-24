@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
+import { useHasUnsent } from '../lib/drafts'
 import { closeProject, newProject, openProject, openProjectFile, saveProject, saveProjectAs } from '../lib/projectIO'
-import { selectDirty, useProjectStore } from '../store/projectStore'
+import { useDirty, useProjectStore } from '../store/projectStore'
 import { useUi } from '../store/ui'
 
 function isTextEditing(el: Element | null): boolean {
@@ -88,11 +89,15 @@ export function useAppCommands(): void {
     }
   }, [])
 
-  const dirty = useProjectStore(selectDirty)
+  const dirty = useDirty()
   const name = useProjectStore((s) => s.project?.meta.name ?? null)
 
+  const unsent = useHasUnsent()
+
+  // A comment not sent yet isn't part of the project, but leaving the page would lose it too.
+  useEffect(() => window.api.setDirty(dirty || (unsent && name !== null), name), [dirty, unsent, name])
+
   useEffect(() => {
-    window.api.setDirty(dirty, name)
     document.title = name ? `${dirty ? '● ' : ''}${name} — Skein` : 'Skein'
   }, [dirty, name])
 }

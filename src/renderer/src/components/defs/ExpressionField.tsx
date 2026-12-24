@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { AlertTriangle, CheckCircle2, CircleDashed, Plus, XCircle } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { compile, getEnv, type CompileContext, type Mode } from '@shared/expr/check'
 import { evaluateAtStart } from '@shared/expr/runtime'
 import type { Diagnostic } from '@shared/expr/syntax'
 import type { Project } from '@shared/schema'
 import { cx } from '../../lib/cx'
+import { useDraft, useDraftText } from '../../lib/drafts'
 import { inputClass } from '../ui/fields'
 import { Popover, usePopover } from '../ui/Popover'
 
@@ -32,8 +33,7 @@ export function ExpressionField({
   rows?: number
   preview?: boolean
 }) {
-  const [draft, setDraft] = useState(value)
-  useEffect(() => setDraft(value), [value])
+  const [draft, setDraft] = useDraftText(value)
   const ref = useRef<HTMLTextAreaElement>(null)
   const insert = usePopover()
 
@@ -42,7 +42,7 @@ export function ExpressionField({
   const errors = result.diagnostics.filter((d) => d.level === 'error')
   const warnings = result.diagnostics.filter((d) => d.level === 'warning')
 
-  const commit = () => draft !== value && onCommit(draft)
+  const commit = useDraft(draft !== value, () => draft !== value && onCommit(draft))
 
   const insertText = (text: string) => {
     const el = ref.current
@@ -71,7 +71,7 @@ export function ExpressionField({
           placeholder={placeholder}
           onChange={(e) => setDraft(e.target.value)}
           onBlur={(e) => {
-            // Don't commit when focus moves into the insert menu.
+            // Don't commit when focus moves into the insert menu: that happens when it closes.
             if ((e.relatedTarget as Element | null)?.closest('[role="menu"]')) return
             commit()
           }}
@@ -131,7 +131,15 @@ export function ExpressionField({
         )}
       </AnimatePresence>
 
-      <Popover anchor={insert.anchor} onClose={insert.close} width={320} align="end">
+      <Popover
+        anchor={insert.anchor}
+        onClose={() => {
+          insert.close()
+          commit() // closed without picking a name
+        }}
+        width={320}
+        align="end"
+      >
         <InsertMenu project={project} mode={mode} ctx={ctx} onPick={insertText} />
       </Popover>
     </div>

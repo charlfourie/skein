@@ -4,6 +4,7 @@ import { produce, type Draft } from 'immer'
 import { create } from 'zustand'
 import type { ExternalChange } from '@shared/bridge'
 import type { Project } from '@shared/schema'
+import { flushDrafts, useHasDrafts } from '../lib/drafts'
 import { releaseMediaUrls } from '../lib/mediaUrls'
 import { compareOrder } from '../lib/tree'
 import { usePlay } from './play'
@@ -224,7 +225,8 @@ export const useProjectStore = create<ProjectStore>()((set, get) => ({
     })
   },
 
-  select: (selection) =>
+  select: (selection) => {
+    flushDrafts() // what's typed belongs to what was selected until now
     set(() => {
       if (!selection || selection.kind === 'project' || selection.kind === 'folder') return { selection }
       if (selection.kind === 'node' || selection.kind === 'edge') {
@@ -232,9 +234,11 @@ export const useProjectStore = create<ProjectStore>()((set, get) => ({
       }
       if (selection.kind === 'state') return { selection, activeDoc: { kind: 'state', id: selection.id } }
       return { selection, activeDoc: { kind: selection.kind, id: selection.id } }
-    }),
+    })
+  },
 
-  openDoc: (doc) =>
+  openDoc: (doc) => {
+    flushDrafts()
     set({
       activeDoc: doc,
       selection: doc
@@ -242,13 +246,15 @@ export const useProjectStore = create<ProjectStore>()((set, get) => ({
           ? { kind: 'state', id: doc.id as StateDocId }
           : { kind: doc.kind, id: doc.id }
         : get().selection
-    }),
+    })
+  },
 
   setRenaming: (id) => set({ renamingId: id }),
 
   setExternalChange: (change) => set({ externalChange: change }),
 
   focusNode: (hintFlowId, nodeId) => {
+    flushDrafts()
     // Node ids are unique project-wide; find the flow that actually holds it (Play can cross flows).
     const flows = get().project?.flows ?? {}
     const flowId = flows[hintFlowId]?.nodes[nodeId] ? hintFlowId : (Object.values(flows).find((f) => f.nodes[nodeId])?.id ?? hintFlowId)
@@ -266,3 +272,10 @@ export { selectionExists }
 export const selectDirty = (s: ProjectStore): boolean => s.project !== null && s.project !== s.savedProject
 export const selectCanUndo = (s: ProjectStore): boolean => s.past.length > 0
 export const selectCanRedo = (s: ProjectStore): boolean => s.future.length > 0
+
+/** Unsaved changes, counting text still being typed. */
+export function useDirty(): boolean {
+  const dirty = useProjectStore(selectDirty)
+  const typing = useHasDrafts()
+  return dirty || typing
+}

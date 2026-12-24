@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { characterName, matchSpeaker, parseScreenplay, screenplayNames, usualChooser, type SpeakerChoice } from '@shared/screenplay'
 import { speakerOrder } from '@shared/quickEntry'
 import type { Project } from '@shared/schema'
+import { setUnsent, unsentText } from '../../lib/drafts'
 import { toast } from '../../lib/toast'
 import { addScene } from '../../store/flowOps'
 import { useProjectStore } from '../../store/projectStore'
@@ -32,10 +33,18 @@ export function ScenePasteDialog() {
   /** Who speaks choices written without a name (undefined: the usual chooser). */
   const [chooserPick, setChooser] = useState<string | null | undefined>(undefined)
 
+  // A click beside the dialog closes it: what was typed is there again next time.
+  const draftKey = `scene:${project?.meta.id}:${paste?.flowId}`
+  const type = (next: string) => {
+    setText(next)
+    setUnsent(draftKey, next)
+  }
+
   useEffect(() => {
-    setText(paste?.text ?? '')
+    setText(paste ? paste.text || unsentText(draftKey) : '')
     setChoices({})
     setChooser(undefined)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paste])
 
   const lines = useMemo(() => parseScreenplay(text), [text])
@@ -50,6 +59,7 @@ export function ScenePasteDialog() {
     if (!paste || !lines) return
     const speakers = Object.fromEntries(names.map((n) => [n, choiceFor(n)]))
     const result = addScene(paste.flowId, lines, speakers, paste.at, paste.after, chooser)
+    setUnsent(draftKey, '')
     close()
     if (!result.nodeIds.length) return
     useProjectStore.getState().select({ kind: 'node', flowId: paste.flowId, id: result.nodeIds[0] })
@@ -74,7 +84,13 @@ export function ScenePasteDialog() {
       footer={
         <>
           <p className="flex-1 text-2xs text-faint">{lines ? 'You can undo this in one step.' : ''}</p>
-          <Button variant="ghost" onClick={close}>
+          <Button
+            variant="ghost"
+            onClick={() => {
+              setUnsent(draftKey, '')
+              close()
+            }}
+          >
             Cancel
           </Button>
           <Button variant="primary" disabled={!lines} onClick={add}>
@@ -85,7 +101,7 @@ export function ScenePasteDialog() {
     >
       <textarea
         value={text}
-        onChange={(e) => setText(e.target.value)}
+        onChange={(e) => type(e.target.value)}
         rows={text ? 6 : 9}
         placeholder={EXAMPLE}
         aria-label="Scene text"

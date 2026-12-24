@@ -36,6 +36,7 @@ import { worstLevel } from '@shared/validate'
 import { useIssues } from '../../hooks/useIssues'
 import { confirmAndDelete } from '../../lib/confirmDelete'
 import { cx } from '../../lib/cx'
+import { useDraft, useDraftText } from '../../lib/drafts'
 import { templateIcon } from '../../lib/meta'
 import { entityPortrait } from '@shared/entityMedia'
 import { Avatar } from '../ui/Avatar'
@@ -521,7 +522,7 @@ function Collapse({ open, children }: { open: boolean; children: ReactNode }) {
 
 function InlineRename({ initial, onDone }: { initial: string; onDone: (value: string | null) => void }) {
   const ref = useRef<HTMLInputElement>(null)
-  const [value, setValue] = useState(initial)
+  const [value, setValue] = useDraftText(initial)
   const done = useRef(false)
 
   useEffect(() => {
@@ -534,6 +535,7 @@ function InlineRename({ initial, onDone }: { initial: string; onDone: (value: st
     done.current = true
     onDone(result !== null && result.trim() ? result.trim() : null)
   }
+  const commit = useDraft(value.trim() !== '' && value.trim() !== initial, () => finish(value))
 
   return (
     <input
@@ -547,7 +549,7 @@ function InlineRename({ initial, onDone }: { initial: string; onDone: (value: st
         if (e.key === 'Enter') finish(value)
         else if (e.key === 'Escape') finish(null)
       }}
-      onBlur={() => finish(value)}
+      onBlur={commit}
       spellCheck={false}
       className="h-5 min-w-0 flex-1 rounded bg-bg px-1 text-fg outline-none ring-1 ring-accent"
     />

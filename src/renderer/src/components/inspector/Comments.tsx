@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { threadsOf, type Thread } from '@shared/comments'
 import type { NodeComment, Project } from '@shared/schema'
 import { cx } from '../../lib/cx'
+import { unsentText, useUnsent } from '../../lib/drafts'
 import { useAuthor } from '../../store/author'
 import { addComment, deleteComment, editComment, resolveThread } from '../../store/ops'
 import { Button } from '../ui/Button'
@@ -34,10 +35,10 @@ export function Comments({ project, flowId, nodeId }: { project: Project; flowId
       </h3>
       <div className="flex flex-col gap-2">
         {shown.map((t) => (
-          <ThreadView key={t.root.id} flowId={flowId} nodeId={nodeId} thread={t} author={author} />
+          <ThreadView key={t.root.id} projectId={project.meta.id} flowId={flowId} nodeId={nodeId} thread={t} author={author} />
         ))}
         {author ? (
-          <Composer placeholder={threads.length ? 'Start another thread…' : 'Leave a comment for the team…'} onSend={(text) => addComment(flowId, nodeId, text, author)} />
+          <Composer key={nodeId} draftKey={`comment:${project.meta.id}:${nodeId}`} placeholder={threads.length ? 'Start another thread…' : 'Leave a comment for the team…'} onSend={(text) => addComment(flowId, nodeId, text, author)} />
         ) : (
           <NameFirst />
         )}
@@ -46,8 +47,9 @@ export function Comments({ project, flowId, nodeId }: { project: Project; flowId
   )
 }
 
-function ThreadView({ flowId, nodeId, thread, author }: { flowId: string; nodeId: string; thread: Thread; author: string }) {
-  const [replying, setReplying] = useState(false)
+function ThreadView({ projectId, flowId, nodeId, thread, author }: { projectId: string; flowId: string; nodeId: string; thread: Thread; author: string }) {
+  const draftKey = `reply:${projectId}:${thread.root.id}`
+  const [replying, setReplying] = useState(() => unsentText(draftKey) !== '')
   const done = thread.root.resolved === true
   return (
     <div className={cx('rounded-lg border p-2', done ? 'border-line/60 bg-bg/20 opacity-70' : 'border-accent/30 bg-accent/5')}>
@@ -74,6 +76,7 @@ function ThreadView({ flowId, nodeId, thread, author }: { flowId: string; nodeId
       {replying && (
         <div className="mt-1">
           <Composer
+            draftKey={draftKey}
             autoFocus
             placeholder="Reply…"
             onSend={(text) => {
@@ -131,8 +134,12 @@ function CommentView({ flowId, comment: c }: { flowId: string; comment: NodeComm
   )
 }
 
-function Composer({ placeholder, onSend, onCancel, autoFocus }: { placeholder: string; onSend(text: string): void; onCancel?(): void; autoFocus?: boolean }) {
-  const [text, setText] = useState('')
+function Composer({ draftKey, placeholder, onSend, onCancel, autoFocus }: { draftKey: string; placeholder: string; onSend(text: string): void; onCancel?(): void; autoFocus?: boolean }) {
+  const [text, setText] = useUnsent(draftKey)
+  const cancel = () => {
+    setText('')
+    onCancel?.()
+  }
   const send = () => {
     if (!text.trim()) return
     onSend(text)
@@ -151,14 +158,14 @@ function Composer({ placeholder, onSend, onCancel, autoFocus }: { placeholder: s
           if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
             e.preventDefault()
             send()
-          } else if (e.key === 'Escape' && onCancel) onCancel()
+          } else if (e.key === 'Escape' && onCancel) cancel()
         }}
         className="w-full resize-y rounded-md border border-line bg-bg px-2 py-1.5 text-xs leading-relaxed text-fg outline-none placeholder:text-faint focus:border-accent focus:ring-2 focus:ring-accent/25"
       />
       {(text.trim() || onCancel) && (
         <div className="flex items-center justify-end gap-1">
           {onCancel && (
-            <Button variant="ghost" onClick={onCancel}>
+            <Button variant="ghost" onClick={cancel}>
               Cancel
             </Button>
           )}

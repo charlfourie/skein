@@ -11,6 +11,7 @@
 import { parseProject } from '@shared/parse'
 import type { Project } from '@shared/schema'
 import { selectDirty, useProjectStore } from '../store/projectStore'
+import { flushDrafts } from './drafts'
 
 export interface RecoveryRecord {
   projectId: string
@@ -149,10 +150,14 @@ export function startRecovery(using: RecoveryBackend = indexedDbBackend): { stop
     timer ??= setTimeout(write, RECOVERY_DELAY_MS)
   })
 
-  const onHide = () => {
-    if (document.visibilityState === 'hidden') void write()
+  // The page may not come back: take in the text still being typed too.
+  const onPageHide = () => {
+    flushDrafts()
+    void write()
   }
-  const onPageHide = () => void write()
+  const onHide = () => {
+    if (document.visibilityState === 'hidden') onPageHide()
+  }
   const hasDocument = typeof document !== 'undefined'
   if (hasDocument) {
     document.addEventListener('visibilitychange', onHide)

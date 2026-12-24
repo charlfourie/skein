@@ -1,10 +1,10 @@
 import { X } from 'lucide-react'
-import { useState } from 'react'
 import type { Project } from '@shared/schema'
 import { isLanguageTag, languageName, sourceTexts, translationStatus } from '@shared/translations'
 import { addTargetLanguage, removeTargetLanguage, setSourceLanguage } from '../../store/ops'
 import { inputClass } from '../ui/fields'
 import { cx } from '../../lib/cx'
+import { useDraft, useDraftText } from '../../lib/drafts'
 
 /** Common tags offered as suggestions; any BCP 47 tag can be typed. */
 const SUGGESTED = [
@@ -79,7 +79,7 @@ export function Languages({ project }: { project: Project }) {
 }
 
 function TagInput({ initial, onCommit, taken, placeholder, label }: { initial: string; onCommit(tag: string): void; taken: string[]; placeholder?: string; label: string }) {
-  const [draft, setDraft] = useState(initial)
+  const [draft, setDraft] = useDraftText(initial)
   const tag = tidyTag(draft)
   const error = !draft.trim()
     ? null
@@ -88,11 +88,11 @@ function TagInput({ initial, onCommit, taken, placeholder, label }: { initial: s
       : tag !== initial && taken.includes(tag)
         ? 'Already in the list.'
         : null
-  const commit = () => {
+  const commit = useDraft(draft.trim() !== '' && !error && tag !== initial, () => {
     if (!draft.trim() || error) return setDraft(initial)
     if (tag !== initial) onCommit(tag)
     if (!initial) setDraft('')
-  }
+  })
   const listId = `lang-suggest-${label.replace(/\W/g, '')}`
   return (
     <div className="min-w-0 flex-1">

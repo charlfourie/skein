@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { AlertTriangle } from 'lucide-react'
 import { reloadFromDisk, saveProject } from '../../lib/projectIO'
-import { selectDirty, useProjectStore } from '../../store/projectStore'
+import { useDirty, useProjectStore } from '../../store/projectStore'
 import { Button } from '../ui/Button'
 
 /**
@@ -10,7 +10,7 @@ import { Button } from '../ui/Button'
  */
 export function ExternalChangeBanner() {
   const change = useProjectStore((s) => s.externalChange)
-  const dirty = useProjectStore(selectDirty)
+  const dirty = useDirty()
   const dismiss = () => useProjectStore.getState().setExternalChange(null)
 
   const reload = async () => {

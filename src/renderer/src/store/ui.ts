@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { PSEUDO } from '@shared/localize'
 import type { Position } from '@shared/schema'
+import { flushDrafts } from '../lib/drafts'
 
 export type LeftTab = 'explorer' | 'search' | 'problems'
 /** On a phone, the one pane showing. (Wider screens show them side by side and ignore it.) */
@@ -62,7 +63,10 @@ export const useUi = create<UiState>((set) => ({
   pane: 'doc',
   setPane: (pane) => set({ pane }),
   exportOpen: false,
-  setExportOpen: (exportOpen) => set({ exportOpen }),
+  setExportOpen: (exportOpen) => {
+    if (exportOpen) flushDrafts()
+    set({ exportOpen })
+  },
   leftTab: 'explorer',
   leftRequest: 0,
   showLeft: (leftTab) => set((s) => ({ leftTab, leftRequest: s.leftRequest + 1, pane: 'explorer' })),

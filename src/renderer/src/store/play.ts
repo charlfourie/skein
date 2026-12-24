@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import type { ExportValue } from '@shared/export/types'
 import type { StateKey } from '@shared/play/explore'
 import type { PlaySession } from '../lib/playSession'
+import { flushDrafts } from '../lib/drafts'
 import { useUi } from './ui'
 
 /**
@@ -94,6 +95,7 @@ export const usePlay = create<PlayState>((set) => ({
   touch: () =>
     set((s) => ({ version: s.version + 1, current: s.session?.currentNodeId ?? null, visited: new Set(s.session?.visited ?? []) })),
   openFor: (flowId, tab) => {
+    flushDrafts()
     useUi.getState().setPane('play')
     set((s) => ({ open: true, flowId, tab: tab ?? s.tab, ...(s.flowId !== flowId ? { current: null, visited: EMPTY, startNodeId: null } : {}) }))
   },

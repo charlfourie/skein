@@ -4,10 +4,12 @@ import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 
 import type { Issue } from '@shared/validate'
 import { formatDuration, parseDuration } from '@shared/time'
 import { cx } from '../../lib/cx'
+import { useDraft, useDraftText } from '../../lib/drafts'
 
 /**
  * Form primitives. Text edits commit on blur or Enter, never per keystroke, so
- * one edit is one undo step and the history stays meaningful.
+ * one edit is one undo step and the history stays meaningful. `useDraft` covers
+ * whatever happens before the blur.
  */
 
 export const inputClass =
@@ -41,15 +43,15 @@ interface TextInputProps {
 }
 
 export function TextInput({ value, onCommit, placeholder, required, mono, dimmed, className, invalid, autoFocus }: TextInputProps) {
-  const [draft, setDraft] = useState(value)
-  useEffect(() => setDraft(value), [value])
+  // Keep a space just typed when the text is committed with the cursor still here.
+  const [draft, setDraft] = useDraftText(value, (typed, v) => (typed.trim() === v ? typed : v))
 
-  const commit = () => {
-    const next = draft.trim()
+  const next = draft.trim()
+  const commit = useDraft(next !== value && !(required && !next), () => {
     if (required && !next) return setDraft(value)
     if (next !== value) onCommit(next)
     else setDraft(value)
-  }
+  })
 
   return (
     <input
@@ -103,8 +105,8 @@ export function TextArea({
   className?: string
   resizable?: boolean
 }) {
-  const [draft, setDraft] = useState(value)
-  useEffect(() => setDraft(value), [value])
+  const [draft, setDraft] = useDraftText(value)
+  const commit = useDraft(draft !== value, () => draft !== value && onCommit(draft))
   const ref = useRef<HTMLTextAreaElement>(null)
   useEffect(() => {
     const el = ref.current
@@ -120,8 +122,8 @@ export function TextArea({
       rows={rows}
       aria-label={label}
       onChange={(e) => setDraft(e.target.value)}
-      onKeyDown={onKeyDown && ((e) => onKeyDown(e, () => draft !== value && onCommit(draft)))}
-      onBlur={() => draft !== value && onCommit(draft)}
+      onKeyDown={onKeyDown && ((e) => onKeyDown(e, commit))}
+      onBlur={commit}
       className={cx(inputClass, resizable ? 'resize-y' : 'resize-none', 'leading-relaxed', dimmed && 'text-muted', className)}
     />
   )
@@ -142,16 +144,14 @@ export function NumberInput({
   invalid?: boolean
 }) {
   const shown = value === null ? '' : String(value)
-  const [draft, setDraft] = useState(shown)
-  useEffect(() => setDraft(shown), [shown])
+  const [draft, setDraft] = useDraftText(shown)
 
-  const commit = () => {
-    const text = draft.trim()
-    if (text === '') return value !== null ? onCommit(null) : undefined
-    const n = Number(text)
-    if (!Number.isFinite(n)) return setDraft(shown)
-    if (n !== value) onCommit(n)
-  }
+  const typed = draft.trim() === '' ? null : Number(draft)
+  const valid = typed === null || Number.isFinite(typed)
+  const commit = useDraft(valid && typed !== value, () => {
+    if (!valid) return setDraft(shown)
+    if (typed !== value) onCommit(typed)
+  })
 
   return (
     <input
@@ -328,10 +328,10 @@ export function DurationInput({
   className?: string
 }) {
   const shown = value === null ? '' : formatDuration(value)
-  const [draft, setDraft] = useState(shown)
+  const [draft, setDraft] = useDraftText(shown)
   const [bad, setBad] = useState(false)
-  useEffect(() => setDraft(shown), [shown])
-  const commit = () => {
+  const typed = draft.trim() ? parseDuration(draft) : null
+  const commit = useDraft(typed !== value && (draft.trim() ? typed !== null : allowEmpty === true), () => {
     if (!draft.trim()) {
       setBad(false)
       if (allowEmpty) {
@@ -339,7 +339,7 @@ export function DurationInput({
       } else setDraft(shown)
       return
     }
-    const m = parseDuration(draft)
+    const m = typed
     if (m === null) {
       setBad(true)
       return
@@ -347,7 +347,7 @@ export function DurationInput({
     setBad(false)
     if (m !== value) onCommit(m)
     setDraft(formatDuration(m))
-  }
+  })
   return (
     <input
       value={draft}
@@ -370,14 +370,13 @@ export function DurationInput({
 /** A time of day, "05:30", stored as minutes after midnight. */
 export function ClockInput({ value, onCommit }: { value: number; onCommit(minutes: number): void }) {
   const shown = `${String(Math.floor(value / 60)).padStart(2, '0')}:${String(Math.round(value % 60)).padStart(2, '0')}`
-  const [draft, setDraft] = useState(shown)
-  useEffect(() => setDraft(shown), [shown])
-  const commit = () => {
-    const m = /^(\d{1,2})(?::(\d{2}))?$/.exec(draft.trim())
-    if (!m || Number(m[1]) > 23 || Number(m[2] ?? 0) > 59) return setDraft(shown)
-    const minutes = Number(m[1]) * 60 + Number(m[2] ?? 0)
+  const [draft, setDraft] = useDraftText(shown)
+  const m = /^(\d{1,2})(?::(\d{2}))?$/.exec(draft.trim())
+  const minutes = !m || Number(m[1]) > 23 || Number(m[2] ?? 0) > 59 ? null : Number(m[1]) * 60 + Number(m[2] ?? 0)
+  const commit = useDraft(minutes !== null && minutes !== value, () => {
+    if (minutes === null) return setDraft(shown)
     if (minutes !== value) onCommit(minutes)
-  }
+  })
   return (
     <input
       value={draft}

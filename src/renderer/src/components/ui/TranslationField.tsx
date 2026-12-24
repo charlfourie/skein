@@ -1,5 +1,5 @@
 import { AlertTriangle, Check, Undo2 } from 'lucide-react'
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef } from 'react'
 import { parseTemplate } from '@shared/expr/template'
 import type { Project } from '@shared/schema'
 import {
@@ -14,6 +14,7 @@ import {
 import { setTranslation, setTranslationState } from '../../store/ops'
 import { PSEUDO, pseudoText } from '@shared/localize'
 import { cx } from '../../lib/cx'
+import { useDraft, useDraftText } from '../../lib/drafts'
 import { inputClass } from './fields'
 
 const STATUS: Record<TranslationStatus, { label: string; className: string; hint: string }> = {
@@ -61,8 +62,11 @@ export function TranslationField({
   const source = textKey ? sourceTexts(project).get(textKey) : undefined
   const entry = textKey ? project.translations?.[language]?.entries[textKey] : undefined
   const saved = entry?.text ?? ''
-  const [draft, setDraft] = useState(saved)
-  useEffect(() => setDraft(saved), [saved, textKey])
+  const [draft, setDraft] = useDraftText(saved)
+  const save = (text: string) => {
+    if (textKey && source && text !== saved) setTranslation(language, textKey, text, source.text)
+  }
+  const commit = useDraft(Boolean(textKey && source) && draft !== saved, () => save(draft))
   const ref = useRef<HTMLTextAreaElement>(null)
   useEffect(() => {
     const el = ref.current
@@ -84,9 +88,6 @@ export function TranslationField({
   }
 
   const status = statusOf(entry, source.text)
-  const commit = (text = draft) => {
-    if (text !== saved) setTranslation(language, textKey, text, source.text)
-  }
   const insert = (placeholder: string) => {
     const el = ref.current
     const token = `{${placeholder}}`
@@ -94,7 +95,7 @@ export function TranslationField({
     const end = el ? el.selectionEnd : draft.length
     const next = draft.slice(0, at) + token + draft.slice(end)
     setDraft(next)
-    commit(next)
+    save(next)
     requestAnimationFrame(() => {
       el?.focus()
       el?.setSelectionRange(at + token.length, at + token.length)
@@ -127,7 +128,7 @@ export function TranslationField({
         spellCheck
         lang={language}
         onChange={(e) => setDraft(e.target.value)}
-        onBlur={() => commit()}
+        onBlur={commit}
         onKeyDown={(e) => {
           if (e.key === 'Escape') {
             setDraft(saved)

@@ -2,6 +2,13 @@
 
 What's new in Skein, newest first. Dates are when the work landed on `main`.
 
+## Unreleased
+
+### Fixed
+- Text you were still typing is no longer lost when you save with Ctrl+S, select something
+  else, open Export or Play, or close the project with the cursor still in the field. A
+  comment you haven't sent and a scene you pasted are kept too.
+
 ## 2026-12-21 · 0.11.1 · Skein on a phone
 
 Read, play and edit a story on your phone. No format change: projects open in 0.11.0 and

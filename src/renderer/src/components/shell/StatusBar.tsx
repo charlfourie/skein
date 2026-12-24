@@ -7,7 +7,7 @@ import { SKEIN_VERSION } from '@shared/version'
 import { FEEDBACK_URL } from '../../lib/feedback'
 import { displayName } from '../../lib/projectIO'
 import { usePlay } from '../../store/play'
-import { selectDirty, useProjectStore } from '../../store/projectStore'
+import { useDirty, useProjectStore } from '../../store/projectStore'
 import { useTests } from '../../store/tests'
 import { useUi } from '../../store/ui'
 import { TestStatusIcon } from '../play/TestStatus'
@@ -15,7 +15,7 @@ import { needsAttention, useProblems } from '../problems/ProblemsPanel'
 
 export function StatusBar() {
   const filePath = useProjectStore((s) => s.filePath)
-  const dirty = useProjectStore(selectDirty)
+  const dirty = useDirty()
   const project = useProjectStore((s) => s.project)
   if (!project) return null
 

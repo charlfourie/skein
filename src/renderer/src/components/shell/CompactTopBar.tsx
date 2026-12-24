@@ -1,7 +1,7 @@
 import { EllipsisVertical, FilePlus2, FolderOpen, House, MessageSquarePlus, PackageOpen, Redo2, Save, SaveAll, Undo2 } from 'lucide-react'
 import { FEEDBACK_URL } from '../../lib/feedback'
 import { closeProject, newProject, openProject, saveProject, saveProjectAs } from '../../lib/projectIO'
-import { selectCanRedo, selectCanUndo, selectDirty, useProjectStore } from '../../store/projectStore'
+import { selectCanRedo, selectCanUndo, useDirty, useProjectStore } from '../../store/projectStore'
 import { useUi } from '../../store/ui'
 import { IconButton } from '../ui/IconButton'
 import { MenuItem, Popover, usePopover } from '../ui/Popover'
@@ -11,7 +11,7 @@ import { SKEIN_VERSION } from '@shared/version'
 export function CompactTopBar() {
   const name = useProjectStore((s) => s.project?.meta.name ?? '')
   const saved = useProjectStore((s) => s.filePath !== null)
-  const dirty = useProjectStore(selectDirty)
+  const dirty = useDirty()
   const canUndo = useProjectStore(selectCanUndo)
   const canRedo = useProjectStore(selectCanRedo)
   const { undo, redo, select } = useProjectStore.getState()

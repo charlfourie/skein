@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { FilePlus2, FolderOpen, House, PackageOpen, PanelLeft, PanelRight, Redo2, Save, SaveAll, Undo2, X } from 'lucide-react'
 import { closeProject, newProject, openProject, saveProject, saveProjectAs } from '../../lib/projectIO'
 import { isMac, shortcut } from '../../lib/platform'
-import { selectCanRedo, selectCanUndo, selectDirty, useProjectStore } from '../../store/projectStore'
+import { selectCanRedo, selectCanUndo, useDirty, useProjectStore } from '../../store/projectStore'
 import { useUi } from '../../store/ui'
 import { IconButton } from '../ui/IconButton'
 import { Logo } from '../ui/Logo'
@@ -17,7 +17,7 @@ interface TopBarProps {
 export function TopBar({ leftOpen, rightOpen, onToggleLeft, onToggleRight }: TopBarProps) {
   const name = useProjectStore((s) => s.project?.meta.name ?? '')
   const saved = useProjectStore((s) => s.filePath !== null)
-  const dirty = useProjectStore(selectDirty)
+  const dirty = useDirty()
   const select = useProjectStore((s) => s.select)
   const canUndo = useProjectStore(selectCanUndo)
   const canRedo = useProjectStore(selectCanRedo)

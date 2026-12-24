@@ -7,6 +7,7 @@ import { parseProject } from '@shared/parse'
 import { isFolderProjectPath, parseProjectFiles } from '@shared/projectFiles'
 import type { Demo } from '../demos'
 import { selectDirty, useProjectStore } from '../store/projectStore'
+import { flushDrafts } from './drafts'
 import { basename, dirname, suggestedFileName, suggestedProjectName } from './platform'
 import { discardRecovery, findRecovery, holdRecovery, readRecovered, type RecoveryRecord } from './recovery'
 import { toast } from './toast'
@@ -40,6 +41,7 @@ async function exclusive<T>(fallback: T, op: () => Promise<T>): Promise<T> {
 
 /** If there are unsaved changes, ask what to do. Resolves true when it's safe to continue. */
 export async function guardUnsaved(): Promise<boolean> {
+  flushDrafts()
   const s = store()
   if (!selectDirty(s) || !s.project) return true
   const choice = await window.api.confirmDiscard(s.project.meta.name)
@@ -220,6 +222,7 @@ export async function restoreRecovery(record: RecoveryRecord): Promise<boolean> 
 }
 
 export async function saveProject(): Promise<boolean> {
+  flushDrafts()
   const { project, filePath } = store()
   if (!project) return false
   if (!filePath) return saveProjectAs()
@@ -240,6 +243,7 @@ export async function saveProject(): Promise<boolean> {
 
 /** Save under a new name: as a project folder where the browser supports it, else a single file. */
 export async function saveProjectAs(layout: ProjectLayout = window.api.supportsFolders ? 'folder' : 'file'): Promise<boolean> {
+  flushDrafts()
   const { project } = store()
   if (!project) return false
   const name = layout === 'folder' ? suggestedProjectName(project.meta.name) : suggestedFileName(project.meta.name)

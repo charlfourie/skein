@@ -14,6 +14,7 @@ import {
 } from '@shared/translations'
 import { formatCount } from '@shared/counts'
 import { cx } from '../../lib/cx'
+import { useDraft, useDraftText } from '../../lib/drafts'
 import { useProjectStore } from '../../store/projectStore'
 import { setProofread, setSourceText, setTranslation, setTranslationState } from '../../store/ops'
 import { useUi } from '../../store/ui'
@@ -353,9 +354,9 @@ function Row({
 /** One translation, edited in place: saved on leaving the box, with where it stands and its checks. */
 function TranslationCell({ project, lang, s, status }: { project: Project; lang: string; s: SourceText; status: TranslationStatus }) {
   const saved = project.translations?.[lang]?.entries[s.key]?.text ?? ''
-  const [draft, setDraft] = useState(saved)
-  useEffect(() => setDraft(saved), [saved])
+  const [draft, setDraft] = useDraftText(saved)
   const dirty = draft !== saved
+  const commit = useDraft(dirty, () => dirty && setTranslation(lang, s.key, draft, s.text))
   const { missing, extra } = draft.trim() ? placeholderMismatch(s.text, draft) : { missing: [], extra: [] }
   const limit = lengthLimit(project, s)
   const length = textLength(draft)
@@ -369,7 +370,7 @@ function TranslationCell({ project, lang, s, status }: { project: Project; lang:
         aria-label={`${s.key} in ${languageName(lang)}`}
         placeholder="Not translated yet"
         onChange={(e) => setDraft(e.target.value)}
-        onBlur={() => dirty && setTranslation(lang, s.key, draft, s.text)}
+        onBlur={commit}
         onKeyDown={(e) => {
           if (e.key === 'Escape') {
             setDraft(saved)
@@ -445,15 +446,16 @@ function ProofreadCell({ s, status }: { s: SourceText; status: TranslationStatus
 
 /** The source text itself, editable in place for a proofreader (it changes the line, choice or name everywhere). */
 function SourceEditor({ s }: { s: SourceText }) {
-  const [draft, setDraft] = useState(s.text)
-  useEffect(() => setDraft(s.text), [s.text])
+  const [draft, setDraft] = useDraftText(s.text)
+  const typed = draft !== s.text && draft.trim() !== ''
+  const commit = useDraft(typed, () => typed && setSourceText(s, draft))
   return (
     <textarea
       value={draft}
       rows={Math.max(1, Math.ceil(draft.length / 60))}
       aria-label={`${s.key} text`}
       onChange={(e) => setDraft(e.target.value)}
-      onBlur={() => draft !== s.text && draft.trim() && setSourceText(s, draft)}
+      onBlur={commit}
       onKeyDown={(e) => {
         if (e.key === 'Escape') {
           setDraft(s.text)

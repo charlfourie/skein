@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { NodeResizer, type Node, type NodeProps } from '@xyflow/react'
 import { FRAME_COLORS, FRAME_HEX, type FrameColor } from '@shared/frames'
 import type { FlowFrame } from '@shared/schema'
 import { placeFrame, updateFrame } from '../../store/flowOps'
 import { cx } from '../../lib/cx'
+import { useDraft, useDraftText } from '../../lib/drafts'
 
 export interface FrameNodeData extends Record<string, unknown> {
   frame: FlowFrame
@@ -47,19 +48,11 @@ export function FrameNode({ data, selected }: NodeProps<FrameRFNode>) {
         }}
       >
         {editing ? (
-          <input
-            autoFocus
-            defaultValue={frame.label}
-            onFocus={(e) => e.target.select()}
-            className="nodrag w-48 rounded bg-bg px-1.5 py-0.5 text-sm font-semibold text-fg outline-none ring-1 ring-accent/60"
-            onBlur={(e) => {
-              updateFrame(flowId, frame.id, { label: e.target.value.trim() })
+          <FrameLabel
+            label={frame.label}
+            onDone={(label) => {
+              if (label !== null) updateFrame(flowId, frame.id, { label })
               setEditing(false)
-            }}
-            onKeyDown={(e) => {
-              e.stopPropagation()
-              if (e.key === 'Enter') (e.target as HTMLInputElement).blur()
-              if (e.key === 'Escape') setEditing(false)
             }}
           />
         ) : (
@@ -86,5 +79,32 @@ export function FrameNode({ data, selected }: NodeProps<FrameRFNode>) {
         </span>
       </div>
     </div>
+  )
+}
+
+/** The title while it's being renamed. `onDone` gets null when Escape cancels it. */
+function FrameLabel({ label, onDone }: { label: string; onDone(label: string | null): void }) {
+  const [draft, setDraft] = useDraftText(label)
+  const done = useRef(false)
+  const finish = (result: string | null) => {
+    if (done.current) return
+    done.current = true
+    onDone(result)
+  }
+  const commit = useDraft(draft.trim() !== label, () => finish(draft.trim()))
+  return (
+    <input
+      autoFocus
+      value={draft}
+      onChange={(e) => setDraft(e.target.value)}
+      onFocus={(e) => e.target.select()}
+      className="nodrag w-48 rounded bg-bg px-1.5 py-0.5 text-sm font-semibold text-fg outline-none ring-1 ring-accent/60"
+      onBlur={commit}
+      onKeyDown={(e) => {
+        e.stopPropagation()
+        if (e.key === 'Enter') e.currentTarget.blur()
+        if (e.key === 'Escape') finish(null)
+      }}
+    />
   )
 }
